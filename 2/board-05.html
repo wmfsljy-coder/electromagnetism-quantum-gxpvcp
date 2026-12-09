@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 레이저 (전자기와 양자 Ⅱ 05)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 690" aria-label="두 거울 사이의 레이저 매질에서 가늘고 곧은 빛줄기가 나온다">
+      <g transform="translate(0,120)">
+        <rect x="560" y="330" width="16" height="100" fill="#adb5bd"/>
+        <rect x="590" y="345" width="300" height="70" rx="10" fill="#5f3dc4" fill-opacity="0.5" stroke="#b197fc" stroke-width="3"/>
+        <rect x="904" y="330" width="16" height="100" fill="#adb5bd" fill-opacity="0.6"/>
+        <line x1="920" y1="380" x2="1240" y2="380" stroke="#ff6b6b" stroke-width="6"/>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 구조 모형</text>
+    </svg>
+  </div>
+  <p class="kicker">전자기와 양자 · Ⅱ 빛과 정보 통신 · 05</p>
+  <h1>레이저</h1>
+  <p class="sub">원자가 빛을 복제한다 — 빛의 증폭과 광통신</p>
+  <aside class="script">
+    <p>오늘은 원자가 빛을 흡수하고 내놓는 방식, 빛이 증폭되는 자극 방출과 밀도 반전, 레이저 빛의 특징, 그리고 광섬유 통신을 비롯한 레이저의 이용을 배웁니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="손전등을 모으면 레이저?" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>손전등 빛을 렌즈로 모으면 레이저가 될까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>레이저 포인터의 빛은 수십 m 떨어진 벽에도 작은 점으로 찍힌다. 손전등 빛은 금방 넓게 퍼진다.</p>
+      <p class="mt">손전등 빛을 렌즈로 한 점에 모아 아주 밝게 만들면 레이저 빛과 같아질까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 같아진다. 레이저는 빛을 모아 밝게 만든 것이다</div>
+        <div class="opt">㉡ 다르다. 레이저는 원자들이 똑같은 빛을 연쇄적으로 내놓아 증폭한 빛이다</div>
+        <div class="opt">㉢ 다르다. 레이저는 빨간색이기 때문이다</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>레이저 포인터와 손전등을 비교해 보여 주고 하나를 고르게 합니다. ㉠과 ㉢이 많이 나올 거예요.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>자극 방출</b><span>광자가 똑같은 광자를 하나 더 불러냄</span></div>
+    <div class="card"><b>밀도 반전</b><span>들뜬 원자가 더 많은 상태</span></div>
+    <div class="card"><b>단색성·직진성</b><span>한 색, 곧게 나아가는 빛</span></div>
+    <div class="card"><b>광통신</b><span>광섬유 속 빛으로 정보를 보냄</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 흡수와 자발 방출 -->
+<section class="slide" id="s-abs" data-title="흡수와 자발 방출" data-part="① 빛이 증폭되는 원리">
+  <p class="kicker">① 원자가 빛을 흡수하고 내놓는 방법</p>
+  <h2>에너지 준위 사이를 오르내리는 전자</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="왼쪽 흡수: 광자를 흡수한 전자가 바닥 상태에서 들뜬 상태로 올라간다. 오른쪽 자발 방출: 들뜬 상태의 전자가 저절로 바닥 상태로 내려오며 아무 방향으로 광자를 내놓는다">
+      <defs><marker id="s4-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker><marker id="s4-ph" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <text x="375" y="34" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">흡수</text>
+      <g stroke="#495057" stroke-width="5"><line x1="270" y1="90" x2="500" y2="90"/><line x1="270" y1="240" x2="500" y2="240"/></g>
+      <g font-size="20" font-weight="800" fill="#495057" text-anchor="end"><text x="258" y="97">들뜬 상태</text><text x="258" y="247">바닥 상태</text></g>
+      <path d="M40 165 q12 -18 24 0 t24 0 t24 0 t24 0 t24 0 t24 0" fill="none" stroke="#e03131" stroke-width="4"/>
+      <line x1="184" y1="165" x2="220" y2="165" stroke="#e03131" stroke-width="4" marker-end="url(#s4-ph)"/>
+      <text x="110" y="140" font-size="20" font-weight="900" fill="#c92a2a" text-anchor="middle">광자</text>
+      <circle cx="400" cy="240" r="13" fill="none" stroke="#1971c2" stroke-width="3" stroke-dasharray="5 4"/>
+      <line x1="400" y1="224" x2="400" y2="108" stroke="#161b28" stroke-width="4" marker-end="url(#s4-ar)"/>
+      <circle cx="400" cy="90" r="13" fill="#1971c2"/>
+      <g data-step="2">
+        <text x="1075" y="34" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">자발 방출</text>
+        <g stroke="#495057" stroke-width="5"><line x1="960" y1="90" x2="1190" y2="90"/><line x1="960" y1="240" x2="1190" y2="240"/></g>
+        <g font-size="20" font-weight="800" fill="#495057" text-anchor="end"><text x="948" y="97">들뜬 상태</text><text x="948" y="247">바닥 상태</text></g>
+        <circle cx="1060" cy="90" r="13" fill="none" stroke="#1971c2" stroke-width="3" stroke-dasharray="5 4"/>
+        <line x1="1060" y1="106" x2="1060" y2="222" stroke="#161b28" stroke-width="4" marker-end="url(#s4-ar)"/>
+        <circle cx="1060" cy="240" r="13" fill="#1971c2"/>
+        <path d="M1200 140 q12 -18 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#e03131" stroke-width="4" transform="rotate(-30 1200 140)"/>
+        <text x="1300" y="196" font-size="20" font-weight="900" fill="#c92a2a" text-anchor="middle">아무 방향으로</text>
+      </g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 에너지 준위 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">원자 속 전자는 광자를 흡수하면 에너지가 높은 <b class="blank" data-n="1" data-step="1">들뜬 상태</b>가 된다.</p>
+  <p data-step="2">들뜬 전자가 저절로 바닥 상태로 내려오며 아무 방향으로 광자를 내놓는 것 = <b class="blank" data-n="2" data-step="2">자발 방출</b> (전등·형광등의 빛)</p>
+  <aside class="script">
+    <p>원자 속 전자는 정해진 에너지 준위에만 있을 수 있습니다. 두 준위의 에너지 차이와 같은 에너지의 광자가 오면 흡수해요.</p>
+    <p data-at="1">빈칸 1번, 들뜬 상태. 전자가 위 준위로 올라갑니다.</p>
+    <p data-at="2">빈칸 2번, 자발 방출. 들뜬 상태는 불안정해서 곧 저절로 내려오며 광자를 내놓아요. 원자마다 제각각 시간과 방향으로 내놓으니 전등 빛은 사방으로 퍼지고 위상도 제각각입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 자극 방출 -->
+<section class="slide" id="s-stim" data-title="자극 방출" data-part="① 빛이 증폭되는 원리">
+  <p class="kicker">① 자극 방출</p>
+  <h2>광자 하나가 똑같은 광자를 하나 더 불러낸다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="들뜬 상태의 원자 옆으로 에너지가 같은 광자가 지나가면 전자가 내려오며 진동수, 방향, 위상이 같은 광자를 하나 더 내놓아 광자가 두 개가 된다">
+      <defs><marker id="s5-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#161b28"/></marker><marker id="s5-ph" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <g stroke="#495057" stroke-width="5"><line x1="460" y1="70" x2="700" y2="70"/><line x1="460" y1="230" x2="700" y2="230"/></g>
+      <g font-size="20" font-weight="800" fill="#495057" text-anchor="end"><text x="448" y="62">들뜬 상태</text><text x="448" y="262">바닥 상태</text></g>
+      <path d="M100 150 q15 -22 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#e03131" stroke-width="4"/>
+      <line x1="370" y1="150" x2="420" y2="150" stroke="#e03131" stroke-width="4" marker-end="url(#s5-ph)"/>
+      <text x="235" y="118" font-size="20" font-weight="900" fill="#c92a2a" text-anchor="middle">들어온 광자 1개</text>
+      <circle cx="600" cy="70" r="13" fill="#1971c2"/>
+      <g data-step="1">
+        <circle cx="600" cy="70" r="13" fill="#fff" stroke="#1971c2" stroke-width="3" stroke-dasharray="5 4"/>
+        <line x1="600" y1="86" x2="600" y2="212" stroke="#161b28" stroke-width="4" marker-end="url(#s5-ar)"/>
+        <circle cx="600" cy="230" r="13" fill="#1971c2"/>
+        <path d="M740 125 q15 -22 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#e03131" stroke-width="4"/>
+        <path d="M740 175 q15 -22 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#e03131" stroke-width="4"/>
+        <g stroke="#e03131" stroke-width="4" marker-end="url(#s5-ph)"><line x1="1040" y1="125" x2="1090" y2="125"/><line x1="1040" y1="175" x2="1090" y2="175"/></g>
+        <text x="1110" y="140" font-size="22" font-weight="900" fill="#c92a2a">광자 2개</text>
+        <text x="915" y="235" font-size="20" font-weight="800" fill="#161b28" text-anchor="middle">진동수·진행 방향·위상이 모두 같다</text>
+      </g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">들뜬 원자 곁을 같은 에너지의 광자가 지나가면, 똑같은 광자를 하나 더 내놓는다 = <b class="blank" data-n="3" data-step="1">자극 방출</b></p>
+  <p data-step="2">새 광자는 처음 광자와 진동수·진행 방향·<b class="blank" data-n="4" data-step="2">위상</b>이 같다 → 광자 1개가 2개가 된다.</p>
+  <aside class="script">
+    <p>1917년 아인슈타인이 이론으로 예측한 세 번째 방법입니다.</p>
+    <p data-at="1">빈칸 3번, 자극 방출. 들뜬 전자가 지나가는 광자에 ‘자극’을 받아 내려오며 광자를 내놓아요. 들어온 광자는 흡수되지 않고 그대로 지나갑니다.</p>
+    <p data-at="2">빈칸 4번, 위상. 새 광자는 처음 광자의 복사본이에요. 마루와 마루가 맞춰 나란히 갑니다. 이것이 레이저 빛의 비밀입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 밀도 반전 -->
+<section class="slide" id="s-inv" data-title="밀도 반전" data-part="① 빛이 증폭되는 원리">
+  <p class="kicker">① 밀도 반전</p>
+  <h2>들뜬 원자가 더 많아야 연쇄 반응이 일어난다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="보통 상태에서는 바닥 상태의 원자가 더 많다. 빛이나 전기로 에너지를 공급하면 들뜬 상태의 원자가 더 많은 밀도 반전 상태가 된다. 이때 광자가 1, 2, 4, 8개로 불어난다">
+      <defs><marker id="s6-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f08c00"/></marker></defs>
+      <g stroke="#495057" stroke-width="5"><line x1="200" y1="80" x2="500" y2="80"/><line x1="200" y1="210" x2="500" y2="210"/></g>
+      <g font-size="20" font-weight="800" fill="#495057" text-anchor="end"><text x="188" y="87">들뜬</text><text x="188" y="217">바닥</text></g>
+      <g fill="#1971c2"><circle cx="350" cy="80" r="12"/><circle cx="230" cy="210" r="12"/><circle cx="290" cy="210" r="12"/><circle cx="350" cy="210" r="12"/><circle cx="410" cy="210" r="12"/><circle cx="470" cy="210" r="12"/></g>
+      <text x="350" y="265" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">보통 상태</text>
+      <g data-step="1">
+        <line x1="530" y1="145" x2="660" y2="145" stroke="#f08c00" stroke-width="7" marker-end="url(#s6-ar)"/>
+        <text x="595" y="125" font-size="20" font-weight="900" fill="#c2410c" text-anchor="middle">에너지 공급</text>
+        <text x="595" y="180" font-size="18" font-weight="800" fill="#c2410c" text-anchor="middle">(빛·전기)</text>
+        <g stroke="#495057" stroke-width="5"><line x1="700" y1="80" x2="1000" y2="80"/><line x1="700" y1="210" x2="1000" y2="210"/></g>
+        <g fill="#e03131"><circle cx="730" cy="80" r="12"/><circle cx="790" cy="80" r="12"/><circle cx="850" cy="80" r="12"/><circle cx="910" cy="80" r="12"/><circle cx="970" cy="80" r="12"/><circle cx="850" cy="210" r="12"/></g>
+        <text x="850" y="265" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">밀도 반전</text>
+      </g>
+      <g data-step="2" text-anchor="middle"><text x="1230" y="120" font-size="22" font-weight="900" fill="#161b28">광자 수</text>
+        <text x="1230" y="160" font-size="26" font-weight="900" fill="#c92a2a">1 → 2 → 4 → 8 …</text></g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 원자 수는 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">에너지를 공급해 들뜬 상태의 원자가 바닥 상태보다 많아진 상태 = <b class="blank" data-n="5" data-step="1">밀도 반전</b></p>
+  <p data-step="2">밀도 반전 상태에서는 자극 방출이 연쇄적으로 일어나 같은 광자가 불어난다 = 빛의 <b class="blank" data-n="6" data-step="2">증폭</b></p>
+  <aside class="script">
+    <p>보통은 바닥 상태 원자가 훨씬 많습니다. 이러면 광자가 지나가다 자극 방출보다 흡수를 더 많이 당해 줄어들어요.</p>
+    <p data-at="1">빈칸 5번, 밀도 반전. 빛이나 전기로 원자들을 계속 들뜨게 하면, 위쪽에 원자가 더 많은 거꾸로 된 상태를 만들 수 있습니다. 이를 펌핑이라고 해요.</p>
+    <p data-at="2">빈칸 6번, 증폭. 광자 하나가 둘, 둘이 넷, 넷이 여덟이 됩니다. LASER라는 이름이 바로 ‘자극 방출에 의한 빛의 증폭’의 머리글자예요.</p>
+  </aside>
+</section>
+
+<!-- 7 공진기 -->
+<section class="slide" id="s-cav" data-title="두 거울 사이에서" data-part="① 빛이 증폭되는 원리">
+  <p class="kicker">① 레이저의 구조</p>
+  <h2>두 거울 사이를 오가며 더 세진다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 280" aria-label="왼쪽은 빛을 모두 반사하는 거울, 오른쪽은 빛의 일부를 통과시키는 거울이다. 그 사이 레이저 매질 속에서 빛이 오가며 증폭되고, 일부가 오른쪽 거울을 통과해 레이저 빛으로 나온다">
+      <defs><marker id="s7-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <rect x="180" y="60" width="20" height="160" fill="#495057"/>
+      <rect x="230" y="80" width="740" height="120" rx="12" fill="#e5dbff" stroke="#7048e8" stroke-width="3"/>
+      <rect x="1000" y="60" width="20" height="160" fill="#adb5bd" stroke="#495057" stroke-width="2" stroke-dasharray="6 4"/>
+      <line x1="260" y1="120" x2="950" y2="120" stroke="#e03131" stroke-width="3" marker-end="url(#s7-r)"/>
+      <line x1="950" y1="160" x2="260" y2="160" stroke="#e03131" stroke-width="5" marker-end="url(#s7-r)"/>
+      <g data-step="2"><line x1="1020" y1="140" x2="1330" y2="140" stroke="#e03131" stroke-width="10" marker-end="url(#s7-r)"/>
+        <text x="1175" y="118" font-size="24" font-weight="900" fill="#c92a2a" text-anchor="middle">레이저 빛</text></g>
+      <g font-size="20" font-weight="800" text-anchor="middle"><text x="190" y="250" fill="#161b28">완전 반사 거울</text><text x="600" y="250" fill="#5f3dc4">레이저 매질 (밀도 반전)</text><text x="1010" y="250" fill="#161b28">일부 투과 거울</text></g>
+      <text x="1400" y="275" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 화살표 굵기 = 빛의 세기</text>
+    </svg>
+  </div>
+  <p data-step="1">매질 양 끝의 두 <b class="blank" data-n="7" data-step="1">거울</b> 사이를 빛이 오가며 자극 방출이 계속 일어나 빛이 더욱 세진다.</p>
+  <p data-step="2">한쪽 거울은 빛의 <b class="blank" data-n="8" data-step="2">일부</b>를 통과시켜, 세진 빛 중 일부가 레이저 빛으로 나온다.</p>
+  <aside class="script">
+    <p>밀도 반전만으로는 매질 길이가 짧아 증폭이 충분하지 않습니다.</p>
+    <p data-at="1">빈칸 7번, 거울. 양 끝 거울이 빛을 되돌려 보내 매질을 수없이 왕복하게 해요. 거울 축과 나란히 가는 빛만 계속 살아남아 증폭되니 빛의 방향도 한 방향으로 모입니다.</p>
+    <p data-at="2">빈칸 8번, 일부. 오른쪽 거울은 빛을 대부분 반사하고 일부만 내보냅니다. 그 빛이 우리가 보는 레이저 빛이에요.</p>
+  </aside>
+</section>
+
+<!-- 8 레이저 빛의 특징 -->
+<section class="slide" id="s-feat" data-title="레이저 빛의 특징" data-part="② 레이저 빛의 특징">
+  <p class="kicker">② 레이저 빛의 특징</p>
+  <h2>한 가지 색으로, 곧게, 발맞추어</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 305" aria-label="왼쪽: 전구 빛은 여러 색이 섞여 사방으로 퍼진다. 오른쪽: 레이저 빛은 한 가지 색으로 퍼지지 않고 곧게 나아간다">
+      <circle cx="160" cy="140" r="36" fill="#fff3bf" stroke="#f08c00" stroke-width="4"/>
+      <g stroke-width="5"><line x1="200" y1="130" x2="560" y2="30" stroke="#e03131"/><line x1="200" y1="135" x2="560" y2="85" stroke="#f08c00"/><line x1="200" y1="140" x2="560" y2="140" stroke="#2b8a3e"/><line x1="200" y1="145" x2="560" y2="195" stroke="#1971c2"/><line x1="200" y1="150" x2="560" y2="250" stroke="#7048e8"/></g>
+      <text x="380" y="292" font-size="22" font-weight="900" fill="#161b28" text-anchor="middle">전구: 여러 색 · 사방으로 퍼짐</text>
+      <g data-step="1">
+        <rect x="780" y="118" width="130" height="44" rx="8" fill="#495057"/><text x="845" y="147" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">레이저</text>
+        <line x1="910" y1="140" x2="1340" y2="140" stroke="#e03131" stroke-width="6"/>
+        <line x1="910" y1="136" x2="1340" y2="132" stroke="#e03131" stroke-width="1" opacity="0.5"/><line x1="910" y1="144" x2="1340" y2="148" stroke="#e03131" stroke-width="1" opacity="0.5"/>
+        <text x="1125" y="190" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">레이저: 한 색 · 거의 퍼지지 않음</text>
+      </g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 퍼짐 정도는 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">한 가지 파장(색)의 빛만 가진다 = <b class="blank" data-n="9" data-step="1">단색성</b></p>
+  <p data-step="2">거의 퍼지지 않고 곧게 나아간다 = <b class="blank" data-n="10" data-step="2">직진성</b></p>
+  <p data-step="3">광자들의 위상이 잘 맞아 간섭을 잘 일으키고, 아주 좁은 곳에 에너지를 모을 수 있다.</p>
+  <aside class="script">
+    <p>전구는 수많은 원자가 제각각 자발 방출한 빛이라 여러 색이 섞이고 사방으로 퍼집니다.</p>
+    <p data-at="1">빈칸 9번, 단색성. 같은 두 준위 사이의 자극 방출로 생긴 광자들이라 파장이 하나예요.</p>
+    <p data-at="2">빈칸 10번, 직진성. 거울 축과 나란한 빛만 증폭되었으니 곧게 나아갑니다. 달 표면에 쏜 레이저도 수 km 정도로만 퍼져요.</p>
+    <p data-at="3">위상이 맞는다는 것은 모든 광자가 발맞춰 행진하는 것과 같습니다. 그래서 홀로그램과 간섭계에 레이저를 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 9 첫 추리의 답 -->
+<section class="slide" id="s-answer" data-title="첫 추리의 답" data-part="② 레이저 빛의 특징">
+  <p class="kicker">② 첫 추리의 답 · 오개념 바로잡기</p>
+  <h2>레이저는 모은 빛이 아니라 복제된 빛</h2>
+  <div class="cols">
+    <div class="card yel">
+      <h3>첫 추리의 답 · ㉡</h3>
+      <p>손전등 빛은 여러 색이 섞이고 위상이 제각각인 자발 방출 빛이다. 렌즈로 모아도 단색성·직진성이 생기지 않고, 초점을 지나면 다시 퍼진다.</p>
+      <p class="mt">레이저는 자극 방출로 똑같은 광자를 연쇄적으로 만들어 증폭한 빛이다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <h3>레이저는 빨간색뿐?</h3>
+      <p>레이저 빛의 색(파장)은 사용하는 <b class="blank" data-n="11" data-step="1">매질</b>의 에너지 준위 차이로 정해진다.</p>
+      <p class="mt">초록·파랑 레이저도 있고, 광통신에는 눈에 보이지 않는 적외선 레이저를 쓴다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다. 손전등 빛을 아무리 모아도 레이저가 되지 않아요.</p>
+    <p data-at="1">빈칸 11번, 매질. 레이저 포인터는 값싼 빨간 레이저가 많아서 레이저는 빨갛다는 생각이 생겼습니다. 매질을 바꾸면 다양한 파장의 레이저를 만들 수 있어요.</p>
+  </aside>
+</section>
+
+<!-- 10 광통신 -->
+<section class="slide" id="s-fiber" data-title="광섬유 통신" data-part="③ 레이저의 이용">
+  <p class="kicker">③ 디지털 광통신</p>
+  <h2>빛의 깜박임으로 정보를 보낸다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="광섬유: 굴절률이 큰 코어를 굴절률이 작은 클래딩이 감싼다. 레이저 빛이 코어와 클래딩의 경계에서 전반사하며 멀리까지 나아간다. 빛의 켜짐과 꺼짐이 1과 0의 디지털 신호가 된다">
+      <rect x="40" y="128" width="100" height="44" rx="8" fill="#495057"/><text x="90" y="157" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">레이저</text>
+      <rect x="150" y="80" width="1000" height="140" rx="10" fill="#e9ecef" stroke="#868e96" stroke-width="3"/>
+      <rect x="150" y="110" width="1000" height="80" fill="#d0ebff"/>
+      <polyline points="150,150 230,112 400,188 570,112 740,188 910,112 1080,188 1150,155" fill="none" stroke="#e03131" stroke-width="5"/>
+      <text x="400" y="62" font-size="20" font-weight="800" fill="#495057" text-anchor="middle">클래딩 (굴절률 작음)</text>
+      <text x="800" y="62" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">코어 (굴절률 큼)</text>
+      <line x1="800" y1="70" x2="800" y2="108" stroke="#1864ab" stroke-width="2"/>
+      <g data-step="2" text-anchor="middle"><text x="1280" y="130" font-size="22" font-weight="900" fill="#161b28">빛 켜짐·꺼짐</text>
+        <text x="1280" y="170" font-size="26" font-weight="900" fill="#c92a2a">1 0 1 1 0</text></g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 굵기·각도는 과장 (실제 지름은 머리카락 정도)</text>
+    </svg>
+  </div>
+  <p data-step="1">레이저 빛을 머리카락 굵기의 가는 유리 섬유인 <b class="blank" data-n="12" data-step="1">광섬유</b> 속으로 보내 정보를 전달한다.</p>
+  <p data-step="2">빛이 코어와 클래딩 경계에서 <b class="blank" data-n="13" data-step="2">전반사</b>하며 새지 않고 멀리 가고, 빛의 깜박임이 1과 0의 디지털 신호가 된다.</p>
+  <aside class="script">
+    <p>인터넷 데이터의 대부분은 바닷속 광케이블을 따라 대륙 사이를 오갑니다.</p>
+    <p data-at="1">빈칸 12번, 광섬유. 레이저는 단색이고 곧게 나아가 가는 섬유 속에 넣기 좋습니다.</p>
+    <p data-at="2">빈칸 13번, 전반사. 굴절률이 큰 코어에서 작은 클래딩 쪽으로 비스듬히 가는 빛은 경계에서 모두 반사돼요. 1초에 수십억 번 깜박여 엄청난 양의 정보를 보냅니다.</p>
+  </aside>
+</section>
+
+<!-- 11 레이저의 이용 -->
+<section class="slide soft" id="s-use" data-title="레이저의 이용" data-part="③ 레이저의 이용">
+  <p class="kicker">③ 현대 문명 속 레이저</p>
+  <h2>병원에서, 공장에서, 박물관에서</h2>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><h3>의료</h3><p>좁은 곳에 에너지를 모아 시력 교정 수술, 피부 치료, 출혈이 적은 수술에 쓴다.</p></div>
+    <div class="card" data-step="1"><h3>산업·측정</h3><p>금속 절단과 용접, 반도체 가공, 바코드 판독, 거리를 재는 라이다(자율 주행), 달까지의 거리 측정에 쓴다.</p></div>
+    <div class="card yel" data-step="2"><h3>문화·정보</h3><p>그림 표면의 때만 골라 없애는 미술품 복원, 광디스크, 광통신으로 현대 사회의 정보 흐름을 떠받친다.</p></div>
+  </div>
+  <aside class="script">
+    <p>레이저의 성질 세 가지, 단색성·직진성·에너지 집중을 떠올리며 각 이용이 어떤 성질 덕분인지 묻습니다.</p>
+    <p data-at="1">라이다는 레이저를 쏘고 돌아오는 시간을 재서 거리를 압니다. 직진성 덕분이에요.</p>
+    <p data-at="2">미술품 복원은 때만 흡수하는 파장을 골라 쓰는 단색성 덕분입니다. 레이저가 없는 현대 문명을 상상해 보게 하세요.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">들뜬 원자에 같은 에너지의 광자가 지나가면 똑같은 광자를 하나 더 내놓는다(자극 방출).</li>
+    <li data-k="2">밀도 반전 상태에서 자극 방출이 연쇄적으로 일어나고, 두 거울 사이를 오가며 빛이 증폭된다.</li>
+    <li data-k="3">레이저 빛은 단색성, 직진성을 가지며 위상이 잘 맞는다. 색은 매질에 따라 다르다.</li>
+    <li data-k="4">광섬유 속에서 전반사하는 레이저 빛으로 디지털 정보를 보내며, 의료·산업·측정·복원에도 쓴다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 레이저에서 빛이 증폭되는 주된 과정은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">자극 방출</div>
+        <div class="opt wrong" data-step="1">자발 방출</div>
+        <div class="opt wrong" data-step="1">빛의 흡수</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 광섬유 속 빛이 새지 않고 멀리 가는 까닭은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">경계에서 전반사하기 때문</div>
+        <div class="opt wrong" data-step="2">빛이 회절하기 때문</div>
+        <div class="opt wrong" data-step="2">빛이 편광되기 때문</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 자극 방출. 자발 방출은 전등 빛처럼 제각각인 빛을 만듭니다.</p>
+    <p data-at="2">2번은 전반사. 코어의 굴절률이 클래딩보다 커서 일어납니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 단원 돌아보기" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 단원 돌아보기</h2>
+  <div class="cols">
+    <div class="card"><h3>레이저를 눈에 비추면 안 되는 까닭</h3><p>같은 1 mW라도 전구 빛과 달리 레이저 빛은 왜 눈에 위험할까요? 오늘 배운 레이저 빛의 특징으로 설명해 보세요.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>Ⅱ 빛과 정보 통신 돌아보기</h3><p>간섭과 회절 → 광학 기기 → 편광 → 광전 효과 → 레이저. 다음 단원 Ⅲ 양자와 미시 세계는 01 입자-파동 이중성에서 시작합니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>레이저는 퍼지지 않아 에너지가 눈의 망막 한 점에 모두 모입니다. 수정체가 그 빛을 다시 아주 작은 점으로 모으니 망막이 손상될 수 있어요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 저항, 축전기, 인덕터 (전자기와 양자 Ⅰ 04)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #e04-quiz .opt, #e04-check .opt { font-size: 27px; padding: 14px 22px; }
+  #e04-app .cols { grid-template-columns: repeat(3, 1fr); }
+  .ctab { border-collapse: collapse; font-size: 27px; width: 100%; background: #fff; border-radius: 16px; }
+  .ctab th, .ctab td { border-bottom: 2px solid #dee2e6; padding: 14px 18px; text-align: left; }
+  .ctab th { color: #5c677d; font-size: 23px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="e04-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="저항, 축전기, 인덕터의 회로 기호">
+      <g fill="none" stroke="#adb5bd" stroke-width="6" stroke-linejoin="round">
+        <path d="M300 250 H360 L380 210 L410 290 L440 210 L470 290 L500 210 L520 250 H580"/>
+        <path d="M680 250 H780 M780 180 V320 M820 180 V320 M820 250 H920"/>
+        <path d="M1020 250 H1070 a30 30 0 0 1 60 0 a30 30 0 0 1 60 0 a30 30 0 0 1 60 0 H1300"/>
+      </g>
+      <g font-size="26" font-weight="800" fill="#74c0fc" text-anchor="middle"><text x="440" y="360">저항</text><text x="800" y="360">축전기</text><text x="1160" y="360">인덕터</text></g>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">전자기와 양자 · Ⅰ 전자기적 상호작용 · 04</p>
+    <h1>저항, 축전기, 인덕터</h1>
+    <p class="sub" data-step="1">에너지를 열로 바꾸거나, 담아 두거나</p>
+  </div>
+  <aside class="script">
+    <p>전자기 단원에서 배운 전기장과 자기장이 회로 부품 속에서 어떻게 쓰이는지 정리하는 시간입니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">세 부품을 에너지 관점에서 봅니다. 저항은 열로 바꾸고, 축전기와 인덕터는 담아 둡니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="e04-hook" data-title="첫 추리 — 카메라 플래시" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>건전지 몇 개로 눈부신 플래시를 어떻게 터뜨릴까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>건전지로 꼬마전구를 켜면 흐릿하게 빛난다.</p>
+      <p class="mt">그런데 같은 건전지를 넣은 카메라는 한순간 눈부신 플래시를 터뜨린다.</p>
+      <p class="mt">플래시를 쓴 뒤 몇 초 기다려야 다시 터진다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>기다리는 몇 초 동안 카메라 안에서는 무슨 일이 일어날까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 중에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>필름 카메라나 일회용 카메라에서 ‘삐이’ 하는 충전음을 들어 본 학생이 있을 거예요.</p>
+    <p data-at="1">답은 주지 않고 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="e04-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>세 부품, 세 가지 에너지 처리</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">저항 — 열로</li>
+        <li data-k="②">축전기 — 전기장에 저장</li>
+        <li data-k="③">인덕터 — 자기장에 저장</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>휴대 전화 하나에도 이 세 부품이 수백 개씩 들어 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 4 저항 -->
+<section class="slide" id="e04-res" data-title="저항" data-part="① 저항">
+  <p class="kicker">① 저항 · 전기 에너지를 열로</p>
+  <h2>P = VI = I²R</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>전자가 원자와 부딪치며 전기 에너지가 <b class="blank" data-n="1" data-step="1">열에너지</b>로 바뀐다</p>
+      <p class="mt">전열기, 헤어드라이어, 전기밥솥, 퓨즈</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>10 Ω 저항에 2 A가 흐르면</p>
+      <p class="mt">P = I²R = 2² × 10 = <b class="blank" data-n="2" data-step="2">40</b> W</p>
+      <p class="mt" data-step="3">1초에 40 J씩 열로 바뀐다 — 되돌릴 수 없다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>저항 속을 지나는 전자는 원자들과 부딪치며 에너지를 잃고, 원자는 더 크게 진동합니다.</p>
+    <p data-at="1">빈칸 1번, 열에너지입니다. 전열기는 이것을 일부러 쓰는 장치예요.</p>
+    <p data-at="2">전력은 전류의 제곱에 저항을 곱합니다. 빈칸 2번, 40 W.</p>
+    <p data-at="3">저항에서 열로 바뀐 에너지는 회로로 돌아오지 않습니다. 이 점이 나머지 둘과 다릅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 축전기 -->
+<section class="slide soft" id="e04-cap" data-title="축전기" data-part="② 축전기">
+  <p class="kicker">② 축전기 · 두 금속판</p>
+  <h2>Q = CV</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="전지에 연결된 두 평행 금속판에 양전하와 음전하가 모이고 그 사이에 전기장이 생긴다">
+        <defs><marker id="e04c-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b5bdb"/></marker></defs>
+        <rect x="250" y="60" width="18" height="240" fill="#868e96"/><rect x="490" y="60" width="18" height="240" fill="#868e96"/>
+        <g font-size="24" font-weight="900" text-anchor="middle"><g fill="#e03131"><text x="230" y="100">+</text><text x="230" y="150">+</text><text x="230" y="200">+</text><text x="230" y="250">+</text><text x="230" y="300">+</text></g>
+          <g fill="#1971c2"><text x="530" y="100">−</text><text x="530" y="150">−</text><text x="530" y="200">−</text><text x="530" y="250">−</text><text x="530" y="300">−</text></g></g>
+        <g data-step="2" stroke="#3b5bdb" stroke-width="3" marker-end="url(#e04c-b)"><line x1="275" y1="90" x2="480" y2="90"/><line x1="275" y1="150" x2="480" y2="150"/><line x1="275" y1="210" x2="480" y2="210"/><line x1="275" y1="270" x2="480" y2="270"/></g>
+        <g data-step="2"><text x="380" y="50" font-size="19" font-weight="800" fill="#3b5bdb" text-anchor="middle">전기장</text></g>
+        <path d="M259 300 V360 H340 M420 360 H499 V300" fill="none" stroke="#495057" stroke-width="3"/>
+        <line x1="340" y1="340" x2="340" y2="380" stroke="#495057" stroke-width="4"/><line x1="360" y1="350" x2="360" y2="370" stroke="#495057" stroke-width="6"/>
+        <line x1="400" y1="340" x2="400" y2="380" stroke="#495057" stroke-width="4"/><line x1="420" y1="350" x2="420" y2="370" stroke="#495057" stroke-width="6"/>
+        <text x="380" y="398" font-size="16" fill="#5c677d" text-anchor="middle">전지</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>전지가 한 판의 전자를 다른 판으로 옮긴다 → 두 판에 +Q, −Q</p>
+      <p class="mt" data-step="1">Q가 전압 V에 비례 → 비례 상수 C = <b class="blank" data-n="3" data-step="1">전기 용량</b> (단위 F)</p>
+      <p class="mt" data-step="1">100 μF, 10 V → Q = 1 × 10⁻³ C</p>
+      <p class="mt" data-step="2">에너지는 두 판 사이의 <b class="blank" data-n="4" data-step="2">전기장</b>에 저장된다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>축전기는 두 금속판을 가까이 마주 놓은 것입니다. 판 사이에는 공기나 유전체가 있어 전류가 건너가지 못해요.</p>
+    <p data-at="1">전압을 두 배로 걸면 전하도 두 배 모입니다. 그 비례 상수가 빈칸 3번, 전기 용량입니다. 판이 넓고 가까울수록, 지난 시간처럼 유전체를 넣을수록 커집니다.</p>
+    <p data-at="2">두 판 사이에 생긴 빈칸 4번, 전기장에 에너지가 담깁니다.</p>
+  </aside>
+</section>
+
+<!-- 6 충전 그래프 -->
+<section class="slide" id="e04-charge" data-title="축전기 충전 그래프" data-part="② 축전기">
+  <p class="kicker">② 축전기 · 저항을 거쳐 충전할 때</p>
+  <h2>전압은 차오르고, 전류는 잦아든다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="충전할 때 축전기 전압은 전원 전압까지 점점 느리게 오르고, 전류는 처음에 크다가 0으로 줄어든다">
+        <line x1="80" y1="340" x2="730" y2="340" stroke="#495057" stroke-width="3"/><line x1="80" y1="340" x2="80" y2="40" stroke="#495057" stroke-width="3"/>
+        <line x1="80" y1="80" x2="730" y2="80" stroke="#adb5bd" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="72" y="86" font-size="17" font-weight="800" fill="#495057" text-anchor="end">V₀</text>
+        <path id="e04-vc" d="" fill="none" stroke="#e8590c" stroke-width="5"/>
+        <path data-step="1" id="e04-ic" d="" fill="none" stroke="#1971c2" stroke-width="4" stroke-dasharray="12 7"/>
+        <text x="560" y="70" font-size="19" font-weight="800" fill="#d9480f">축전기 전압</text>
+        <g data-step="1"><text x="190" y="140" font-size="19" font-weight="800" fill="#1864ab">전류</text></g>
+        <text x="730" y="372" font-size="17" fill="#5c677d" text-anchor="end">시간 →</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>처음엔 빨리, 점점 느리게 충전된다</p>
+      <p class="mt" data-step="1">전류는 처음에 가장 크고 점점 줄어든다</p>
+      <p class="mt" data-step="2">충전이 끝나면 축전기 전압 = <b class="blank" data-n="5" data-step="2">전원 전압</b>, 전류 0</p>
+      <p class="mt" data-step="3">저장 에너지 U = ½CV²</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>저항을 거쳐 충전합니다. 계산해서 그린 그래프입니다.</p>
+    <p data-at="1">판에 전하가 쌓일수록 같은 부호끼리 밀어내 더 넣기 힘들어집니다. 그래서 전류는 점점 줄어요.</p>
+    <p data-at="2">축전기 전압이 빈칸 5번, 전원 전압과 같아지면 전류가 멈춥니다. 직류에서 다 찬 축전기는 끊긴 회로처럼 행동합니다.</p>
+    <p data-at="3">담긴 에너지는 ½CV². 전압을 두 배로 하면 네 배입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 플래시 -->
+<section class="slide soft" id="e04-flash" data-title="첫 추리의 답 — 모았다가 한꺼번에" data-part="② 축전기">
+  <p class="kicker">② 축전기 · 첫 추리의 답</p>
+  <h2>천천히 모아서 한순간에 쏟는다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>몇 초 동안 100 μF 축전기를 300 V까지 충전</p>
+      <p class="mt">U = ½ × 100 × 10⁻⁶ × 300² = <b class="blank" data-n="6" data-step="1">4.5</b> J</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>이 에너지를 0.001 s 만에 방출하면</p>
+      <p class="big mt">P = 4.5 ÷ 0.001 = 4500 W</p>
+      <p class="mt" data-step="3">에너지 양은 작아도 짧은 시간에 쏟으면 전력이 크다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>첫 추리의 답입니다. 기다리는 몇 초 동안 카메라는 축전기를 충전합니다. 전압은 회로가 건전지 전압을 높여서 만듭니다.</p>
+    <p data-at="1">담긴 에너지는 빈칸 6번, 4.5 J입니다. 사과를 45 cm 들어 올리는 정도로 크지 않아요.</p>
+    <p data-at="2">그런데 이것을 천분의 1초에 쏟으면 4500 W, 전기난로 두세 대 수준입니다.</p>
+    <p data-at="3">건전지는 이렇게 큰 전류를 한꺼번에 내지 못합니다. 축전기는 에너지를 모았다가 빠르게 내놓는 저수지 역할을 합니다.</p>
+  </aside>
+</section>
+
+<!-- 8 인덕터 -->
+<section class="slide" id="e04-ind" data-title="인덕터와 자체 유도" data-part="③ 인덕터">
+  <p class="kicker">③ 인덕터 · 감은 코일</p>
+  <h2>자기 전류의 변화도 방해한다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>코일의 전류가 변하면 → 코일 자신의 자기 선속이 변한다</p>
+      <p class="mt">→ 코일 스스로에 유도 기전력 = <b class="blank" data-n="7" data-step="1">자체 유도</b></p>
+      <p class="mt">방향은 렌츠 법칙: 전류가 늘면 늘지 못하게, 줄면 줄지 못하게</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>전류가 흐르는 동안 코일 속 <b class="blank" data-n="8" data-step="2">자기장</b>에 에너지가 저장된다</p>
+      <p class="mt">저장 에너지 U = ½LI² (L: 자체 유도 계수, 단위 H)</p>
+      <p class="mt" data-step="3">스위치를 끄는 순간 불꽃 → 저장된 에너지가 쏟아진다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 시간에는 자석이 코일의 선속을 바꾸었습니다. 이번에는 코일에 흐르는 전류가 스스로 선속을 바꿉니다.</p>
+    <p data-at="1">그래서 코일 자신에게 기전력이 생깁니다. 빈칸 7번, 자체 유도. 언제나 전류의 변화를 방해합니다.</p>
+    <p data-at="2">에너지는 빈칸 8번, 코일 속 자기장에 담깁니다. 축전기의 전기장과 짝을 이루죠.</p>
+    <p data-at="3">큰 전동기 스위치를 끌 때 튀는 불꽃은 갑자기 줄어드는 전류를 막으려고 생긴 큰 기전력 때문입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 인덕터 전류 그래프 -->
+<section class="slide soft" id="e04-indgraph" data-title="인덕터 전류 그래프" data-part="③ 인덕터">
+  <p class="kicker">③ 인덕터 · 직류 전원에 연결할 때 (흔한 오해)</p>
+  <h2>인덕터는 직류를 계속 막을까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="스위치를 닫으면 인덕터 전류는 0에서 점점 늘어 일정해지고, 자체 유도 기전력은 처음에 크다가 0이 된다">
+        <line x1="80" y1="340" x2="730" y2="340" stroke="#495057" stroke-width="3"/><line x1="80" y1="340" x2="80" y2="40" stroke="#495057" stroke-width="3"/>
+        <line x1="80" y1="80" x2="730" y2="80" stroke="#adb5bd" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="72" y="86" font-size="17" font-weight="800" fill="#495057" text-anchor="end">V/R</text>
+        <path id="e04-il" d="" fill="none" stroke="#1971c2" stroke-width="5"/>
+        <path data-step="1" id="e04-el" d="" fill="none" stroke="#e8590c" stroke-width="4" stroke-dasharray="12 7"/>
+        <text x="560" y="70" font-size="19" font-weight="800" fill="#1864ab">인덕터 전류</text>
+        <g data-step="1"><text x="104" y="122" font-size="19" font-weight="800" fill="#d9480f">자체 유도 기전력</text></g>
+        <text x="730" y="372" font-size="17" fill="#5c677d" text-anchor="end">시간 →</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>스위치를 닫으면 전류가 곧바로 커지지 못하고 서서히 는다</p>
+      <p class="mt" data-step="1">전류가 일정해지면 선속 변화가 없어 자체 유도 기전력 = <b class="blank" data-n="9" data-step="1">0</b></p>
+      <p class="mt" data-step="2">→ 직류가 안정되면 인덕터는 그냥 도선 (전류 V/R)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>인덕터와 저항을 직류 전원에 연결합니다. 축전기 그래프와 모양이 닮았지만, 이번에는 전류가 차오릅니다.</p>
+    <p data-at="1">자체 유도 기전력은 전류가 변하는 동안만 있습니다. 전류가 일정해지면 빈칸 9번, 0이에요.</p>
+    <p data-at="2">그래서 인덕터가 직류를 계속 막는다는 생각은 오해입니다. 막는 것은 ‘변화’뿐이고, 직류가 자리 잡으면 코일 도선의 작은 저항만 남습니다. 교류처럼 계속 변하는 전류는 계속 방해하죠.</p>
+  </aside>
+</section>
+
+<!-- 10 비교 -->
+<section class="slide" id="e04-compare" data-title="세 부품 비교" data-part="③ 인덕터">
+  <p class="kicker">③ 인덕터 · 세 부품을 나란히</p>
+  <h2>축전기와 인덕터도 에너지를 없앨까?</h2>
+  <table class="ctab">
+    <tr><th>부품</th><th>에너지가 가는 곳</th><th>저장 에너지</th><th>되돌려 주나?</th></tr>
+    <tr><td><b>저항</b></td><td>열에너지</td><td>—</td><td>아니요 (I²R만큼 계속 열)</td></tr>
+    <tr data-step="1"><td><b>축전기</b></td><td>두 판 사이 전기장</td><td>½CV²</td><td>예 (방전)</td></tr>
+    <tr data-step="1"><td><b>인덕터</b></td><td>코일 속 자기장</td><td>½LI²</td><td>예 (전류가 줄 때)</td></tr>
+  </table>
+  <p class="big center" style="margin-top:40px" data-step="2">이상적인 축전기와 인덕터는 에너지를 없애지 않고 <b class="blank" data-n="10" data-step="2">저장</b>했다가 회로에 돌려준다</p>
+  <aside class="script">
+    <p>세 부품 모두 전류의 흐름을 방해하는 듯 보여서, 셋 다 에너지를 열로 없앤다고 생각하기 쉽습니다.</p>
+    <p data-at="1">축전기는 전기장, 인덕터는 자기장에 담아 둡니다.</p>
+    <p data-at="2">빈칸 10번, 저장했다가 돌려줍니다. 열로 잃는 것은 저항뿐이에요. 실제 부품은 도선 저항 때문에 조금 잃긴 합니다.</p>
+  </aside>
+</section>
+
+<!-- 11 전원 장치 -->
+<section class="slide soft" id="e04-power" data-title="전원 장치 속 세 부품" data-part="④ 활용">
+  <p class="kicker">④ 활용 · 휴대 전화 충전기 속</p>
+  <h2>220 V 교류를 5 V 직류로</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 330" aria-label="교류 220 볼트가 변압기, 정류기, 축전기를 거쳐 5 볼트 직류가 되는 블록도와 각 단계 전압 파형">
+      <defs><marker id="e04p-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+      <g font-size="24" font-weight="800" text-anchor="middle">
+        <rect x="40" y="40" width="220" height="80" rx="14" fill="#fff" stroke="#868e96" stroke-width="3"/><text x="150" y="90" fill="#1c3a5e">교류 220 V</text>
+        <rect x="380" y="40" width="220" height="80" rx="14" fill="#fff" stroke="#e8590c" stroke-width="3"/><text x="490" y="90" fill="#d9480f">변압기</text>
+        <rect x="720" y="40" width="220" height="80" rx="14" fill="#fff" stroke="#868e96" stroke-width="3"/><text x="830" y="90" fill="#1c3a5e">정류(다이오드)</text>
+        <rect x="1060" y="40" width="260" height="80" rx="14" fill="#fff" stroke="#1971c2" stroke-width="3"/><text x="1190" y="90" fill="#1864ab">축전기 → 5 V 직류</text>
+      </g>
+      <g stroke="#495057" stroke-width="4" marker-end="url(#e04p-k)"><line x1="262" y1="80" x2="372" y2="80"/><line x1="602" y1="80" x2="712" y2="80"/><line x1="942" y1="80" x2="1052" y2="80"/></g>
+      <g fill="none" stroke-width="4">
+        <path id="e04-w1" stroke="#495057"/><path id="e04-w2" stroke="#d9480f"/><path id="e04-w3" stroke="#495057"/>
+        <g data-step="1"><path id="e04-w4" stroke="#1971c2"/></g>
+      </g>
+      <g stroke="#dee2e6" stroke-width="2"><line x1="40" y1="230" x2="260" y2="230"/><line x1="380" y1="230" x2="600" y2="230"/><line x1="720" y1="290" x2="940" y2="290"/><line x1="1060" y1="290" x2="1320" y2="290"/></g>
+    </svg>
+  </div>
+  <p class="big center" data-step="1">울퉁불퉁한 전압 사이사이를 <b class="blank" data-n="11" data-step="1">축전기</b>가 채워 고르게 만든다</p>
+  <aside class="script">
+    <p>휴대 전화 충전기 속을 단계별로 봅니다. 아래 그래프는 각 단계의 전압 모양입니다.</p>
+    <p>먼저 변압기가 전압을 낮추고, 다이오드가 음의 부분을 뒤집어 한 방향으로만 흐르게 합니다. 그래도 전압이 출렁이죠.</p>
+    <p data-at="1">빈칸 11번, 축전기가 전압이 높을 때 충전했다가 낮을 때 내놓아 고르게 만듭니다. 실제 충전기는 인덕터와 축전기를 빠르게 켜고 끄는 방식도 함께 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 12 활용 -->
+<section class="slide" id="e04-app" data-title="생활 속 세 부품" data-part="④ 활용">
+  <p class="kicker">④ 활용 · 저장하고 바꾸고</p>
+  <h2>어디에 쓰일까?</h2>
+  <div class="cols mt2">
+    <div class="card" data-step="1"><h3>카메라 플래시</h3><p>축전기에 모았다가 한순간에 방출</p></div>
+    <div class="card" data-step="2"><h3>무선 충전기</h3><p>충전 패드의 코일에 흐르는 교류가 만든 변하는 자기장이 휴대 전화 코일에 전류를 만든다 → <b class="blank" data-n="12" data-step="2">전자기 유도</b></p></div>
+    <div class="card" data-step="3"><h3>형광등 안정기</h3><p>인덕터가 켜는 순간 높은 전압을 만들고, 켜진 뒤에는 전류가 지나치게 커지지 않게 막는다</p></div>
+  </div>
+  <aside class="script">
+    <p>세 부품은 함께 쓰일 때가 많습니다.</p>
+    <p data-at="1">플래시는 오늘 본 축전기입니다.</p>
+    <p data-at="2">무선 충전은 두 코일 사이의 빈칸 12번, 전자기 유도입니다. 선이 없는 변압기라고 보면 됩니다.</p>
+    <p data-at="3">구형 형광등의 안정기는 인덕터입니다. 전류를 끊는 순간 자체 유도로 높은 전압을 만들어 불을 켭니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide soft" id="e04-check" data-title="확인 — 늦게 켜지는 전구" data-part="정리">
+  <p class="kicker">확인 · 전구 A는 저항과, 전구 B는 인덕터와 직렬 (두 가지 저항값은 같다)</p>
+  <h2>직류 스위치를 닫으면 두 전구는?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ A가 늦게 켜진다</div>
+    <div class="opt right" data-step="1">㉡ B가 늦게 밝아지고, 결국 둘의 밝기가 같아진다</div>
+    <div class="opt wrong" data-step="1">㉢ B는 끝내 켜지지 않는다</div>
+  </div>
+  <p class="big center mt2" data-step="2">자체 유도는 전류가 <span class="c-orange">변하는 동안만</span> 방해한다</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. 인덕터는 전류가 느는 것을 방해해서 B가 천천히 밝아집니다. 전류가 일정해지면 방해가 사라져 같은 밝기가 됩니다.</p>
+    <p data-at="2">㉢을 고른 학생은 ‘인덕터는 직류를 막는다’는 오해를 가진 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide" id="e04-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>열로 바꾸거나, 장에 담거나</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">저항: 전기 에너지 → <b>열에너지</b>, P = I²R (2 A, 10 Ω → 40 W)</li>
+    <li data-k="2" data-step="2">축전기: Q = CV (<b>전기 용량</b>) · <b>전기장</b>에 ½CV² 저장 · 다 차면 <b>전원 전압</b>, 전류 0</li>
+    <li data-k="3" data-step="3">인덕터: <b>자체 유도</b>로 전류 변화 방해 · <b>자기장</b>에 ½LI² 저장 · 일정한 직류에서는 기전력 0</li>
+    <li data-k="4" data-step="4">축전기·인덕터는 에너지를 <b>저장</b>했다 돌려준다 · 플래시, 전원 장치(<b>축전기</b>), 무선 충전(<b>전자기 유도</b>)</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리, 플래시를 기다리는 몇 초 동안의 일을 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide soft" id="e04-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 전기 용량 50 μF인 축전기를 10 V로 충전했다. 저장된 전하량은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ 5 × 10⁻⁴ C</div>
+        <div class="opt wrong" data-step="1">㉡ 5 × 10⁻⁶ C</div>
+        <div class="opt wrong" data-step="1">㉢ 500 C</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 같은 축전기의 충전 전압을 2배로 하면 저장 에너지는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 2배</div>
+        <div class="opt right" data-step="2">㉡ 4배</div>
+        <div class="opt wrong" data-step="2">㉢ 그대로</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 50 × 10⁻⁶ × 10 = 5 × 10⁻⁴ C. 마이크로를 10⁻⁶로 바꾸는 것이 핵심입니다.</p>
+    <p data-at="2">2번은 ㉡. ½CV²이므로 전압의 제곱에 비례합니다.</p>
+  </aside>
+</section>
+
+<!-- 16 다음 -->
+<section class="slide dark" id="e04-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>축전기로 LED 켜기</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>큰 전기 용량의 축전기(예: 1 F, 5.5 V용)를 건전지 두 개(3 V)로 10초 동안 충전한 뒤, 건전지를 떼고 LED에 연결해 보자. LED는 얼마나 오래 켜질까? 충전 시간을 1초로 줄이면? (축전기의 + − 방향과 정격 전압을 꼭 지킨다)</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 05 현대 문명과 반도체</h3><p>저항, 축전기, 인덕터에 이어 현대 전자 기기의 핵심인 반도체 소자를 봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>LED가 점점 어두워지며 꺼지는 모습이 오늘 본 방전 그래프와 같습니다. 축전기를 거꾸로 연결하거나 정격 전압을 넘기면 위험하니 꼭 안내합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    /* 충전 곡선: 1 − e^(−t/τ), 감소 곡선: e^(−t/τ). 화면: x 80~720, 값 1 → y 80, 0 → y 340 */
+    function curve(fn) { var d = ""; for (var x = 80; x <= 720; x += 5) { var t = (x - 80) / 130, y = 340 - fn(t) * 260; d += (x === 80 ? "M" : " L") + x + " " + y.toFixed(1); } return d; }
+    var up = function (t) { return 1 - Math.exp(-t); }, down = function (t) { return Math.exp(-t); };
+    document.getElementById("e04-vc").setAttribute("d", curve(up));
+    document.getElementById("e04-ic").setAttribute("d", curve(down));
+    document.getElementById("e04-il").setAttribute("d", curve(up));
+    document.getElementById("e04-el").setAttribute("d", curve(down));
+    /* 전원 장치 파형 */
+    function wave(id, x0, y0, amp, kind) {
+      var d = "";
+      for (var i = 0; i <= 110; i++) {
+        var x = x0 + i * 2, ph = i / 110 * 4 * Math.PI, s = Math.sin(ph), v;
+        if (kind === "ac") v = s; else if (kind === "rect") v = Math.abs(s);
+        else { /* 축전기가 메운 전압: 봉우리에서 조금씩만 내려가다 다음 봉우리에 다시 충전 */ var fr = (((ph - Math.PI / 2) % Math.PI) + Math.PI) % Math.PI / Math.PI; v = Math.max(Math.abs(s), 1 - 0.15 * fr); }
+        d += (i ? " L" : "M") + x + " " + (y0 - v * amp).toFixed(1);
+      }
+      document.getElementById(id).setAttribute("d", d);
+    }
+    wave("e04-w1", 40, 230, 70, "ac");
+    wave("e04-w2", 380, 230, 30, "ac");
+    wave("e04-w3", 720, 290, 60, "rect");
+    wave("e04-w4", 1060, 290, 60, "smooth");
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

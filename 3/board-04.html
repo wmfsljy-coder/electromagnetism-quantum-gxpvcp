@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 불확정성 원리와 현대의 원자 모형 (전자기와 양자 Ⅲ 04)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 34px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 12px 26px; }
+  .dtab { width: 100%; border-collapse: collapse; font-size: 27px; margin-top: 8px; }
+  .dtab th, .dtab td { border: 2px solid #ced4da; padding: 12px 14px; text-align: center; }
+  .dtab th { background: #e7f0ff; font-weight: 900; }
+  .dtab td:first-child { font-weight: 900; background: #f8f9fa; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="원자핵 둘레에 그려진 보어의 원 궤도 위로, 전자를 발견할 확률을 점으로 찍은 전자 구름이 겹쳐진다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">전자기와 양자 · Ⅲ 양자와 미시 세계 · 04</p>
+    <h1>불확정성 원리와 현대의 원자 모형</h1>
+    <p class="sub" data-step="1">궤도 대신 구름으로 그리는 원자</p>
+  </div>
+  <aside class="script">
+    <p>중학교 때부터 원자는 원자핵 둘레를 전자가 동그랗게 도는 그림으로 배웠습니다. 보어의 원자 모형입니다.</p>
+    <p data-at="1">오늘은 왜 그 궤도를 버리고 흐릿한 구름으로 원자를 그리게 되었는지 봅니다. 열쇠는 불확정성 원리입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="전자에 빛을 비추면" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>전자가 어디 있는지 보려고 빛을 비추면?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>야구공에 빛을 비추면 반사된 빛으로 공의 위치를 압니다. 빛이 부딪쳐도 공은 꿈쩍하지 않습니다. 이번에는 아주 가벼운 <b>전자</b> 하나의 위치를 알아내려고 빛을 비춥니다.</p>
+      <p class="big mt">전자에게는 무슨 일이 생길까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 공처럼 아무 변화 없이 위치만 알게 된다</div>
+        <div class="opt">㉡ 빛에 부딪혀 전자의 운동이 바뀐다</div>
+        <div class="opt">㉢ 빛을 모두 반사해 더 또렷하게 보인다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>광자도 운동량을 가진 알갱이라는 것을 떠올린 학생은 ㉡을 고릅니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 다음 장면에서 확인합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>위치와 운동량</b><span>입자의 상태를 나타내는 두 물리량</span></div>
+    <div class="card"><b>불확정성 원리</b><span>둘을 동시에 정확히 알 수 없다</span></div>
+    <div class="card"><b>보어 원자 모형</b><span>전자가 정해진 원 궤도를 돈다</span></div>
+    <div class="card"><b>전자 구름</b><span>발견 확률을 점의 밀도로 그림</span></div>
+    <div class="card"><b>오비탈</b><span>전자가 발견될 확률 분포</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 빛으로 전자 보기 -->
+<section class="slide" id="s-see" data-title="빛으로 전자 보기" data-part="① 불확정성 원리">
+  <p class="kicker">① 불확정성 원리 · 사고 실험</p>
+  <h2>보려고 비춘 빛이 전자를 밀쳐 버린다</h2>
+  <svg id="phSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="충돌 전: 광자가 멈춰 있는 전자를 향해 온다. 충돌 후: 광자는 튕겨 나가고 전자도 새로운 방향으로 움직인다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">작은 전자의 위치를 정확히 보려면 회절이 적은, 파장이 <b class="blank" data-n="1" data-step="1">짧은</b> 빛이 필요</p>
+    <p class="cap" data-step="2">에너지가 큰 광자가 부딪혀 전자의 <b class="blank" data-n="2" data-step="2">운동량</b>이 바뀐다</p>
+  </div>
+  <aside class="script">
+    <p>물체를 본다는 것은 물체에 부딪혀 튕겨 나온 빛을 받는다는 뜻입니다.</p>
+    <p data-at="1">빈칸 1번, 짧은. 전자처럼 작은 것은 빛이 회절해서 위치가 흐릿해집니다. 위치를 정확히 알려면 파장이 짧은 빛을 써야 합니다.</p>
+    <p data-at="2">빈칸 2번, 운동량. 그런데 파장이 짧은 빛의 광자는 에너지와 운동량이 큽니다. 야구공은 끄떡없지만 가벼운 전자는 광자에 부딪혀 속도가 바뀝니다. 도입의 답은 ㉡입니다. 위치를 재는 순간 운동량이 흔들립니다.</p>
+  </aside>
+</section>
+
+<!-- 5 짧은 파장 vs 긴 파장 -->
+<section class="slide soft" id="s-trade" data-title="짧은 파장과 긴 파장" data-part="① 불확정성 원리">
+  <p class="kicker">① 불확정성 원리 · 어떤 빛을 써도</p>
+  <h2>위치를 잡으면 운동량이 흐려지고, 반대도 마찬가지</h2>
+  <svg id="trSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="왼쪽: 파장이 짧은 빛은 위치 불확정량이 작지만 운동량 불확정량이 크다. 오른쪽: 파장이 긴 빛은 운동량 불확정량이 작지만 위치 불확정량이 크다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">짧은 파장: 위치 불확정량 Δx는 작지만 운동량 불확정량 Δp가 <b class="blank" data-n="3" data-step="1">커진다</b></p>
+    <p class="cap" data-step="2">긴 파장: 운동량은 덜 바뀌지만 <b class="blank" data-n="4" data-step="2">위치</b>를 정확히 알 수 없다 (Δx가 큼)</p>
+  </div>
+  <aside class="script">
+    <p>위치나 운동량이 어느 범위 안에 있는지, 그 불확실한 정도를 불확정량이라고 하고 Δx, Δp로 씁니다.</p>
+    <p data-at="1">빈칸 3번, 커진다. 짧은 파장의 빛은 위치를 또렷하게 잡아 Δx가 작습니다. 대신 전자를 세게 쳐서 운동량이 얼마나 바뀌었는지 모르게 되므로 Δp가 커집니다.</p>
+    <p data-at="2">빈칸 4번, 위치. 그럼 살살 치는 긴 파장의 빛을 쓰면? 운동량은 덜 바뀌지만 회절로 상이 흐려져 위치를 정확히 알 수 없습니다. 어느 빛을 써도 둘을 한꺼번에 줄일 수 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 불확정성 원리 -->
+<section class="slide" id="s-heis" data-title="불확정성 원리" data-part="① 불확정성 원리">
+  <p class="kicker">① 불확정성 원리 · 하이젠베르크</p>
+  <h2>위치와 운동량은 동시에 정확히 정할 수 없다</h2>
+  <div class="cols" style="grid-template-columns:520px 1fr;gap:40px;align-items:start">
+    <div>
+      <p class="cap" data-step="1">위치와 운동량을 동시에 정확히 측정할 수 없다 → <b class="blank" data-n="5" data-step="1">불확정성 원리</b></p>
+      <p class="mt2" data-step="2"><span class="fml">Δx · Δp ≥ <b class="blank" data-n="6" data-step="2">h/4π</b></span></p>
+      <p class="small mt" data-step="2">h = 6.63 × 10⁻³⁴ J·s · h/4π ≈ 5.3 × 10⁻³⁵ J·s</p>
+    </div>
+    <table class="dtab" data-step="3">
+      <tr><th></th><th>원자 속 전자</th><th>야구공</th></tr>
+      <tr><td>질량</td><td>9.1 × 10⁻³¹ kg</td><td>0.15 kg</td></tr>
+      <tr><td>위치 불확정량 Δx</td><td>10⁻¹⁰ m (원자 크기)</td><td>1 mm</td></tr>
+      <tr><td>Δv의 최솟값</td><td>약 5.8 × 10⁵ m/s</td><td>약 3.5 × 10⁻³¹ m/s</td></tr>
+    </table>
+  </div>
+  <aside class="script">
+    <p>1927년 하이젠베르크는 이 관계를 원리로 정리했습니다.</p>
+    <p data-at="1">빈칸 5번, 불확정성 원리. 입자의 위치와 운동량을 동시에 정확하게 측정할 수는 없습니다.</p>
+    <p data-at="2">빈칸 6번, h/4π. 두 불확정량의 곱은 h/4π보다 작아질 수 없습니다. 한쪽을 절반으로 줄이면 다른 쪽의 최솟값은 2배가 됩니다.</p>
+    <p data-at="3">숫자로 봅니다. 전자를 원자 크기 10⁻¹⁰ m 안에 가두면 Δp ≥ 6.63 × 10⁻³⁴ ÷ (4π × 10⁻¹⁰) ≈ 5.3 × 10⁻²⁵ kg·m/s, 질량으로 나누면 속도가 초속 58만 m 정도 불확실합니다. 엄청나지요. 야구공은 위치를 1 mm까지 알아도 속도 불확정량이 10⁻³¹ m/s 수준이라 전혀 느낄 수 없습니다. h가 아주 작아서 불확정성은 미시 세계에서만 두드러집니다.</p>
+  </aside>
+</section>
+
+<!-- 7 단일 슬릿 -->
+<section class="slide soft" id="s-slit" data-title="좁은 틈을 지나는 전자" data-part="① 불확정성 원리">
+  <p class="kicker">① 불확정성 원리 · 측정 장비 탓일까?</p>
+  <h2>틈을 좁혀 위치를 잡을수록 더 넓게 퍼진다</h2>
+  <svg id="slSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="왼쪽: 넓은 틈을 지난 전자는 스크린에 좁게 모인다. 오른쪽: 좁은 틈을 지난 전자는 회절로 스크린에 넓게 퍼진다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">틈이 좁을수록 Δx는 작아지지만 회절로 더 넓게 <b class="blank" data-n="7" data-step="1">퍼진다</b> (옆 방향 Δp가 커짐)</p>
+    <p class="cap" data-step="2">장비가 서툴러서가 아니라 물질파가 가진 미시 세계의 <b class="blank" data-n="8" data-step="2">근본</b> 성질</p>
+  </div>
+  <aside class="script">
+    <p>빛을 쓰지 않고 틈으로 위치를 잡아도 같은 일이 생깁니다. 전자를 틈 하나로 지나가게 하면, 틈을 지나는 순간 옆 방향 위치는 틈 너비만큼으로 정해집니다.</p>
+    <p data-at="1">빈칸 7번, 퍼진다. 틈을 좁혀 위치를 더 정확히 잡을수록 전자의 물질파가 회절해 스크린에 더 넓게 퍼집니다. 옆 방향 운동량이 그만큼 불확실해진 것입니다.</p>
+    <p data-at="2">빈칸 8번, 근본. 그래서 불확정성은 측정 기술이 좋아지면 사라지는 오차가 아닙니다. 전자가 파동성을 가진 이상 피할 수 없는, 미시 세계의 근본 성질입니다. ‘더 좋은 장비면 해결된다’는 대표적인 오개념입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 보어 모형 -->
+<section class="slide" id="s-bohr" data-title="보어 원자 모형의 모순" data-part="② 원자 모형">
+  <p class="kicker">② 원자 모형 · 보어 원자 모형</p>
+  <h2>궤도가 정확하면 불확정성 원리와 부딪친다</h2>
+  <svg id="bhSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="원자핵 둘레 반지름 r인 원 궤도를 전자가 돈다. 원자핵까지의 거리가 정확히 r이므로 Δr = 0이고, 중심 방향 속력이 늘 0이므로 중심 방향 운동량 불확정량도 0이다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">보어: 전자는 원자핵 둘레의 특정한 <b class="blank" data-n="9" data-step="1">원 궤도</b>를 돈다 (에너지 준위 불연속)</p>
+    <p class="cap" data-step="2">Δr = 0, Δp<sub>r</sub> = 0 → Δr·Δp<sub>r</sub> = 0 → 불확정성 원리에 <b class="blank" data-n="10" data-step="2">위배</b></p>
+  </div>
+  <aside class="script">
+    <p>보어는 1913년, 전자가 정해진 반지름의 원 궤도만 돌 수 있고 궤도마다 에너지가 정해져 있다는 모형을 냈습니다.</p>
+    <p data-at="1">빈칸 9번, 원 궤도. 이 모형은 수소 원자가 내는 빛의 파장을 잘 설명했습니다.</p>
+    <p data-at="2">빈칸 10번, 위배. 그런데 궤도 위의 전자는 원자핵까지 거리가 정확히 r이니 Δr = 0, 원자핵 쪽으로 가까워지거나 멀어지지 않으니 중심 방향 운동량도 정확히 0이라 Δp<sub>r</sub> = 0입니다. 곱이 0이니 h/4π보다 작아 불확정성 원리에 어긋납니다. 게다가 수소 말고 다른 원자는 설명하지 못했습니다. 새 모형이 필요했습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 전자 구름 -->
+<section class="slide soft" id="s-cloud" data-title="전자 구름" data-part="② 원자 모형">
+  <p class="kicker">② 원자 모형 · 현대의 원자 모형</p>
+  <h2>전자는 어디 있는지가 아니라, 어디서 발견될지로</h2>
+  <div class="cols" style="grid-template-columns:600px 1fr;gap:40px;align-items:start">
+    <svg id="ecSvg" viewBox="0 0 600 380" width="600" height="380" aria-label="원자핵 둘레에 점이 찍힌 전자 구름. 원자핵 가까이 점이 빽빽하고 멀어질수록 드물다"></svg>
+    <div class="lines">
+      <p data-step="1">파동 함수의 제곱 = 그 위치에서 전자를 발견할 <b class="blank" data-n="11" data-step="1">확률</b> → 전자의 위치는 확률로만 말할 수 있다</p>
+      <p data-step="2">발견 확률을 점의 밀도로 나타낸 모습 → <b class="blank" data-n="12" data-step="2">전자 구름</b> · 점이 빽빽한 곳 = 발견 확률이 큰 곳</p>
+      <p data-step="3">점 하나가 전자 하나가 아님 · 전자 1개의 위치를 여러 번 잰 결과를 겹쳐 찍은 것</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>드브로이의 물질파, 슈뢰딩거의 파동 방정식, 보른의 확률 해석이 모여 현대의 원자 모형이 되었습니다.</p>
+    <p data-at="1">빈칸 11번, 확률. 현대 모형에서 전자는 어느 특정 위치에 있다고 말할 수 없고, 특정 위치에서 발견할 확률만 말할 수 있습니다. 첫 시간의 이중 슬릿과 같은 생각입니다.</p>
+    <p data-at="2">빈칸 12번, 전자 구름. 발견 확률을 점의 밀도로 그리면 흐릿한 구름처럼 보입니다. 2013년에는 수소 원자 속 전자의 분포를 실제로 촬영해 이 그림을 확인했습니다.</p>
+    <p data-at="3">수소 원자에는 전자가 1개뿐입니다. 점이 수백 개라고 전자가 수백 개인 것이 아닙니다. 전자 하나를 재고 또 재서 찍힌 위치를 겹친 그림입니다. 이런 확률 분포를 오비탈이라고 부르며, 화학 시간에 1s, 2s, 2p로 다시 만납니다.</p>
+  </aside>
+</section>
+
+<!-- 10 1s 분포 -->
+<section class="slide" id="s-1s" data-title="수소 원자의 확률 분포" data-part="② 원자 모형">
+  <p class="kicker">② 원자 모형 · 수소 원자 바닥 상태(1s 오비탈)</p>
+  <h2>가장 자주 발견되는 거리는 보어가 계산한 반지름</h2>
+  <svg id="psSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="가로축은 원자핵으로부터의 거리, 세로축은 그 거리에서 전자를 발견할 확률. 곡선은 0에서 올라가 0.053 nm에서 가장 크고 멀어질수록 줄어든다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">어느 거리에서도 발견될 수 있다 · 정해진 궤도는 없다</p>
+    <p class="cap" data-step="2">발견 확률이 가장 큰 거리 0.053 nm = <b class="blank" data-n="13" data-step="2">보어</b>가 계산한 수소 원자의 반지름</p>
+  </div>
+  <aside class="script">
+    <p>수소 원자의 전자를 원자핵에서 얼마나 떨어진 곳에서 발견할지, 확률을 거리에 따라 그린 그래프입니다.</p>
+    <p data-at="1">원자핵에 아주 가까운 곳에서도, 꽤 먼 곳에서도 발견될 수 있습니다. 하나의 선, 곧 궤도는 없습니다.</p>
+    <p data-at="2">빈칸 13번, 보어. 그런데 확률이 가장 큰 거리는 약 0.053 nm로, 보어가 계산한 수소 원자의 반지름과 정확히 같습니다. 보어 모형이 틀린 것이 아니라 현대 모형 속에 흔적이 남아 있는 셈입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 두 모형 비교 -->
+<section class="slide soft" id="s-comp" data-title="두 모형 비교" data-part="② 원자 모형">
+  <p class="kicker">② 원자 모형 · 공통점과 차이점</p>
+  <h2>보어 원자 모형과 현대의 원자 모형</h2>
+  <table class="dtab">
+    <tr><th></th><th>보어 원자 모형</th><th>현대의 원자 모형</th></tr>
+    <tr data-step="1"><td>전자의 위치</td><td>정해진 원 궤도 위 (정확)</td><td>확률 분포 · 전자 구름</td></tr>
+    <tr data-step="1"><td>불확정성 원리</td><td>어긋남</td><td>들어맞음</td></tr>
+    <tr data-step="1"><td>설명할 수 있는 원자</td><td>수소</td><td>여러 원자</td></tr>
+    <tr data-step="2"><td>공통점</td><td colspan="2"><b class="blank" data-n="14" data-step="2">에너지 준위</b>가 불연속 (양자화) · 수소의 에너지 값이 같다 · 준위 차이만큼의 빛을 흡수·방출</td></tr>
+  </table>
+  <aside class="script">
+    <p>두 모형을 나란히 놓아 봅니다.</p>
+    <p data-at="1">가장 큰 차이는 전자의 위치입니다. 보어 모형은 위치를 정확하게 그리지만 현대 모형은 일정 범위에 있을 확률만 말합니다. 그래서 현대 모형은 불확정성 원리와 들어맞고, 여러 원자로 넓혀 쓸 수 있습니다.</p>
+    <p data-at="2">빈칸 14번, 에너지 준위. 공통점도 큽니다. 두 모형 모두 에너지 준위가 띄엄띄엄 정해져 있고, 수소 원자에서 구한 값도 같습니다. 전자가 준위를 옮길 때 그 차이만큼의 빛을 흡수하거나 내놓는다는 설명도 같습니다. 이것이 다음 시간 별빛 스펙트럼의 바탕입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 불확정성의 정체" data-part="② 원자 모형">
+  <p class="kicker">확인</p>
+  <h2>불확정성 원리에 대한 설명으로 옳은 것은?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 더 정밀한 장비를 만들면 위치와 운동량을 동시에 정확히 잴 수 있다</div>
+      <div class="opt right" data-step="1">㉡ 위치를 정확히 알수록 운동량은 불확실해지는 것이 미시 세계의 근본 성질이다</div>
+      <div class="opt wrong" data-step="1">㉢ 질량이 큰 물체일수록 불확정성이 더 크게 드러난다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉡입니다. ㉠은 장비 탓으로 보는 오개념입니다. ㉢은 거꾸로입니다. 야구공처럼 무거운 물체는 불확정성을 전혀 느낄 수 없고, 전자처럼 가벼운 입자에서 두드러집니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>궤도 대신 구름으로 그리는 원자</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>불확정성 원리</b>: <b>위치와 운동량</b>을 동시에 정확히 알 수 없다 · Δx·Δp ≥ h/4π</li>
+    <li data-k="2" data-step="2">장비 탓이 아닌 미시 세계의 근본 성질 · 무거운 물체에서는 드러나지 않음</li>
+    <li data-k="3" data-step="3"><b>보어 원자 모형</b>: 정해진 원 궤도 → 불확정성 원리에 어긋남</li>
+    <li data-k="4" data-step="4">현대 모형: 발견 확률 = <b>전자 구름</b>(<b>오비탈</b>) · 에너지 준위 불연속은 두 모형 공통</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 전자 구름 그림에서 점이 빽빽한 곳의 뜻은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 전자가 여러 개 모여 있는 곳</div>
+        <div class="opt right" data-step="1">㉡ 전자를 발견할 확률이 큰 곳</div>
+        <div class="opt wrong" data-step="1">㉢ 전자가 정지해 있는 곳</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 위치 불확정량 Δx를 절반으로 줄이면 운동량 불확정량 Δp의 최솟값은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 절반이 된다</div>
+        <div class="opt wrong" data-step="2">㉡ 변하지 않는다</div>
+        <div class="opt right" data-step="2">㉢ 2배가 된다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 수소 원자의 전자는 1개뿐입니다. 점은 발견 확률을 나타낼 뿐입니다.</p>
+    <p data-at="2">2번은 ㉢. Δx·Δp의 최솟값이 h/4π로 정해져 있으므로 Δx가 절반이면 Δp의 최솟값은 2배가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>“신은 주사위 놀이를 하지 않는다”</h2>
+  <div class="cols">
+    <div class="card"><h3>두 모형 비교 · 짧은 연극</h3><p>모둠별로 보어 원자 모형과 현대의 원자 모형의 공통점과 차이점을 표로 정리하세요. 그다음 1927년 솔베이 회의에서 양자 역학을 두고 벌어진 아인슈타인과 보어의 논쟁을 짧은 연극 대본으로 써 보세요. 생각해 볼 질문: 여러분은 누구 편인가요?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 05 별빛의 생성과 스펙트럼 분석</h3><p>태양 속 핵융합으로 에너지가 만들어지는 원리, 그리고 에너지 준위 차이로 생기는 스펙트럼의 검은 선으로 별의 구성 원소를 알아내는 방법을 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>아인슈타인은 확률로만 말하는 이론은 불완전하다고 보았고, 보어는 확률이 자연의 본모습이라고 맞섰습니다. 그 뒤 여러 실험은 확률적인 양자 역학의 예측과 맞는 결과를 보여 주었다는 것을 덧붙입니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  function L(x1, y1, x2, y2, col, w, extra) { return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + col + "' stroke-width='" + (w || 3) + "'" + (extra || "") + "/>"; }
+  function P(d, col, w, extra) { return "<path d='" + d + "' stroke='" + col + "' stroke-width='" + (w || 4) + "' fill='none'" + (extra || "") + "/>"; }
+  function rng(seed) { var s = seed >>> 0; return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return (s + 0.5) / 4294967296; }; }
+  /* 1s 전자 구름: 반지름 분포 r^2 e^(-2r/a) = 감마(3, a/2) */
+  function cloud(cx, cy, a, N, seed, col, r, rmax) {
+    var R = rng(seed), g = "", n = 0;
+    while (n < N) { var rr = -(a / 2) * Math.log(R() * R() * R()); if (rr > rmax) continue; var th = 2 * Math.PI * R(); g += "<circle cx='" + (cx + rr * Math.cos(th)).toFixed(1) + "' cy='" + (cy + rr * Math.sin(th)).toFixed(1) + "' r='" + r + "'/>"; n++; }
+    return "<g fill='" + col + "'>" + g + "</g>";
+  }
+  /* 물결 화살표 (광자) */
+  function wavy(x1, y1, x2, y2, lam, A, col, w, mid) {
+    var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len, d = "", s;
+    for (s = 0; s <= len - 14; s += 2) { var o = A * Math.sin(2 * Math.PI * s / lam); d += (s ? " L" : "M") + (x1 + ux * s - uy * o).toFixed(1) + " " + (y1 + uy * s + ux * o).toFixed(1); }
+    return P(d, col, w) + L(x1 + ux * (len - 16), y1 + uy * (len - 16), x2, y2, col, w, " marker-end='url(#" + mid + ")'");
+  }
+
+  /* 표지 */
+  (function () {
+    var h = "<circle cx='800' cy='230' r='70' fill='none' stroke='#74c0fc' stroke-width='3' stroke-dasharray='10 8'/>";
+    h += "<g data-step='1'>" + cloud(800, 230, 70, 1500, 5, "#ffd43b", 1.8, 210) + "</g>";
+    h += "<circle cx='800' cy='230' r='12' fill='#ff6b6b'/>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 광자와 전자의 충돌 */
+  (function () {
+    var h = "<defs>" + mk("ph-y", "#e67700") + mk("ph-b", "#1c7ed6") + "</defs>";
+    h += T(330, 30, "충돌 전", 24, "#343a40", "middle");
+    h += wavy(60, 150, 420, 150, 30, 12, "#e67700", 4, "ph-y") + T(170, 110, "광자 (짧은 파장)", 21, "#e67700", "middle");
+    h += "<circle cx='470' cy='150' r='26' fill='#e7f5ff' stroke='#1c7ed6' stroke-width='4'/>" + T(470, 158, "e⁻", 22, "#1864ab", "middle") + T(470, 210, "전자", 21, "#1c7ed6", "middle");
+    h += L(700, 20, 700, 290, "#dee2e6", 2);
+    h += "<g data-step='2'>" + T(1050, 30, "충돌 후", 24, "#343a40", "middle");
+    h += "<circle cx='920' cy='150' r='14' fill='#fff4e6' stroke='#e67700' stroke-width='3'/>" + wavy(905, 140, 790, 60, 30, 12, "#e67700", 4, "ph-y") + T(945, 80, "튕겨 나간 광자", 21, "#e67700");
+    h += "<circle cx='960' cy='170' r='26' fill='#e7f5ff' stroke='#1c7ed6' stroke-width='4'/>" + T(960, 178, "e⁻", 22, "#1864ab", "middle");
+    h += L(990, 182, 1210, 250, "#1c7ed6", 5, " marker-end='url(#ph-b)'") + T(1220, 240, "속도가 바뀐 전자", 21, "#1c7ed6") + T(1100, 290, "→ 운동량이 얼마나 바뀌었는지 모른다", 21, "#e03131", "middle") + "</g>";
+    $("phSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 짧은 파장 vs 긴 파장 */
+  (function () {
+    var h = "<defs>" + mk("tr-y", "#e67700") + mk("tr-r", "#e03131") + "</defs>";
+    function panel(x0, lam, ttl, dxw, dpw, step) {
+      var g = T(x0 + 310, 30, ttl, 23, "#343a40", "middle");
+      g += wavy(x0 + 20, 110, x0 + 300, 110, lam, 14, "#e67700", 4, "tr-y");
+      var blur = dxw / 2;
+      g += "<ellipse cx='" + (x0 + 380) + "' cy='110' rx='" + (24 + blur) + "' ry='" + (24 + blur * 0.4) + "' fill='#d0ebff' opacity='0.8'/>" + "<circle cx='" + (x0 + 380) + "' cy='110' r='18' fill='#1c7ed6'/>";
+      g += T(x0 + 500, 104, "보이는 위치", 19, "#495057") + T(x0 + 500, 128, dxw < 30 ? "또렷함" : "흐릿함", 19, "#495057");
+      g += "<g data-step='" + step + "'>" + T(x0 + 20, 200, "Δx", 24, "#1c7ed6") + "<rect x='" + (x0 + 80) + "' y='182' width='" + (dxw * 4) + "' height='24' rx='6' fill='#1c7ed6'/>";
+      g += T(x0 + 20, 250, "Δp", 24, "#e03131") + "<rect x='" + (x0 + 80) + "' y='232' width='" + (dpw * 4) + "' height='24' rx='6' fill='#e03131'/>";
+      g += T(x0 + 90 + dxw * 4, 202, dxw < 30 ? "작다" : "크다", 21, "#1c7ed6") + T(x0 + 90 + dpw * 4, 252, dpw < 30 ? "작다" : "크다", 21, "#e03131") + "</g>";
+      return g;
+    }
+    h += panel(30, 26, "파장이 짧은 빛 (에너지 큼)", 12, 100, 1);
+    h += L(700, 20, 700, 300, "#dee2e6", 2);
+    h += panel(730, 90, "파장이 긴 빛 (에너지 작음)", 100, 12, 2);
+    $("trSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 넓은 틈과 좁은 틈 */
+  (function () {
+    var h = "";
+    function sinc2(u) { return u === 0 ? 1 : Math.pow(Math.sin(u) / u, 2); }
+    function panel(x0, gap, k, ttl, col, step, fan) {
+      var g = "<g" + (step ? " data-step='" + step + "'" : "") + ">" + T(x0 + 300, 26, ttl, 22, "#343a40", "middle");
+      var wx = x0 + 150, cy = 170, sx = x0 + 470, d = "", y;
+      g += "<rect x='" + (wx - 8) + "' y='40' width='16' height='" + (cy - gap / 2 - 40) + "' fill='#868e96'/><rect x='" + (wx - 8) + "' y='" + (cy + gap / 2) + "' width='16' height='" + (300 - cy - gap / 2) + "' fill='#868e96'/>";
+      g += L(x0 + 20, cy, wx - 14, cy, "#1c7ed6", 3, " stroke-dasharray='8 6'") + T(x0 + 20, cy - 16, "전자", 20, "#1c7ed6");
+      g += L(wx + 34, cy - gap / 2, wx + 34, cy + gap / 2, "#2f9e44", 3) + T(wx + 44, cy - gap / 2 - 8 > 52 ? cy - gap / 2 - 8 : 52, "Δx", 21, "#2f9e44");
+            g += "<path d='M" + (wx + 8) + " " + (cy - gap / 2) + " L" + sx + " " + (cy - fan) + " L" + sx + " " + (cy + fan) + " L" + (wx + 8) + " " + (cy + gap / 2) + " Z' fill='" + col + "' opacity='0.15'/>";
+      g += "<rect x='" + sx + "' y='40' width='12' height='260' fill='#495057'/>";
+      for (y = 40; y <= 300; y += 2) { var u = (y - cy) * k; d += (y === 40 ? "M" : " L") + (sx + 20 + 100 * sinc2(u)).toFixed(1) + " " + y; }
+      g += P(d, col, 4) + "</g>";
+      return g;
+    }
+    h += panel(20, 90, 0.06, "넓은 틈: Δx 큼 → 좁게 모임", "#1c7ed6", 0, 55);
+    h += L(700, 20, 700, 300, "#dee2e6", 2);
+    h += panel(720, 26, 0.02, "좁은 틈: Δx 작음 → 넓게 퍼짐", "#e8590c", 1, 125);
+    $("slSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 보어 모형 */
+  (function () {
+    var h = "<defs>" + mk("bh-b", "#1c7ed6") + mk("bh-g", "#495057") + "</defs>", cx = 330, cy = 165, r = 130;
+    h += "<circle cx='" + cx + "' cy='" + cy + "' r='" + r + "' fill='none' stroke='#adb5bd' stroke-width='3'/>";
+    h += "<circle cx='" + cx + "' cy='" + cy + "' r='22' fill='#ffe3e3' stroke='#e03131' stroke-width='4'/>" + T(cx, cy + 9, "+", 28, "#e03131", "middle");
+    var ex = cx + r * Math.cos(-0.5), ey = cy + r * Math.sin(-0.5);
+    h += L(cx, cy, ex, ey, "#495057", 2, " stroke-dasharray='6 5'") + T((cx + ex) / 2 - 4, (cy + ey) / 2 - 12, "r", 24, "#495057");
+    h += "<circle cx='" + ex.toFixed(1) + "' cy='" + ey.toFixed(1) + "' r='16' fill='#1c7ed6'/>" + T(ex + 22, ey + 34, "e⁻", 21, "#1c7ed6");
+    var tx = -Math.sin(-0.5), ty = Math.cos(-0.5);
+    h += L(ex.toFixed(1), ey.toFixed(1), (ex - tx * 110).toFixed(1), (ey - ty * 110).toFixed(1), "#1c7ed6", 4, " marker-end='url(#bh-b)'") + T(ex - tx * 110 + 14, ey - ty * 110, "v", 24, "#1c7ed6");
+    h += "<g data-step='2'>";
+    h += "<rect x='640' y='40' width='700' height='70' rx='14' fill='#fff' stroke='#ced4da' stroke-width='2'/>" + T(670, 85, "원자핵까지 거리가 정확히 r → 위치 불확정량 Δr = 0", 23, "#343a40");
+    h += "<rect x='640' y='130' width='700' height='70' rx='14' fill='#fff' stroke='#ced4da' stroke-width='2'/>" + T(670, 175, "중심 방향 속력이 늘 0 → 중심 방향 운동량 불확정량 = 0", 23, "#343a40");
+    h += "<rect x='640' y='220' width='700' height='70' rx='14' fill='#ffe3e3'/>" + T(670, 265, "두 불확정량의 곱 = 0 < h/4π → 모순", 24, "#e03131") + "</g>";
+    $("bhSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 전자 구름 */
+  (function () {
+    var h = "<g data-step='2'>" + cloud(300, 190, 50, 1400, 9, "#1c7ed6", 1.7, 175) + "</g>";
+    h += "<circle cx='300' cy='190' r='9' fill='#e03131'/>" + T(300, 372, "수소 원자의 전자 구름 (전자 1개)", 20, "#343a40", "middle");
+    $("ecSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 1s 확률 분포 */
+  (function () {
+    var h = "<defs>" + mk("ps-a", "#495057") + "</defs>", x0 = 160, y0 = 270, W = 1050, H = 210, a = 0.053, xmax = 0.3, d = "", r;
+    function f(rr) { return rr * rr * Math.exp(-2 * rr / a) / (a * a * Math.exp(-2)); }
+    h += L(x0, y0, x0 + W + 30, y0, "#495057", 3, " marker-end='url(#ps-a)'") + T(x0 + W + 30, y0 + 40, "원자핵으로부터의 거리 (nm)", 21, "#495057", "end");
+    h += L(x0, y0, x0, y0 - H - 30, "#495057", 3, " marker-end='url(#ps-a)'") + T(x0 - 12, y0 - H - 14, "발견 확률", 21, "#495057", "end");
+    [0, 0.1, 0.2].forEach(function (v) { h += L(x0 + v / xmax * W, y0, x0 + v / xmax * W, y0 + 10, "#495057", 2) + T(x0 + v / xmax * W, y0 + 32, String(v), 20, "#495057", "middle"); });
+    for (r = 0; r <= xmax + 1e-9; r += 0.002) d += (r ? " L" : "M") + (x0 + r / xmax * W).toFixed(1) + " " + (y0 - H * f(r)).toFixed(1);
+    h += "<g data-step='1'>" + P(d, "#7048e8", 5) + "</g>";
+    var px = x0 + a / xmax * W;
+    h += "<g data-step='2'>" + L(px, y0, px, y0 - H, "#e8590c", 3, " stroke-dasharray='8 6'") + "<circle cx='" + px + "' cy='" + (y0 - H) + "' r='9' fill='#e8590c'/>" + T(px + 20, y0 - H + 6, "가장 큼: 0.053 nm (보어 반지름)", 22, "#e8590c") + "</g>";
+    $("psSvg").innerHTML = h;
+  })();
+})();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>
