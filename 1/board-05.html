@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 현대 문명과 반도체 (전자기와 양자 Ⅰ 05)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s05-quiz .opt, #s05-check .opt { font-size: 27px; padding: 14px 22px; }
+  .ttab { border-collapse: collapse; font-size: 28px; width: 100%; text-align: center; }
+  .ttab th, .ttab td { border-bottom: 2px solid #dee2e6; padding: 10px 12px; }
+  .ttab th { color: #5c677d; font-size: 23px; }
+  .ttab td.on { color: #e8590c; font-weight: 900; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s05-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="반도체 칩과 회로 배선">
+      <g stroke="#495057" stroke-width="4" fill="none"><path d="M400 250 H640 M960 250 H1200 M800 90 V170 M800 330 V420 M500 150 H700 V190 M1100 350 H900 V310"/></g>
+      <rect x="680" y="170" width="240" height="160" rx="14" fill="#212529" stroke="#74c0fc" stroke-width="4"/>
+      <g fill="#adb5bd"><rect x="700" y="150" width="14" height="20"/><rect x="740" y="150" width="14" height="20"/><rect x="780" y="150" width="14" height="20"/><rect x="820" y="150" width="14" height="20"/><rect x="860" y="150" width="14" height="20"/><rect x="900" y="150" width="14" height="20"/>
+        <rect x="700" y="330" width="14" height="20"/><rect x="740" y="330" width="14" height="20"/><rect x="780" y="330" width="14" height="20"/><rect x="820" y="330" width="14" height="20"/><rect x="860" y="330" width="14" height="20"/><rect x="900" y="330" width="14" height="20"/></g>
+      <text x="800" y="262" font-size="30" font-weight="900" fill="#74c0fc" text-anchor="middle">0 1 1 0</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">전자기와 양자 · Ⅰ 전자기적 상호작용 · 05</p>
+    <h1>현대 문명과 반도체</h1>
+    <p class="sub" data-step="1">한쪽으로만 흐르게, 작은 것으로 큰 것을</p>
+  </div>
+  <aside class="script">
+    <p>전자기 단원의 마지막 시간입니다. 지난 시간 저항, 축전기, 인덕터에 이어 현대 전자 기기의 심장인 반도체 소자를 봅니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">다이오드는 전류를 한쪽으로만 흐르게 하고, 트랜지스터는 작은 신호로 큰 전류를 조절합니다. 이 둘이 컴퓨터와 통신을 만들었습니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s05-hook" data-title="첫 추리 — 스위치로 계산하기" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>켜고 끄는 스위치만으로 계산을 할 수 있을까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>휴대 전화의 손톱만 한 칩 하나에는 아주 작은 스위치가 100억 개 넘게 들어 있다.</p>
+      <p class="mt">스위치가 하는 일은 ‘켜짐’과 ‘꺼짐’ 두 가지뿐이다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>켜짐·꺼짐만 할 줄 아는 스위치를 모아서 어떻게 사진을 찍고 계산을 할까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 중에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘칩 안에 작은 컴퓨터가 있다’는 식의 답이 많이 나옵니다. 그 작은 컴퓨터가 무엇으로 이루어졌는지가 오늘의 이야기입니다.</p>
+    <p data-at="1">답은 주지 않고 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s05-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>방향 → 증폭 → 0과 1</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">다이오드와 정류</li>
+        <li data-k="②">트랜지스터: 증폭과 스위칭</li>
+        <li data-k="③">논리 회로와 집적</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>반도체는 도체와 절연체 사이의 전기 전도도를 가진 물질입니다. 규소에 다른 원소를 조금 섞어 전자가 많은 n형, 양공이 많은 p형을 만듭니다.</p>
+  </aside>
+</section>
+
+<!-- 4 다이오드 -->
+<section class="slide" id="s05-diode" data-title="다이오드" data-part="① 다이오드와 정류">
+  <p class="kicker">① 다이오드와 정류 · p형과 n형을 붙이면</p>
+  <h2>전류가 한쪽으로만 흐른다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="p-n 접합 다이오드에 순방향 전압을 걸면 전류가 흐르고, 역방향이면 거의 흐르지 않는다">
+        <defs><marker id="s05d-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+        <text x="20" y="34" font-size="19" font-weight="800" fill="#2b8a3e">순방향: p에 (+), n에 (−)</text>
+        <rect x="200" y="60" width="160" height="70" fill="#ffc9c9"/><rect x="360" y="60" width="160" height="70" fill="#a5d8ff"/>
+        <text x="280" y="104" font-size="26" font-weight="900" fill="#c92a2a" text-anchor="middle">p</text><text x="440" y="104" font-size="26" font-weight="900" fill="#1864ab" text-anchor="middle">n</text>
+        <line x1="210" y1="160" x2="510" y2="160" stroke="#e03131" stroke-width="6" marker-end="url(#s05d-r)"/>
+        <text x="560" y="166" font-size="19" font-weight="800" fill="#c92a2a">전류 흐름</text>
+        <text x="20" y="234" font-size="19" font-weight="800" fill="#495057">역방향: p에 (−), n에 (+)</text>
+        <rect x="200" y="260" width="160" height="70" fill="#ffc9c9"/><rect x="360" y="260" width="160" height="70" fill="#a5d8ff"/>
+        <text x="280" y="304" font-size="26" font-weight="900" fill="#c92a2a" text-anchor="middle">p</text><text x="440" y="304" font-size="26" font-weight="900" fill="#1864ab" text-anchor="middle">n</text>
+        <text x="360" y="370" font-size="22" font-weight="900" fill="#868e96" text-anchor="middle">✕ 거의 흐르지 않음</text>
+        <g transform="translate(600 300)" stroke="#212529" stroke-width="4" fill="#212529"><line x1="-50" y1="0" x2="-20" y2="0"/><path d="M-20 -22 L20 0 L-20 22 Z"/><line x1="20" y1="-22" x2="20" y2="22"/><line x1="20" y1="0" x2="50" y2="0"/></g>
+        <text x="600" y="350" font-size="16" fill="#5c677d" text-anchor="middle">회로 기호 (화살 방향으로 흐름)</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1"><b class="blank" data-n="1" data-step="1">순방향</b> 전압을 걸면 전류가 잘 흐른다</p>
+      <p class="mt" data-step="2">역방향이면 거의 흐르지 않는다 → 전류를 <b class="blank" data-n="2" data-step="2">한쪽</b> 방향으로만 흐르게 한다</p>
+      <p class="mt" data-step="3">‘아무 방향으로도 안 흐른다’가 아니다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>p형과 n형 반도체를 붙인 것이 다이오드입니다.</p>
+    <p data-at="1">p 쪽에 +, n 쪽에 −를 걸면 양공과 전자가 접합면으로 몰려가 만나며 전류가 흐릅니다. 빈칸 1번, 순방향입니다.</p>
+    <p data-at="2">거꾸로 걸면 양공과 전자가 접합면에서 멀어져 전류가 거의 흐르지 않습니다. 빈칸 2번, 한쪽으로만 흐르는 일방통행 밸브예요.</p>
+    <p data-at="3">다이오드는 전류를 막기만 한다고 생각하면 오해입니다. 순방향으로는 잘 흐릅니다.</p>
+  </aside>
+</section>
+
+<!-- 5 반파 정류 -->
+<section class="slide soft" id="s05-rect" data-title="반파 정류" data-part="① 다이오드와 정류">
+  <p class="kicker">① 다이오드와 정류 · 교류를 넣으면</p>
+  <h2>교류의 절반만 통과시킨다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="입력 교류 사인파와 다이오드를 지난 뒤 양의 절반만 남은 출력 파형">
+        <text x="20" y="34" font-size="18" font-weight="800" fill="#1c3a5e">입력 (교류)</text>
+        <line x1="70" y1="110" x2="740" y2="110" stroke="#adb5bd" stroke-width="2"/>
+        <path id="s05-win" d="" fill="none" stroke="#495057" stroke-width="5"/>
+        <g data-step="1"><text x="20" y="224" font-size="18" font-weight="800" fill="#1c3a5e">출력 (다이오드 뒤)</text>
+          <line x1="70" y1="320" x2="740" y2="320" stroke="#adb5bd" stroke-width="2"/>
+          <path id="s05-wout" d="" fill="none" stroke="#e8590c" stroke-width="5"/>
+          <text x="740" y="360" font-size="16" fill="#5c677d" text-anchor="end">시간 →</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">(+) 절반만 지나가고 (−) 절반은 막힌다</p>
+      <p class="mt" data-step="2">교류를 한 방향 전류(직류)로 바꾸는 것 → <b class="blank" data-n="3" data-step="2">정류</b></p>
+      <p class="mt" data-step="3">다이오드 4개로 다리를 놓으면 (−) 절반도 뒤집어 쓴다 (전파 정류)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>가정의 전기는 1초에 60번 방향이 바뀌는 교류입니다. 다이오드 하나를 지나게 합니다. 계산해서 그린 파형입니다.</p>
+    <p data-at="1">순방향일 때만 통과하니 위쪽 절반만 남습니다.</p>
+    <p data-at="2">방향이 하나로 정리되었죠. 빈칸 3번, 정류입니다. 휴대 전화 충전기가 지난 시간 본 블록도에서 하던 일이에요.</p>
+    <p data-at="3">다이오드 네 개를 다리 모양으로 이으면 아래 절반도 위로 뒤집어 버리지 않고 씁니다. 여기에 축전기를 달면 고른 직류가 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 6 LED -->
+<section class="slide" id="s05-led" data-title="발광 다이오드" data-part="① 다이오드와 정류">
+  <p class="kicker">① 다이오드와 정류 · 빛을 내는 다이오드</p>
+  <h2>LED도 다이오드다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>순방향 전류가 흐를 때 접합면에서 전자와 양공이 만나며 에너지를 <b class="blank" data-n="4" data-step="1">빛</b>으로 내놓는다 → 발광 다이오드(LED)</p>
+      <p class="mt">반도체 재료에 따라 빛의 색이 다르다</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>그래서 LED는 방향이 있다</p>
+      <p class="mt">긴 다리(+)를 전지의 (+)에 연결해야 켜진다</p>
+      <p class="mt" data-step="3">백열전구보다 열로 잃는 에너지가 훨씬 적다 → 신호등, 조명, 화면</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>다이오드 중에는 빛을 내는 것도 있습니다.</p>
+    <p data-at="1">전자가 양공과 만나 더 낮은 에너지 상태가 될 때 남는 에너지가 빈칸 4번, 빛으로 나옵니다. 재료를 바꾸면 빨강, 초록, 파랑이 나옵니다.</p>
+    <p data-at="2">LED를 거꾸로 꽂으면 켜지지 않는 까닭이 바로 다이오드이기 때문이에요.</p>
+    <p data-at="3">백열전구는 필라멘트를 뜨겁게 달궈 빛을 내니 대부분 열로 잃습니다. LED 조명이 전기를 적게 쓰는 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 트랜지스터 증폭 -->
+<section class="slide soft" id="s05-amp" data-title="트랜지스터 증폭" data-part="② 트랜지스터">
+  <p class="kicker">② 트랜지스터 · 작은 신호로 큰 전류를</p>
+  <h2>베이스의 작은 변화 → 컬렉터의 큰 변화</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="작은 입력 신호가 트랜지스터를 지나 같은 모양의 큰 출력 신호가 되며, 에너지는 전원에서 온다">
+        <defs><marker id="s05a-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#495057"/></marker></defs>
+        <text x="130" y="140" font-size="18" font-weight="800" fill="#1c3a5e" text-anchor="middle">입력 (베이스)</text>
+        <line x1="40" y1="220" x2="220" y2="220" stroke="#dee2e6" stroke-width="2"/>
+        <path id="s05-ain" d="" fill="none" stroke="#1971c2" stroke-width="4"/>
+        <line x1="232" y1="220" x2="292" y2="220" stroke="#495057" stroke-width="4" marker-end="url(#s05a-k)"/>
+        <rect x="300" y="170" width="150" height="100" rx="14" fill="#fff" stroke="#212529" stroke-width="3"/>
+        <text x="375" y="228" font-size="21" font-weight="900" fill="#212529" text-anchor="middle">트랜지스터</text>
+        <rect x="310" y="40" width="130" height="56" rx="10" fill="#fff3bf" stroke="#f08c00" stroke-width="3"/><text x="375" y="76" font-size="20" font-weight="800" fill="#e67700" text-anchor="middle">전원(전지)</text>
+        <line x1="375" y1="98" x2="375" y2="162" stroke="#f08c00" stroke-width="5" marker-end="url(#s05a-k)"/>
+        <line x1="458" y1="220" x2="518" y2="220" stroke="#495057" stroke-width="4" marker-end="url(#s05a-k)"/>
+        <g data-step="1"><text x="630" y="110" font-size="18" font-weight="800" fill="#d9480f" text-anchor="middle">출력 (컬렉터)</text>
+          <line x1="530" y1="220" x2="730" y2="220" stroke="#dee2e6" stroke-width="2"/>
+          <path id="s05-aout" d="" fill="none" stroke="#e8590c" stroke-width="5"/></g>
+        <text x="380" y="380" font-size="17" fill="#5c677d" text-anchor="middle">베이스 0.01 mA 변화 → 컬렉터 1 mA 변화</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>트랜지스터: 세 단자(이미터, 베이스, 컬렉터)를 가진 반도체 소자</p>
+      <p class="mt" data-step="1">모양은 같고 크기만 커진 신호 → <b class="blank" data-n="5" data-step="1">증폭</b></p>
+      <p class="mt" data-step="2">1 mA ÷ 0.01 mA = <b class="blank" data-n="6" data-step="2">100</b>배</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>트랜지스터는 n-p-n이나 p-n-p 세 층으로 된 반도체입니다. 가운데 베이스에 흐르는 작은 전류가 컬렉터로 흐르는 큰 전류의 문을 엽니다.</p>
+    <p data-at="1">마이크에서 온 아주 약한 신호를 넣으면 같은 모양의 큰 신호가 나옵니다. 빈칸 5번, 증폭입니다. 스피커가 울릴 수 있는 까닭이에요.</p>
+    <p data-at="2">베이스가 0.01 mA 바뀔 때 컬렉터가 1 mA 바뀌면 빈칸 6번, 100배 증폭입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 증폭 오해 -->
+<section class="slide" id="s05-energy" data-title="증폭하면 에너지가 생길까" data-part="② 트랜지스터">
+  <p class="kicker">② 트랜지스터 · 흔한 오해</p>
+  <h2>신호가 100배 커지면 에너지도 새로 생길까?</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>트랜지스터는 에너지를 만들지 않는다</p>
+      <p class="mt">출력 신호의 에너지는 <b class="blank" data-n="7" data-step="1">전원</b>(전지, 어댑터)에서 온다</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>작은 입력은 큰 전류의 흐름을 ‘조절’할 뿐이다</p>
+      <p class="mt">수도꼭지를 살짝 돌리는 손의 힘으로 큰 물줄기를 조절하는 것과 같다</p>
+      <p class="mt" data-step="3">전원을 빼면 증폭도 없다 → 에너지 보존</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>작은 신호가 큰 신호가 되니 에너지가 늘어난 것처럼 보입니다.</p>
+    <p data-at="1">출력의 에너지는 빈칸 7번, 전원에서 끌어다 쓴 것입니다. 앞 그림에서 트랜지스터 위에 전원을 그려 둔 까닭이에요.</p>
+    <p data-at="2">입력 신호는 수도꼭지를 돌리는 손입니다. 물을 만드는 게 아니라 흐름을 조절하죠.</p>
+    <p data-at="3">휴대용 스피커 배터리가 닳는 것이 그 증거입니다. 지난 시간 변압기처럼 에너지 보존을 어기는 장치는 없습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 스위칭 -->
+<section class="slide soft" id="s05-switch" data-title="트랜지스터 스위치" data-part="② 트랜지스터">
+  <p class="kicker">② 트랜지스터 · 켜거나 끄거나</p>
+  <h2>베이스 전류가 있으면 켜짐, 없으면 꺼짐</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>베이스에 전류 없음 → 컬렉터 전류 없음 → 전구 꺼짐 = <b>0</b></p>
+      <p class="mt">베이스에 충분한 전류 → 컬렉터 전류 최대 → 전구 켜짐 = <b>1</b></p>
+    </div>
+    <div class="card" data-step="2">
+      <p>움직이는 부품 없이 1초에 수십억 번 켜고 끄는 <b class="blank" data-n="8" data-step="2">스위치</b></p>
+      <p class="mt">→ 0과 1로 정보를 나타내는 디지털 기술의 기본</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>증폭에서는 중간값을 썼다면, 이번에는 양 끝만 씁니다.</p>
+    <p data-at="1">베이스 전류를 끊으면 꺼지고 충분히 넣으면 완전히 켜집니다. 꺼짐을 0, 켜짐을 1로 약속합니다.</p>
+    <p data-at="2">빈칸 8번, 스위치입니다. 손가락이나 금속 접점 없이 전기 신호만으로, 그것도 엄청나게 빨리 켜고 끕니다. 첫 추리의 그 스위치가 이것이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 논리 회로 -->
+<section class="slide" id="s05-logic" data-title="AND · OR 논리 회로" data-part="③ 논리 회로와 집적">
+  <p class="kicker">③ 논리 회로와 집적 · 스위치를 이으면</p>
+  <h2>직렬은 AND, 병렬은 OR</h2>
+  <div class="cols">
+    <div class="card">
+      <svg viewBox="0 0 560 420" aria-label="두 스위치를 직렬로 연결한 회로와 병렬로 연결한 회로">
+        <g fill="none" stroke="#495057" stroke-width="4">
+          <path d="M40 120 V40 H140 M200 40 H300 M360 40 H460 V120"/>
+          <path d="M140 40 L190 18 M300 40 L350 18"/>
+          <path d="M40 120 V170 H200 M260 170 H460 V120"/>
+          <path d="M60 240 V380 H208 M252 380 H480 V240 M60 240 H200 M260 240 H480 M60 310 H200 M260 310 H480"/>
+          <path d="M200 240 L250 218 M200 310 L250 288"/>
+        </g>
+        <g fill="#212529"><circle cx="140" cy="40" r="6"/><circle cx="200" cy="40" r="6"/><circle cx="300" cy="40" r="6"/><circle cx="360" cy="40" r="6"/>
+          <circle cx="200" cy="240" r="6"/><circle cx="260" cy="240" r="6"/><circle cx="200" cy="310" r="6"/><circle cx="260" cy="310" r="6"/><circle cx="60" cy="240" r="5"/><circle cx="480" cy="240" r="5"/><circle cx="60" cy="310" r="5"/><circle cx="480" cy="310" r="5"/></g>
+        <g><circle cx="230" cy="170" r="22" fill="#fff3bf" stroke="#f08c00" stroke-width="3"/><circle cx="230" cy="380" r="22" fill="#fff3bf" stroke="#f08c00" stroke-width="3"/></g>
+        <g font-size="20" font-weight="900" fill="#1c3a5e" text-anchor="middle"><text x="170" y="80">A</text><text x="330" y="80">B</text><text x="300" y="232">A</text><text x="300" y="302">B</text></g>
+        <g font-size="19" font-weight="800" fill="#d9480f"><text x="500" y="110" text-anchor="end">직렬</text><text x="540" y="290" text-anchor="end">병렬</text></g>
+        <text x="230" y="214" font-size="16" fill="#5c677d" text-anchor="middle">전구 (전지 생략)</text>
+      </svg>
+    </div>
+    <div class="card">
+      <table class="ttab">
+        <tr><th>A</th><th>B</th><th>직렬</th><th>병렬</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td class="on">1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td class="on">1</td></tr>
+        <tr><td>1</td><td>1</td><td class="on">1</td><td class="on">1</td></tr>
+      </table>
+      <p class="mt" data-step="1">둘 다 1일 때만 1 → <b class="blank" data-n="9" data-step="1">AND</b> 회로</p>
+      <p class="mt" data-step="2">하나라도 1이면 1 → <b class="blank" data-n="10" data-step="2">OR</b> 회로</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>스위치 A, B를 켜면 1, 끄면 0. 전구가 켜지면 1입니다. 실제 칩에서는 스위치 자리에 트랜지스터가 들어갑니다. 이 표를 진리표라고 합니다.</p>
+    <p data-at="1">직렬로 이으면 둘 다 닫혀야 불이 켜집니다. 빈칸 9번, AND 회로.</p>
+    <p data-at="2">병렬로 이으면 하나만 닫혀도 켜집니다. 빈칸 10번, OR 회로. 여기에 0과 1을 뒤집는 NOT까지 있으면 덧셈을 포함한 모든 계산을 만들 수 있습니다. 첫 추리의 답입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 집적 -->
+<section class="slide soft" id="s05-ic" data-title="집적 회로" data-part="③ 논리 회로와 집적">
+  <p class="kicker">③ 논리 회로와 집적 · 작게, 더 많이</p>
+  <h2>한 칩에 들어간 트랜지스터 수</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="1971년 약 2300개에서 2020년대 100억 개 이상으로 늘어난 칩 속 트랜지스터 수 막대그래프(로그 눈금)">
+        <line x1="90" y1="340" x2="730" y2="340" stroke="#495057" stroke-width="3"/>
+        <g font-size="15" fill="#5c677d" text-anchor="end"><text x="82" y="345">10³</text><text x="82" y="270">10⁵</text><text x="82" y="195">10⁷</text><text x="82" y="120">10⁹</text><text x="82" y="45">10¹¹</text></g>
+        <g stroke="#e9ecef" stroke-width="2"><line x1="90" y1="265" x2="730" y2="265"/><line x1="90" y1="190" x2="730" y2="190"/><line x1="90" y1="115" x2="730" y2="115"/><line x1="90" y1="40" x2="730" y2="40"/></g>
+        <g fill="#4dabf7"><rect x="120" y="326" width="70" height="14"/><rect x="250" y="249" width="70" height="91"/><rect x="380" y="167" width="70" height="173"/><rect x="510" y="115" width="70" height="225"/><rect x="640" y="78" width="70" height="262"/></g>
+        <g font-size="17" font-weight="800" fill="#1c3a5e" text-anchor="middle"><text x="155" y="368">1971</text><text x="285" y="368">1985</text><text x="415" y="368">2000</text><text x="545" y="368">2010</text><text x="675" y="368">2020년대</text></g>
+        <g font-size="15" font-weight="800" fill="#1864ab" text-anchor="middle"><text x="155" y="318">약 2300</text><text x="675" y="70">100억 이상</text></g>
+        <text x="730" y="396" font-size="14" fill="#5c677d" text-anchor="end">세로축 눈금 한 칸이 100배 · 대략의 값 (2000년 약 4천만)</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">수많은 트랜지스터와 배선을 한 조각의 반도체 위에 만든 것 → <b class="blank" data-n="11" data-step="1">집적 회로</b>(IC, 칩)</p>
+      <p class="mt" data-step="2">작을수록 빠르고, 전기를 적게 쓰고, 싸진다</p>
+      <p class="mt" data-step="3">컴퓨터, 스마트폰, 통신, 의료 영상, 자동차</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1971년 첫 마이크로프로세서에는 트랜지스터가 약 2300개였습니다. 지금 스마트폰 칩에는 100억 개가 넘습니다. 세로축이 한 칸에 100배라는 점에 주의하세요.</p>
+    <p data-at="1">빈칸 11번, 집적 회로입니다. 반도체 칩이라고도 부르죠.</p>
+    <p data-at="2">트랜지스터가 작아지면 전자가 움직이는 거리가 짧아져 빠르고 전력도 덜 듭니다.</p>
+    <p data-at="3">우리나라가 메모리 반도체를 많이 만드는 나라라는 것도 함께 이야기해 볼 만합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 현대 문명 -->
+<section class="slide" id="s05-modern" data-title="반도체가 바꾼 세상" data-part="③ 논리 회로와 집적">
+  <p class="kicker">③ 논리 회로와 집적 · 현대 문명의 기반</p>
+  <h2>정보를 0과 1로 다루게 되면서</h2>
+  <div class="cols">
+    <div class="card" data-step="1"><h3>계산과 저장</h3><p>논리 회로로 계산하고, 메모리 반도체에 0과 1을 저장한다 → 컴퓨터, 인공지능</p></div>
+    <div class="card" data-step="2"><h3>통신과 감지</h3><p>소리·빛·영상을 전기 신호로 바꿔 <b class="blank" data-n="12" data-step="2">디지털</b> 신호(0과 1)로 보내고 받는다 → 인터넷, CT·MRI, 이미지 센서</p></div>
+  </div>
+  <aside class="script">
+    <p>반도체 소자가 해낸 일을 두 가지로 묶어 봅니다.</p>
+    <p data-at="1">논리 회로로 계산하고 메모리에 저장하는 것이 컴퓨터의 전부입니다.</p>
+    <p data-at="2">세상의 정보를 빈칸 12번, 디지털 신호로 바꾸면 잡음에 강하고 복사해도 품질이 떨어지지 않습니다. 다음 단원 빛과 정보 통신에서 이어집니다.</p>
+  </aside>
+</section>
+
+<!-- 13 확인 -->
+<section class="slide soft" id="s05-check" data-title="확인 — 거꾸로 꽂은 LED" data-part="정리">
+  <p class="kicker">확인 · 전지, 스위치, LED를 직렬로</p>
+  <h2>전지의 방향을 바꾸어 두 번 연결하면 LED는?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 두 번 모두 켜진다</div>
+    <div class="opt right" data-step="1">㉡ 한 방향에서만 켜진다</div>
+    <div class="opt wrong" data-step="1">㉢ 두 번 모두 켜지지 않는다</div>
+  </div>
+  <p class="big center" style="margin-top:40px" data-step="2">다이오드는 <span class="c-orange">순방향일 때만</span> 전류가 흐른다</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다.</p>
+    <p data-at="1">답은 ㉡. ㉢을 고른 학생은 다이오드가 전류를 막기만 한다고 생각한 것입니다.</p>
+    <p data-at="2">순방향일 때만 켜집니다.</p>
+  </aside>
+</section>
+
+<!-- 14 정리 -->
+<section class="slide" id="s05-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>한쪽으로, 크게, 0과 1로</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">다이오드(p-n 접합): <b>순방향</b>만 흐름 → <b>한쪽</b> 방향 · 교류 → 직류 <b>정류</b> · LED는 <b>빛</b>을 낸다</li>
+    <li data-k="2" data-step="2">트랜지스터: 작은 베이스 전류로 큰 컬렉터 전류 조절 → <b>증폭</b>(0.01 mA → 1 mA, <b>100</b>배) · 에너지는 <b>전원</b>에서</li>
+    <li data-k="3" data-step="3">트랜지스터 <b>스위치</b> → 0과 1 · 직렬 <b>AND</b>, 병렬 <b>OR</b></li>
+    <li data-k="4" data-step="4"><b>집적 회로</b>(약 2300 → 100억 개 이상) · <b>디지털</b> 계산·저장·통신 → 현대 문명의 기반</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리, 켜고 끄는 스위치로 계산하는 방법을 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 15 문제 -->
+<section class="slide soft" id="s05-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 베이스 전류가 0.02 mA 바뀔 때 컬렉터 전류가 2 mA 바뀌었다. 증폭률은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 10배</div>
+        <div class="opt right" data-step="1">㉡ 100배</div>
+        <div class="opt wrong" data-step="1">㉢ 1000배</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. OR 회로에 A = 0, B = 1을 넣으면 출력은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 0</div>
+        <div class="opt right" data-step="2">㉡ 1</div>
+        <div class="opt wrong" data-step="2">㉢ 정해지지 않는다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 2 ÷ 0.02 = 100.</p>
+    <p data-at="2">2번은 ㉡. 하나라도 1이면 1입니다. AND였다면 0이죠.</p>
+  </aside>
+</section>
+
+<!-- 16 다음 -->
+<section class="slide dark" id="s05-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>스위치 두 개로 만드는 AND와 OR</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>건전지, 꼬마전구(또는 LED와 저항), 스위치 두 개를 준비한다. 스위치를 직렬로 한 번, 병렬로 한 번 연결하고 네 가지 경우(꺼짐·꺼짐, 꺼짐·켜짐, 켜짐·꺼짐, 켜짐·켜짐)마다 전구를 관찰해 진리표를 직접 채워 보자. LED를 쓴다면 방향도 확인!</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · Ⅱ 빛과 정보 통신</h3><p>Ⅰ 전자기적 상호작용을 마칩니다. 다음 단원은 간섭과 회절부터, 빛의 파동성과 그것을 이용한 정보 통신을 살펴봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>모둠별로 진리표를 채운 뒤 칠판의 표와 비교하게 합니다. 시간이 남으면 스위치 세 개로 ‘둘 중 하나 그리고 셋째’ 같은 조합 회로를 설계해 보게 합니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    function wave(id, x0, x1, y0, amp, cyc, half) {
+      var d = ""; for (var x = x0; x <= x1; x += 3) { var s = Math.sin((x - x0) / (x1 - x0) * cyc * 2 * Math.PI); if (half) s = Math.max(0, s); d += (x === x0 ? "M" : " L") + x + " " + (y0 - s * amp).toFixed(1); }
+      document.getElementById(id).setAttribute("d", d);
+    }
+    wave("s05-win", 80, 730, 110, 60, 3, false);
+    wave("s05-wout", 80, 730, 320, 60, 3, true);
+    wave("s05-ain", 40, 220, 220, 14, 2, false);
+    wave("s05-aout", 530, 730, 220, 80, 2, false);
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>
