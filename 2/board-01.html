@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 간섭과 회절 (전자기와 양자 Ⅱ 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 690" aria-label="좁은 틈을 지난 파동이 둥글게 퍼져 나간다">
+      <g transform="translate(0,120)">
+        <g stroke="#74c0fc" stroke-width="5"><line x1="560" y1="250" x2="560" y2="510"/><line x1="620" y1="250" x2="620" y2="510"/><line x1="680" y1="250" x2="680" y2="510"/></g>
+        <rect x="730" y="240" width="20" height="115" fill="#adb5bd"/><rect x="730" y="405" width="20" height="115" fill="#adb5bd"/>
+        <g fill="none" stroke="#ffd43b" stroke-width="5"><path d="M750 330 A50 50 0 0 1 750 430"/><path d="M750 280 A100 100 0 0 1 750 480"/><path d="M750 230 A150 150 0 0 1 750 530"/></g>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 파면 모형</text>
+    </svg>
+  </div>
+  <p class="kicker">전자기와 양자 · Ⅱ 빛과 정보 통신 · 01</p>
+  <h1>간섭과 회절</h1>
+  <p class="sub">빛이 겹치고 퍼질 때 — 비누막의 색에서 홀로그램까지</p>
+  <aside class="script">
+    <p>오늘은 빛의 간섭과 회절을 배우고, 단일 슬릿 회절 무늬와 얇은 막 간섭, 그리고 무반사 코팅·간섭계·홀로그램 같은 정밀 기술을 살펴봅니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="비누막의 색" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>투명한 비누막에 왜 무지개 색이 보일까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>비누액은 거의 무색 투명하다. 그런데 비눗방울이나 철사 고리에 만든 비누막을 보면 무지개 색 무늬가 일렁인다.</p>
+      <p class="mt">이 색은 어디에서 올까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 비누에 색소가 조금 들어 있어서</div>
+        <div class="opt">㉡ 막의 두 면에서 반사한 빛이 겹쳐 특정 색이 강해져서</div>
+        <div class="opt">㉢ 프리즘처럼 빛이 굴절하며 색이 나뉘어서</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>비눗방울 사진이나 실물을 보여 주고 하나를 고르게 합니다. ㉢이 많이 나올 거예요.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>간섭</b><span>두 파동이 겹쳐 세지거나 약해지는 현상</span></div>
+    <div class="card"><b>회절</b><span>좁은 틈이나 가장자리를 지나며 퍼지는 현상</span></div>
+    <div class="card"><b>얇은 막 간섭</b><span>막의 두 면에서 반사한 빛의 간섭</span></div>
+    <div class="card"><b>홀로그램</b><span>간섭 무늬로 입체 영상을 기록·재생</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 간섭 -->
+<section class="slide" id="s-interf" data-title="빛의 간섭" data-part="① 간섭과 회절">
+  <p class="kicker">① 간섭</p>
+  <h2>두 파동이 겹치면 세지기도, 사라지기도 한다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="왼쪽: 마루와 마루가 만나는 두 파동이 합쳐져 진폭이 커진다(보강 간섭). 오른쪽: 마루와 골이 만나는 두 파동이 합쳐져 사라진다(상쇄 간섭)">
+      <g fill="none" stroke-width="4">
+        <path d="M100 50 q30 -40 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#1971c2"/>
+        <path d="M100 120 q30 -40 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#e03131"/>
+        <path d="M780 50 q30 -40 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#1971c2"/>
+        <path d="M780 120 q30 40 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#e03131"/>
+      </g>
+      <g font-size="28" font-weight="900" fill="#495057" text-anchor="middle"><text x="70" y="95">+</text><text x="750" y="95">+</text></g>
+      <g data-step="2"><text x="70" y="215" font-size="28" font-weight="900" fill="#495057" text-anchor="middle">=</text>
+        <path d="M100 205 q30 -80 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" fill="none" stroke="#7048e8" stroke-width="6"/>
+        <text x="280" y="285" font-size="26" font-weight="900" fill="#7048e8" text-anchor="middle">마루+마루 → 진폭 2배</text></g>
+      <g data-step="3"><text x="750" y="215" font-size="28" font-weight="900" fill="#495057" text-anchor="middle">=</text>
+        <line x1="780" y1="205" x2="1140" y2="205" stroke="#7048e8" stroke-width="6"/>
+        <text x="960" y="285" font-size="26" font-weight="900" fill="#7048e8" text-anchor="middle">마루+골 → 진폭 0</text></g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 진폭·파장이 같은 두 파동</text>
+    </svg>
+  </div>
+  <p data-step="1">두 파동이 겹쳐 진폭이 커지거나 작아지는 현상 = <b class="blank" data-n="1" data-step="1">간섭</b></p>
+  <p data-step="2">마루와 마루가 만나 밝아짐 = <b class="blank" data-n="2" data-step="2">보강</b> 간섭 &nbsp;·&nbsp; <span data-step="3">마루와 골이 만나 어두워짐 = <b class="blank" data-n="3" data-step="3">상쇄</b> 간섭</span></p>
+  <aside class="script">
+    <p>빛도 파동입니다. 파동의 특징 중 하나가 겹칠 수 있다는 것이에요.</p>
+    <p data-at="1">빈칸 1번, 간섭. 두 파동이 같은 곳에서 만나면 변위가 더해집니다.</p>
+    <p data-at="2">빈칸 2번, 보강. 마루끼리 만나면 진폭이 커져 빛이 밝아집니다.</p>
+    <p data-at="3">빈칸 3번, 상쇄. 마루와 골이 만나면 서로 지워져 어두워져요. 빛 더하기 빛이 어둠이 될 수 있다는 점이 놀라운 부분입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 회절 -->
+<section class="slide" id="s-diff" data-title="빛의 회절" data-part="① 간섭과 회절">
+  <p class="kicker">① 회절</p>
+  <h2>좁은 틈을 지나면 파동이 퍼져 나간다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="곧게 나아가던 파면이 좁은 틈을 지나며 둥글게 퍼져 벽 뒤쪽 그림자 영역까지 들어간다">
+      <g stroke="#1971c2" stroke-width="5"><line x1="320" y1="30" x2="320" y2="270"/><line x1="390" y1="30" x2="390" y2="270"/><line x1="460" y1="30" x2="460" y2="270"/><line x1="530" y1="30" x2="530" y2="270"/></g>
+      <rect x="590" y="10" width="20" height="120" fill="#495057"/><rect x="590" y="170" width="20" height="120" fill="#495057"/>
+      <g data-step="1" fill="none" stroke="#e03131" stroke-width="5"><path d="M610 100 A50 50 0 0 1 610 200"/><path d="M610 50 A100 100 0 0 1 610 250"/><path d="M610 10 A140 140 0 0 1 610 290"/></g>
+      <text data-step="1" x="800" y="40" font-size="24" font-weight="900" fill="#e03131">벽 뒤 그림자 쪽까지 퍼짐</text>
+      <text x="230" y="160" font-size="22" font-weight="800" fill="#1864ab" text-anchor="middle">들어오는</text><text x="230" y="188" font-size="22" font-weight="800" fill="#1864ab" text-anchor="middle">파면</text>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 물결파 모형 · 틈 폭은 파장 정도</text>
+    </svg>
+  </div>
+  <p data-step="1">파동이 좁은 틈이나 장애물 가장자리를 지나며 퍼져 나가는 현상 = <b class="blank" data-n="4" data-step="1">회절</b></p>
+  <p data-step="2">매질이 바뀌며 꺾이는 굴절과는 다르다. 같은 공기 속에서 틈을 지나며 퍼지는 것이다.</p>
+  <aside class="script">
+    <p>물결파 실험 장치에서 곧게 나아가는 물결이 좁은 틈을 만납니다.</p>
+    <p data-at="1">빈칸 4번, 회절. 틈을 지난 물결이 둥글게 퍼져 벽 뒤쪽까지 들어가요.</p>
+    <p data-at="2">회절을 굴절과 헷갈리는 학생이 많습니다. 굴절은 매질이 바뀔 때, 회절은 틈이나 가장자리를 지날 때입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 틈의 폭 -->
+<section class="slide" id="s-width" data-title="틈이 좁을수록" data-part="① 간섭과 회절">
+  <p class="kicker">① 회절이 잘 되는 조건</p>
+  <h2>틈이 넓을수록 잘 퍼질까?</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 315" aria-label="왼쪽: 파장 정도의 좁은 틈을 지난 파동은 넓게 퍼진다. 오른쪽: 파장보다 훨씬 넓은 틈을 지난 파동은 거의 곧게 나아가고 가장자리만 조금 휜다">
+      <g stroke="#1971c2" stroke-width="4"><line x1="140" y1="30" x2="140" y2="250"/><line x1="200" y1="30" x2="200" y2="250"/><line x1="260" y1="30" x2="260" y2="250"/></g>
+      <rect x="300" y="20" width="16" height="115" fill="#495057"/><rect x="300" y="165" width="16" height="95" fill="#495057"/>
+      <g fill="none" stroke="#e03131" stroke-width="4"><path d="M316 110 A40 40 0 0 1 316 190"/><path d="M316 70 A80 80 0 0 1 316 230"/><path d="M316 30 A120 120 0 0 1 316 270"/></g>
+      <text x="300" y="306" font-size="22" font-weight="900" fill="#c92a2a" text-anchor="middle">좁은 틈: 넓게 퍼짐</text>
+      <g data-step="1">
+        <g stroke="#1971c2" stroke-width="4"><line x1="820" y1="30" x2="820" y2="250"/><line x1="880" y1="30" x2="880" y2="250"/><line x1="940" y1="30" x2="940" y2="250"/></g>
+        <rect x="980" y="20" width="16" height="40" fill="#495057"/><rect x="980" y="220" width="16" height="40" fill="#495057"/>
+        <g fill="none" stroke="#e03131" stroke-width="4"><path d="M1020 50 Q1040 58 1040 80 L1040 200 Q1040 222 1020 230"/><path d="M1060 40 Q1100 52 1100 82 L1100 198 Q1100 228 1060 240"/><path d="M1100 30 Q1160 46 1160 84 L1160 196 Q1160 234 1100 250"/></g>
+        <text x="1000" y="306" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">넓은 틈: 거의 곧게</text>
+      </g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">틈의 폭이 파장에 비해 <b class="blank" data-n="5" data-step="1">좁을수록</b> 회절이 잘 되어 많이 퍼진다.</p>
+  <p data-step="2">소리(파장 약 1 m)는 담 너머로 잘 들리지만, 빛(파장 약 0.4~0.7 μm)은 담 가장자리에서 거의 퍼지지 않아 그림자가 생긴다.</p>
+  <aside class="script">
+    <p>틈이 넓을수록 더 잘 퍼질 것 같다는 학생이 많습니다. 그림으로 비교해 봅니다.</p>
+    <p data-at="1">빈칸 5번, 좁을수록. 틈이 파장과 비슷할 만큼 좁아야 크게 퍼지고, 넓은 틈에서는 가장자리만 조금 휩니다.</p>
+    <p data-at="2">담 너머 친구의 목소리는 들리는데 모습은 안 보이는 까닭입니다. 빛의 회절을 보려면 머리카락보다 가는 틈이 필요해요.</p>
+  </aside>
+</section>
+
+<!-- 7 단일 슬릿 -->
+<section class="slide" id="s-single" data-title="단일 슬릿 회절 무늬" data-part="① 간섭과 회절">
+  <p class="kicker">① 단일 슬릿 회절 무늬</p>
+  <h2>스크린에 생기는 밝고 어두운 무늬</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="단일 슬릿 회절 무늬의 밝기 그래프. 가운데 밝은 무늬가 가장 밝고 폭이 옆 무늬의 두 배이며 양옆으로 갈수록 어두워진다">
+      <line x1="140" y1="250" x2="1260" y2="250" stroke="#495057" stroke-width="3"/>
+      <polyline points="150,239.6 155,238.5 160,237.5 165,236.5 170,235.6 175,234.8 180,234.1 185,233.5 190,233.0 195,232.6 200,232.3 205,232.1 210,232.1 215,232.2 220,232.5 225,232.9 230,233.4 235,234.0 240,234.8 245,235.7 250,236.7 255,237.9 260,239.1 265,240.4 270,241.8 275,243.2 280,244.7 285,246.1 290,247.6 295,248.9 300,250.0 305,248.9 310,247.4 315,245.8 320,244.0 325,242.1 330,240.1 335,238.1 340,236.1 345,234.1 350,232.1 355,230.1 360,228.2 365,226.4 370,224.6 375,223.0 380,221.5 385,220.2 390,219.0 395,218.1 400,217.3 405,216.8 410,216.5 415,216.4 420,216.6 425,217.0 430,217.7 435,218.7 440,219.9 445,221.4 450,223.2 455,225.2 460,227.4 465,229.9 470,232.6 475,235.4 480,238.4 485,241.5 490,244.6 495,247.6 500,250.0 505,247.4 510,243.9 515,239.8 520,235.3 525,230.3 530,225.0 535,219.3 540,213.3 545,207.0 550,200.5 555,193.7 560,186.7 565,179.6 570,172.4 575,165.0 580,157.6 585,150.1 590,142.7 595,135.2 600,127.9 605,120.6 610,113.4 615,106.5 620,99.7 625,93.1 630,86.8 635,80.8 640,75.2 645,69.8 650,64.9 655,60.3 660,56.1 665,52.4 670,49.2 675,46.4 680,44.1 685,42.3 690,41.0 695,40.3 700,40.0 705,40.3 710,41.0 715,42.3 720,44.1 725,46.4 730,49.2 735,52.4 740,56.1 745,60.3 750,64.9 755,69.8 760,75.2 765,80.8 770,86.8 775,93.1 780,99.7 785,106.5 790,113.4 795,120.6 800,127.9 805,135.2 810,142.7 815,150.1 820,157.6 825,165.0 830,172.4 835,179.6 840,186.7 845,193.7 850,200.5 855,207.0 860,213.3 865,219.3 870,225.0 875,230.3 880,235.3 885,239.8 890,243.9 895,247.4 900,250.0 905,247.6 910,244.6 915,241.5 920,238.4 925,235.4 930,232.6 935,229.9 940,227.4 945,225.2 950,223.2 955,221.4 960,219.9 965,218.7 970,217.7 975,217.0 980,216.6 985,216.4 990,216.5 995,216.8 1000,217.3 1005,218.1 1010,219.0 1015,220.2 1020,221.5 1025,223.0 1030,224.6 1035,226.4 1040,228.2 1045,230.1 1050,232.1 1055,234.1 1060,236.1 1065,238.1 1070,240.1 1075,242.1 1080,244.0 1085,245.8 1090,247.4 1095,248.9 1100,250.0 1105,248.9 1110,247.6 1115,246.1 1120,244.7 1125,243.2 1130,241.8 1135,240.4 1140,239.1 1145,237.9 1150,236.7 1155,235.7 1160,234.8 1165,234.0 1170,233.4 1175,232.9 1180,232.5 1185,232.2 1190,232.1 1195,232.1 1200,232.3 1205,232.6 1210,233.0 1215,233.5 1220,234.1 1225,234.8 1230,235.6 1235,236.5 1240,237.5 1245,238.5 1250,239.6" fill="none" stroke="#e03131" stroke-width="5"/>
+      <text x="715" y="26" font-size="20" font-weight="800" fill="#495057">밝기</text>
+      <text x="1260" y="190" font-size="20" font-weight="800" fill="#495057" text-anchor="end">스크린 위의 위치 →</text>
+      <g data-step="1">
+        <rect x="140" y="265" width="1120" height="34" fill="#212529"/>
+        <rect x="520" y="265" width="360" height="34" fill="#ffd43b"/>
+        <rect x="320" y="265" width="160" height="34" fill="#ffd43b" opacity="0.45"/><rect x="920" y="265" width="160" height="34" fill="#ffd43b" opacity="0.45"/>
+        <rect x="160" y="265" width="120" height="34" fill="#ffd43b" opacity="0.25"/><rect x="1120" y="265" width="120" height="34" fill="#ffd43b" opacity="0.25"/>
+      </g>
+      <g data-step="2" stroke="#1971c2" stroke-width="3"><line x1="500" y1="314" x2="900" y2="314"/><line x1="900" y1="314" x2="1100" y2="314" stroke="#7048e8"/></g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 옆 무늬 밝기는 보이게 과장</text>
+    </svg>
+  </div>
+  <p data-step="1"><b class="blank" data-n="6" data-step="1">가운데</b> 밝은 무늬가 가장 밝고 가장 넓으며, 바깥으로 갈수록 어두워진다.</p>
+  <p data-step="2">가운데 밝은 무늬의 폭은 옆 밝은 무늬 폭의 약 <b class="blank" data-n="7" data-step="2">2</b>배 · 슬릿이 좁을수록 무늬 전체가 넓게 퍼진다.</p>
+  <aside class="script">
+    <p>레이저를 아주 좁은 슬릿 하나에 비추면 스크린에 이런 무늬가 생깁니다. 슬릿 안 여러 지점에서 나온 빛이 서로 간섭한 결과예요.</p>
+    <p data-at="1">빈칸 6번, 가운데. 정면 가운데 무늬가 압도적으로 밝습니다.</p>
+    <p data-at="2">빈칸 7번, 2. 파란 선이 가운데 무늬 폭, 보라 선이 옆 무늬 폭이에요. 슬릿을 좁히면 앞에서 본 것처럼 더 넓게 퍼집니다.</p>
+  </aside>
+</section>
+
+<!-- 8 얇은 막 간섭 -->
+<section class="slide" id="s-film" data-title="얇은 막 간섭" data-part="② 얇은 막 간섭">
+  <p class="kicker">② 얇은 막 간섭</p>
+  <h2>막의 윗면과 아랫면, 두 번 반사한 빛</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="얇은 막에 들어온 빛의 일부는 윗면에서 반사하고(1), 일부는 막 속으로 들어가 아랫면에서 반사해 나온다(2). 두 빛이 겹쳐 간섭한다">
+      <defs><marker id="s8-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker><marker id="s8-ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker></defs>
+      <rect x="300" y="150" width="800" height="60" fill="#e5dbff" stroke="#7048e8" stroke-width="3"/>
+      <text x="1080" y="188" font-size="22" font-weight="800" fill="#5f3dc4" text-anchor="end">얇은 막 (비누막·기름막)</text>
+      <g font-size="20" font-weight="800" fill="#868e96"><text x="320" y="60">공기</text><text x="320" y="260">공기 (또는 물)</text></g>
+      <line x1="400" y1="20" x2="556" y2="146" stroke="#e8590c" stroke-width="5" marker-end="url(#s8-ar)"/>
+      <line x1="560" y1="150" x2="716" y2="24" stroke="#e8590c" stroke-width="5" marker-end="url(#s8-ar)"/>
+      <g data-step="1" stroke="#7048e8" stroke-width="5" fill="none"><polyline points="560,150 620,210 680,150"/><line x1="680" y1="150" x2="836" y2="24" marker-end="url(#s8-ar2)"/></g>
+      <text x="700" y="60" font-size="26" font-weight="900" fill="#e8590c" text-anchor="end">①</text>
+      <text data-step="1" x="822" y="60" font-size="26" font-weight="900" fill="#7048e8">②</text>
+      <g data-step="1" font-size="22" font-weight="800"><text x="960" y="50" fill="#e8590c">① 윗면에서 반사</text><text x="960" y="85" fill="#7048e8">② 아랫면에서 반사</text></g>
+      <text data-step="2" x="960" y="125" font-size="22" font-weight="900" fill="#161b28">→ 두 빛이 겹쳐 간섭</text>
+      <line x1="280" y1="150" x2="280" y2="210" stroke="#495057" stroke-width="3"/>
+      <text x="270" y="187" font-size="20" font-weight="800" fill="#495057" text-anchor="end">두께</text>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 각도·두께는 과장 (실제 막은 빛의 파장 정도)</text>
+    </svg>
+  </div>
+  <p data-step="1">얇은 막의 윗면과 아랫면에서 각각 <b class="blank" data-n="8" data-step="1">반사</b>한 두 빛이 겹쳐 간섭한다.</p>
+  <p data-step="2">두 빛의 경로 차는 막의 <b class="blank" data-n="9" data-step="2">두께</b>에 따라 달라지므로, 두께마다 보강되는 색이 달라 색 무늬가 생긴다.</p>
+  <aside class="script">
+    <p>막에 닿은 빛의 일부는 윗면에서 바로 반사합니다. 이것이 ①번 빛이에요.</p>
+    <p data-at="1">빈칸 8번, 반사. 나머지는 막 속으로 들어가 아랫면에서 반사해 나옵니다. ②번 빛은 막을 왕복한 만큼 더 먼 길을 갑니다.</p>
+    <p data-at="2">빈칸 9번, 두께. 더 간 거리가 어떤 색의 파장과 맞으면 그 색이 보강되어 강하게 보입니다. 두께가 곳마다 다르니 색도 곳마다 달라져요.</p>
+  </aside>
+</section>
+
+<!-- 9 세운 비누막 -->
+<section class="slide" id="s-soap" data-title="세운 비누막의 색 띠" data-part="② 얇은 막 간섭">
+  <p class="kicker">② 세운 비누막 · 첫 추리의 답</p>
+  <h2>위는 얇고 아래는 두껍다 → 가로 색 띠</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="철사 고리에 세운 비누막. 중력 때문에 위쪽은 얇고 아래쪽은 두꺼워져 가로 방향 색 띠가 생기고, 가장 얇은 맨 위는 검게 보인다">
+      <rect x="150" y="20" width="300" height="34" fill="#212529"/>
+      <rect x="150" y="54" width="300" height="22" fill="#f1f3f5"/>
+      <rect x="150" y="76" width="300" height="26" fill="#ffd43b"/>
+      <rect x="150" y="102" width="300" height="26" fill="#e64980"/>
+      <rect x="150" y="128" width="300" height="28" fill="#4c6ef5"/>
+      <rect x="150" y="156" width="300" height="30" fill="#51cf66"/>
+      <rect x="150" y="186" width="300" height="34" fill="#f783ac"/>
+      <rect x="150" y="220" width="300" height="38" fill="#66d9e8"/>
+      <rect x="150" y="258" width="300" height="42" fill="#b2f2bb"/>
+      <rect x="150" y="20" width="300" height="280" fill="none" stroke="#495057" stroke-width="6"/>
+      <text x="470" y="44" font-size="22" font-weight="900" fill="#161b28">맨 위(가장 얇음): 검게 보임</text>
+      <text x="470" y="175" font-size="22" font-weight="900" fill="#161b28">두께마다 보강되는 색이 다름</text>
+      <polygon points="1000,20 1010,20 1060,300 1000,300" fill="#e5dbff" stroke="#7048e8" stroke-width="3"/>
+      <text x="1040" y="50" font-size="22" font-weight="800" fill="#5f3dc4">얇음</text>
+      <text x="1080" y="290" font-size="22" font-weight="800" fill="#5f3dc4">두꺼움</text>
+      <text x="990" y="170" font-size="20" font-weight="800" fill="#495057" text-anchor="end">옆에서 본 막</text>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 색 띠 순서·폭은 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">맨 위의 아주 얇은 부분은 두 반사광이 모든 색에 대해 상쇄되어 검게 보인다.</p>
+  <p data-step="2"><b>첫 추리의 답 · ㉡</b> 비누막·기름막·나비 날개의 색은 색소가 아니라 빛의 간섭으로 생긴 색이다.</p>
+  <aside class="script">
+    <p>철사 고리로 비누막을 세워 두면 비누액이 아래로 흘러내려 위는 얇고 아래는 두꺼워집니다. 그래서 색 띠가 가로로 생겨요.</p>
+    <p data-at="1">막이 거의 사라지기 직전, 맨 위는 검게 보입니다. 윗면 반사에서 파동이 뒤집히기 때문에 두께가 0에 가까우면 두 빛이 상쇄돼요. 곧 터질 신호입니다.</p>
+    <p data-at="2">첫 추리의 답은 ㉡. 굴절로 색이 나뉘는 분산(㉢)과 구별하게 해 주세요.</p>
+  </aside>
+</section>
+
+<!-- 10 정밀 기술 -->
+<section class="slide soft" id="s-tech" data-title="무반사 코팅과 간섭계" data-part="③ 정밀 기술">
+  <p class="kicker">③ 간섭을 이용한 정밀 기술</p>
+  <h2>반사를 지우고, 아주 작은 길이를 잰다</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>안경·카메라 렌즈</h3>
+      <p>렌즈 표면에 얇은 막을 입혀 막의 두 면에서 반사한 빛이 상쇄되게 하면 반사가 줄고 더 많은 빛이 통과한다.</p>
+      <p class="mt" data-step="1">= <b class="blank" data-n="10" data-step="1">무반사</b> 코팅 (막 두께 ≈ 막 속 파장의 1/4)</p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>간섭계</h3>
+      <p>빛을 둘로 나눠 다른 길로 보냈다가 다시 겹치면, 길이가 파장보다 훨씬 작게 변해도 간섭 무늬가 달라진다.</p>
+      <p class="mt small">2015년 레이저 간섭계(LIGO)로 중력파를 처음 검출했다. 4 km 팔 길이가 양성자보다도 훨씬 작게 변한 것을 잡아냈다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>간섭을 이용하면 빛을 지울 수도 있습니다. 안경 렌즈를 비스듬히 보면 보이는 보라나 초록 빛이 바로 이 코팅입니다.</p>
+    <p data-at="1">빈칸 10번, 무반사. 막 두께를 잘 맞추면 두 반사광이 상쇄되어 반사가 줄어요.</p>
+    <p data-at="2">간섭 무늬는 파장 단위의 변화에도 반응합니다. 그래서 아주 작은 길이 변화를 재는 자로 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 11 홀로그램 -->
+<section class="slide" id="s-holo" data-title="홀로그램" data-part="③ 정밀 기술">
+  <p class="kicker">③ 홀로그램</p>
+  <h2>간섭으로 기록하고, 회절로 되살린다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="기록: 레이저 빛을 기준 빛과 물체 빛으로 나눠 필름에서 겹치게 해 간섭 무늬를 기록한다. 재생: 기준 빛을 필름에 비추면 회절한 빛이 눈에 들어와 물체가 있던 자리에 입체상이 보인다">
+      <defs><marker id="s11-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+      <text x="320" y="30" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">기록</text>
+      <rect x="40" y="140" width="110" height="40" rx="6" fill="#495057"/><text x="95" y="167" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">레이저</text>
+      <line x1="150" y1="160" x2="248" y2="160" stroke="#e03131" stroke-width="4"/>
+      <line x1="232" y1="144" x2="268" y2="176" stroke="#1971c2" stroke-width="5"/>
+      <line x1="250" y1="160" x2="570" y2="160" stroke="#e03131" stroke-width="4" marker-end="url(#s11-ar)"/>
+      <text x="410" y="148" font-size="20" font-weight="800" fill="#c92a2a" text-anchor="middle">기준 빛</text>
+      <line x1="250" y1="160" x2="250" y2="236" stroke="#e03131" stroke-width="4" marker-end="url(#s11-ar)"/>
+      <circle cx="250" cy="268" r="28" fill="#ffc9c9" stroke="#c92a2a" stroke-width="3"/><text x="212" y="275" font-size="20" font-weight="800" fill="#495057" text-anchor="end">물체</text>
+      <g stroke="#f08c00" stroke-width="3" marker-end="url(#s11-ar)"><line x1="278" y1="258" x2="570" y2="200"/><line x1="276" y1="276" x2="570" y2="236"/></g>
+      <text x="430" y="285" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">물체 빛</text>
+      <rect x="578" y="60" width="10" height="210" fill="#7048e8"/>
+      <text x="583" y="300" font-size="18" font-weight="800" fill="#5f3dc4" text-anchor="middle">필름</text>
+      <line x1="680" y1="20" x2="680" y2="300" stroke="#ced4da" stroke-width="3" stroke-dasharray="8 8"/>
+      <g data-step="2">
+        <text x="1030" y="30" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">재생</text>
+        <rect x="720" y="140" width="110" height="40" rx="6" fill="#495057"/><text x="775" y="167" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">기준 빛</text>
+        <line x1="830" y1="160" x2="992" y2="160" stroke="#e03131" stroke-width="4" marker-end="url(#s11-ar)"/>
+        <rect x="1000" y="60" width="10" height="210" fill="#7048e8"/>
+        <g stroke="#f08c00" stroke-width="3" marker-end="url(#s11-ar)"><line x1="1012" y1="150" x2="1290" y2="110"/><line x1="1012" y1="200" x2="1290" y2="130"/></g>
+        <g stroke="#f08c00" stroke-width="2" stroke-dasharray="6 6"><line x1="1000" y1="150" x2="900" y2="262"/><line x1="1000" y1="200" x2="900" y2="262"/></g>
+        <circle cx="880" cy="268" r="28" fill="none" stroke="#c92a2a" stroke-width="3" stroke-dasharray="6 5"/>
+        <text x="880" y="314" font-size="20" font-weight="800" fill="#c92a2a" text-anchor="middle">입체상</text>
+        <text x="1300" y="125" font-size="22" font-weight="900" fill="#161b28">눈</text>
+      </g>
+      <text x="1400" y="314" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 장치 배치는 모형</text>
+    </svg>
+  </div>
+  <p data-step="1"><b class="blank" data-n="11" data-step="1">홀로그램</b>: 물체에서 온 빛과 기준 빛이 만든 <b class="blank" data-n="12" data-step="1">간섭</b> 무늬를 필름에 기록한다.</p>
+  <p data-step="2">기준 빛을 비추면 간섭 무늬에서 빛이 <b class="blank" data-n="13" data-step="2">회절</b>해 물체 빛이 되살아나고, 보는 방향에 따라 모습이 바뀌는 입체상이 보인다.</p>
+  <aside class="script">
+    <p>사진은 빛의 세기만 기록하지만 홀로그램은 빛의 파동 모양까지 기록합니다.</p>
+    <p data-at="1">빈칸 11번 홀로그램, 12번 간섭. 레이저 빛을 둘로 나눠 하나는 그대로, 하나는 물체에 비춘 뒤 필름에서 겹치게 합니다. 필름에는 아주 촘촘한 간섭 무늬가 찍혀요.</p>
+    <p data-at="2">빈칸 13번, 회절. 같은 기준 빛을 비추면 촘촘한 무늬가 회절 격자처럼 빛을 꺾어 원래 물체 빛을 되살립니다. 신용카드·지폐의 위조 방지 표시에도 쓰입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">두 파동이 겹쳐 세지는 것이 보강 간섭, 약해지는 것이 상쇄 간섭이다.</li>
+    <li data-k="2">회절은 좁은 틈이나 가장자리를 지나며 퍼지는 현상이고, 틈이 파장에 비해 좁을수록 잘 일어난다. 단일 슬릿 무늬는 가운데 밝은 무늬가 가장 넓고 밝다.</li>
+    <li data-k="3">얇은 막의 두 면에서 반사한 빛이 간섭해, 두께에 따라 다른 색 무늬가 생긴다.</li>
+    <li data-k="4">무반사 코팅, 간섭계, 홀로그램은 간섭과 회절을 이용한 정밀 기술이다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 회절이 더 잘 일어나는 경우는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">틈이 파장에 비해 좁을 때</div>
+        <div class="opt wrong" data-step="1">틈이 파장에 비해 넓을 때</div>
+        <div class="opt wrong" data-step="1">빛의 세기가 셀 때</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 비누막에 무지개 색 무늬가 보이는 까닭은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">두 면에서 반사한 빛의 간섭</div>
+        <div class="opt wrong" data-step="2">비누 속 색소</div>
+        <div class="opt wrong" data-step="2">굴절에 의한 분산</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 좁을 때. 틈이 파장과 비슷할수록 크게 퍼집니다.</p>
+    <p data-at="2">2번은 두 면에서 반사한 빛의 간섭. 두께에 따라 보강되는 색이 달라요.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 다음 시간</h2>
+  <div class="cols">
+    <div class="card"><h3>손가락 틈으로 빛 보기</h3><p>두 손가락을 아주 가깝게 붙여 그 틈으로 형광등을 보면 가는 어두운 줄무늬가 보입니다. 틈을 더 좁히면 무늬는 어떻게 변할까요? CD 뒷면의 무지개 색도 찾아보세요.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 광학 기기의 원리</h3><p>렌즈와 거울로 상을 만드는 현미경과 망원경, 그리고 상이 흐려지는 수차를 알아봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>틈을 좁힐수록 무늬 간격이 넓어집니다. 오늘 배운 ‘좁을수록 많이 퍼진다’를 직접 확인하는 활동이에요.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>
