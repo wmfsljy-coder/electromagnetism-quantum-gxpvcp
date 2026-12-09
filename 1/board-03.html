@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 전자기 유도 (전자기와 양자 Ⅰ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #e03-quiz .opt { font-size: 27px; padding: 14px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="e03-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="코일 속으로 들어가는 막대자석">
+      <g fill="none" stroke="#ffa94d" stroke-width="6"><ellipse cx="900" cy="250" rx="26" ry="110"/><ellipse cx="960" cy="250" rx="26" ry="110"/><ellipse cx="1020" cy="250" rx="26" ry="110"/><ellipse cx="1080" cy="250" rx="26" ry="110"/><ellipse cx="1140" cy="250" rx="26" ry="110"/></g>
+      <rect x="560" y="220" width="130" height="60" fill="#4dabf7"/><rect x="690" y="220" width="130" height="60" fill="#ff6b6b"/>
+      <text x="625" y="262" font-size="34" font-weight="900" fill="#fff" text-anchor="middle">S</text><text x="755" y="262" font-size="34" font-weight="900" fill="#fff" text-anchor="middle">N</text>
+      <path d="M560 340 L800 340" stroke="#adb5bd" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 크기와 비율은 실제와 다릅니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">전자기와 양자 · Ⅰ 전자기적 상호작용 · 03</p>
+    <h1>전자기 유도</h1>
+    <p class="sub" data-step="1">자기장이 변하면 전류가 생긴다</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간 전류가 자기장을 만든다는 것을 보았습니다. 오늘은 그 반대, 자기장으로 전류를 만드는 방법입니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">발전소의 발전기부터 휴대 전화 무선 충전까지, 오늘 원리 하나로 설명됩니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="e03-hook" data-title="첫 추리 — 구리관 속 자석" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>구리관 속에 떨어뜨린 자석은 왜 천천히 떨어질까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>길이 1 m의 구리관과 플라스틱관에 같은 강한 자석을 떨어뜨린다.</p>
+      <p class="mt">플라스틱관: 순식간에 빠져나온다.</p>
+      <p class="mt">구리관: 몇 초 동안 천천히 내려온다. 구리는 자석에 붙지 않는다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>무엇이 자석을 붙잡고 있을까?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 끝에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>실제로 보여 주면 교실이 술렁입니다. ‘구리가 자석에 붙는다’, ‘공기 저항 때문’이라는 답이 많이 나옵니다.</p>
+    <p data-at="1">답은 주지 않고 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="e03-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>변화 → 기전력 → 방해</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">자기 선속과 패러데이 법칙</li>
+        <li data-k="②">렌츠 법칙과 맴돌이 전류</li>
+        <li data-k="③">변압기</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전류를 흘리는 원동력을 기전력이라 합니다. 단위는 전압과 같은 볼트입니다.</p>
+  </aside>
+</section>
+
+<!-- 4 자기 선속 -->
+<section class="slide" id="e03-flux" data-title="자기 선속" data-part="① 자기 선속과 패러데이 법칙">
+  <p class="kicker">① 자기 선속과 패러데이 법칙 · 고리를 지나는 자기장의 양</p>
+  <h2>Φ = B × A</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="면적 A인 도선 고리를 수직으로 지나는 자기장 B의 자기력선">
+        <defs><marker id="e03f-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#3b5bdb"/></marker></defs>
+        <g stroke="#5c7cfa" stroke-width="3" marker-end="url(#e03f-b)">
+          <line x1="250" y1="370" x2="250" y2="40"/><line x1="320" y1="370" x2="320" y2="40"/><line x1="390" y1="370" x2="390" y2="40"/><line x1="460" y1="370" x2="460" y2="40"/><line x1="530" y1="370" x2="530" y2="40"/>
+        </g>
+        <path d="M200 230 L480 230 L580 170 L300 170 Z" fill="#ffa94d" fill-opacity=".35" stroke="#e8590c" stroke-width="6"/>
+        <text x="600" y="190" font-size="20" font-weight="800" fill="#d9480f">고리 면적 A</text>
+        <text x="545" y="60" font-size="20" font-weight="800" fill="#3b5bdb">자기장 B</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">고리 면을 수직으로 지나는 자기장의 양 → <b class="blank" data-n="1" data-step="1">자기 선속</b></p>
+      <p class="mt">단위: Wb (웨버) = T·m²</p>
+      <p class="mt" data-step="2">B = 0.2 T, A = 0.05 m² → Φ = 0.01 Wb</p>
+      <p class="mt" data-step="3">B, A, 고리의 기울기 중 하나만 바뀌어도 Φ가 바뀐다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>고리를 꿰뚫고 지나가는 자기력선의 개수를 떠올리면 됩니다.</p>
+    <p data-at="1">빈칸 1번, 자기 선속. 자기장 세기에 면적을 곱합니다.</p>
+    <p data-at="2">0.2 T에 0.05 m²이면 0.01 웨버입니다.</p>
+    <p data-at="3">자석을 움직여 B를 바꾸거나, 고리를 넓히거나, 고리를 돌려 기울여도 선속이 바뀝니다. 발전기는 고리를 돌리는 방법을 씁니다.</p>
+  </aside>
+</section>
+
+<!-- 5 패러데이 실험 -->
+<section class="slide soft" id="e03-exp" data-title="자석을 움직일 때만" data-part="① 자기 선속과 패러데이 법칙">
+  <p class="kicker">① 자기 선속과 패러데이 법칙 · 1831년 패러데이</p>
+  <h2>자석을 코일에 넣을 때, 멈출 때, 뺄 때</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="막대자석을 코일에 넣으면 검류계 바늘이 한쪽으로, 빼면 반대쪽으로 움직이고 멈춰 있으면 0을 가리킨다">
+        <defs><marker id="e03e-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#212529"/></marker></defs>
+        <g fill="none" stroke="#e8590c" stroke-width="5"><ellipse cx="380" cy="150" rx="18" ry="80"/><ellipse cx="420" cy="150" rx="18" ry="80"/><ellipse cx="460" cy="150" rx="18" ry="80"/><ellipse cx="500" cy="150" rx="18" ry="80"/><ellipse cx="540" cy="150" rx="18" ry="80"/></g>
+        <rect x="120" y="128" width="90" height="44" fill="#4dabf7"/><rect x="210" y="128" width="90" height="44" fill="#ff6b6b"/>
+        <text x="165" y="159" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">S</text><text x="255" y="159" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">N</text>
+        <line x1="150" y1="100" x2="280" y2="100" stroke="#212529" stroke-width="4" marker-end="url(#e03e-k)"/><text x="215" y="88" font-size="18" font-weight="800" fill="#212529" text-anchor="middle">넣는다</text>
+        <path d="M380 230 L380 320 L420 320 M540 230 L540 320 L500 320" fill="none" stroke="#495057" stroke-width="3"/>
+        <circle cx="460" cy="320" r="40" fill="#fff" stroke="#495057" stroke-width="3"/><text x="460" y="378" font-size="17" font-weight="800" fill="#495057" text-anchor="middle">검류계</text>
+        <line x1="460" y1="335" x2="460" y2="292" stroke="#adb5bd" stroke-width="3" stroke-dasharray="4 4"/>
+        <g data-step="1"><line x1="460" y1="335" x2="488" y2="296" stroke="#e03131" stroke-width="4"/></g>
+        <g data-step="2" font-size="18" font-weight="800"><text x="560" y="300" fill="#c92a2a">넣을 때: 오른쪽</text><text x="560" y="326" fill="#495057">멈출 때: 0</text><text x="560" y="352" fill="#1864ab">뺄 때: 왼쪽</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">코일을 지나는 자기 선속이 <b class="blank" data-n="2" data-step="1">변할</b> 때만 유도 전류가 흐른다</p>
+      <p class="mt" data-step="2">아무리 센 자석도 코일 속에 가만히 있으면 전류 0</p>
+      <p class="mt" data-step="3">자석 대신 코일을 움직여도 같다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>패러데이는 10년 가까이 자석으로 전류를 만들려 애썼습니다. 자석을 코일 옆에 두기만 해서는 아무 일도 없었기 때문이에요.</p>
+    <p data-at="1">자석을 넣는 순간 바늘이 움직입니다. 빈칸 2번, 선속이 변할 때만 전류가 흐릅니다.</p>
+    <p data-at="2">멈추면 0, 빼면 반대로. 자기장이 세기만 하면 전류가 흐른다는 생각은 오해입니다. 중요한 것은 ‘변화’예요.</p>
+    <p data-at="3">상대적인 움직임이 중요해서, 자석을 두고 코일을 움직여도 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 6 패러데이 법칙 -->
+<section class="slide" id="e03-law" data-title="패러데이 법칙" data-part="① 자기 선속과 패러데이 법칙">
+  <p class="kicker">① 자기 선속과 패러데이 법칙 · 유도 기전력의 크기</p>
+  <h2>ε = − N × ΔΦ ÷ Δt</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>유도 기전력은 자기 선속의 시간 <b class="blank" data-n="3" data-step="1">변화율</b>에 비례 (패러데이 법칙)</p>
+      <p class="mt">코일의 <b class="blank" data-n="4" data-step="1">감은 수</b> N에도 비례</p>
+      <p class="mt">− 부호: 방향은 렌츠 법칙이 정한다</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>N = 100, 0.1 s 동안 Φ가 0 → 0.01 Wb</p>
+      <p class="mt">ε = 100 × 0.01 ÷ 0.1 = 10 V</p>
+      <p class="mt" data-step="3">같은 변화를 0.05 s에 하면 → 20 V (빨리 움직일수록 크다)</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>얼마나 큰 기전력이 생길까요?</p>
+    <p data-at="1">선속이 얼마나 빨리 변하는지, 빈칸 3번, 시간 변화율에 비례합니다. 고리 하나하나에 기전력이 생겨 더해지니 빈칸 4번, 감은 수에도 비례해요.</p>
+    <p data-at="2">100번 감은 코일에서 0.1초 동안 0.01 웨버가 늘면 10 V입니다.</p>
+    <p data-at="3">자석을 두 배 빨리 넣으면 20 V. 자전거 발전기 불빛이 빨리 달릴수록 밝아지는 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 선속-시간 그래프 -->
+<section class="slide soft" id="e03-graph" data-title="선속-시간 그래프" data-part="① 자기 선속과 패러데이 법칙">
+  <p class="kicker">① 자기 선속과 패러데이 법칙 · 자석이 코일을 통과할 때</p>
+  <h2>기전력은 선속 그래프의 기울기</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 420" aria-label="자석이 코일을 통과할 때 자기 선속은 늘었다가 줄고, 유도 기전력은 한쪽으로 튀었다가 반대쪽으로 튄다">
+        <text x="20" y="30" font-size="18" font-weight="800" fill="#1c3a5e">자기 선속 Φ</text>
+        <line x1="70" y1="160" x2="740" y2="160" stroke="#495057" stroke-width="2"/>
+        <path id="e03-phi" d="" fill="none" stroke="#e8590c" stroke-width="5"/>
+        <g data-step="1"><text x="20" y="225" font-size="18" font-weight="800" fill="#1c3a5e">유도 기전력 ε</text>
+          <line x1="70" y1="320" x2="740" y2="320" stroke="#495057" stroke-width="2"/>
+          <path id="e03-emf" d="" fill="none" stroke="#1971c2" stroke-width="5"/>
+          <text x="740" y="345" font-size="16" fill="#5c677d" text-anchor="end">시간 →</text></g>
+        <g data-step="2" font-size="17" font-weight="800"><text x="330" y="414" fill="#1864ab" text-anchor="middle">들어갈 때</text><text x="480" y="414" fill="#1864ab" text-anchor="middle">나올 때</text><text x="440" y="52" fill="#495057">← Φ 최대: ε = 0</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">ε의 크기 = Φ–t 그래프의 <b class="blank" data-n="5" data-step="1">기울기</b></p>
+      <p class="mt" data-step="2">Φ가 최대인 순간에는 기울기 0 → ε = 0</p>
+      <p class="mt" data-step="2">들어갈 때와 나올 때 기전력의 방향은 <b class="blank" data-n="6" data-step="2">반대</b></p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>자석이 코일을 한 번 통과합니다. 주황은 코일을 지나는 선속, 파랑은 그때의 기전력입니다. 계산해서 그린 그래프예요.</p>
+    <p data-at="1">파랑은 주황 그래프의 기울기에 마이너스를 붙인 것입니다. 빈칸 5번, 기울기가 클수록 기전력이 큽니다.</p>
+    <p data-at="2">선속이 가장 큰 순간이 오히려 기전력 0입니다. 늘 때와 줄 때 기울기의 부호가 바뀌니 빈칸 6번, 방향이 반대입니다. 앞 장면의 검류계가 좌우로 움직인 까닭이죠.</p>
+  </aside>
+</section>
+
+<!-- 8 렌츠 법칙 -->
+<section class="slide" id="e03-lenz" data-title="렌츠 법칙" data-part="② 렌츠 법칙과 맴돌이 전류">
+  <p class="kicker">② 렌츠 법칙과 맴돌이 전류 · 유도 전류의 방향</p>
+  <h2>코일은 변화를 싫어한다</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="N극을 아래로 하여 코일에 가까이 하면 코일 위쪽이 N극이 되어 자석을 밀어낸다">
+        <defs>
+          <marker id="e03l-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#212529"/></marker>
+          <marker id="e03l-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker>
+          <marker id="e03l-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e8590c"/></marker>
+        </defs>
+        <rect x="270" y="20" width="60" height="70" fill="#4dabf7"/><rect x="270" y="90" width="60" height="70" fill="#ff6b6b"/>
+        <text x="300" y="64" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">S</text><text x="300" y="134" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">N</text>
+        <line x1="360" y1="40" x2="360" y2="140" stroke="#212529" stroke-width="4" marker-end="url(#e03l-k)"/><text x="372" y="96" font-size="18" font-weight="800" fill="#212529">가까이</text>
+        <g fill="none" stroke="#e8590c" stroke-width="5"><ellipse cx="300" cy="240" rx="110" ry="22"/><ellipse cx="300" cy="275" rx="110" ry="22"/><ellipse cx="300" cy="310" rx="110" ry="22"/><ellipse cx="300" cy="345" rx="110" ry="22"/></g>
+        <g data-step="2"><text x="430" y="236" font-size="22" font-weight="900" fill="#e03131">N</text><text x="430" y="372" font-size="22" font-weight="900" fill="#1971c2">S</text>
+          <line x1="220" y1="198" x2="220" y2="140" stroke="#e03131" stroke-width="6" marker-end="url(#e03l-r)"/><text x="130" y="170" font-size="18" font-weight="800" fill="#c92a2a">밀어냄</text>
+          <line x1="250" y1="374" x2="350" y2="374" stroke="#e8590c" stroke-width="5" marker-end="url(#e03l-o)"/><text x="470" y="320" font-size="17" font-weight="800" fill="#d9480f">앞쪽 도선의 유도 전류 →</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">유도 전류는 자기 선속의 변화를 <b class="blank" data-n="7" data-step="1">방해</b>하는 방향으로 흐른다 (렌츠 법칙)</p>
+      <p class="mt" data-step="2">N극이 다가오면 코일의 가까운 끝이 <b class="blank" data-n="8" data-step="2">N극</b>이 되어 밀어낸다 · 멀어지면 S극이 되어 붙잡는다</p>
+      <p class="mt" data-step="3">반대였다면 저절로 빨라지는 영구 기관 → 에너지 보존</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>N극을 아래로 하여 코일에 가까이 합니다. 코일을 지나는 아래 방향 선속이 늘어나죠.</p>
+    <p data-at="1">코일은 그 변화를 빈칸 7번, 방해하는 쪽으로 전류를 흘립니다. 렌츠 법칙입니다.</p>
+    <p data-at="2">늘어나는 아래 방향 선속을 막으려면 코일 안에 위 방향 자기장을 만들어야 합니다. 그러면 위쪽 끝이 빈칸 8번, N극. 다가오는 N극을 밀어냅니다. 오른손으로 감으면 앞쪽 도선의 전류는 오른쪽이에요.</p>
+    <p data-at="3">만약 끌어당긴다면 자석이 저절로 빨라지고 전류도 커져 에너지가 공짜로 생깁니다. 렌츠 법칙은 에너지 보존의 다른 얼굴입니다. 손으로 미는 일이 전기 에너지가 돼요.</p>
+  </aside>
+</section>
+
+<!-- 9 맴돌이 전류 -->
+<section class="slide soft" id="e03-eddy" data-title="맴돌이 전류" data-part="② 렌츠 법칙과 맴돌이 전류">
+  <p class="kicker">② 렌츠 법칙과 맴돌이 전류 · 금속판 진자</p>
+  <h2>꽉 찬 판과 구멍 뚫린 판, 어느 쪽이 빨리 멈출까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="자석 사이를 지나는 꽉 찬 금속판 진자는 맴돌이 전류 때문에 빨리 멈추고, 홈을 낸 판은 오래 흔들린다">
+        <g>
+          <circle cx="190" cy="30" r="7" fill="#495057"/><line x1="190" y1="30" x2="190" y2="200" stroke="#495057" stroke-width="4"/>
+          <rect x="130" y="200" width="120" height="110" rx="6" fill="#ced4da" stroke="#868e96" stroke-width="3"/>
+          <rect x="110" y="330" width="160" height="34" fill="#ff6b6b"/><text x="190" y="354" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">자석</text>
+          <text x="190" y="392" font-size="18" font-weight="800" fill="#1c3a5e" text-anchor="middle">꽉 찬 판</text>
+        </g>
+        <g>
+          <circle cx="560" cy="30" r="7" fill="#495057"/><line x1="560" y1="30" x2="560" y2="200" stroke="#495057" stroke-width="4"/>
+          <path d="M500 200 L620 200 L620 310 L604 310 L604 230 L592 230 L592 310 L572 310 L572 230 L560 230 L560 310 L540 310 L540 230 L528 230 L528 310 L508 310 L508 230 L500 230 Z" fill="#ced4da" stroke="#868e96" stroke-width="3"/>
+          <rect x="480" y="330" width="160" height="34" fill="#ff6b6b"/><text x="560" y="354" font-size="20" font-weight="900" fill="#fff" text-anchor="middle">자석</text>
+          <text x="560" y="392" font-size="18" font-weight="800" fill="#1c3a5e" text-anchor="middle">홈을 낸 판</text>
+        </g>
+        <g data-step="1"><ellipse cx="190" cy="262" rx="40" ry="28" fill="none" stroke="#e8590c" stroke-width="4" stroke-dasharray="8 5"/><text x="122" y="268" font-size="17" font-weight="800" fill="#d9480f" text-anchor="end">맴돌이 전류</text>
+          <text x="290" y="120" font-size="19" font-weight="800" fill="#c92a2a">금방 멈춘다</text><text x="660" y="120" font-size="19" font-weight="800" fill="#1864ab">오래 흔들린다</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">자기장 속을 지나는 금속판 안에 소용돌이처럼 도는 유도 전류 → <b class="blank" data-n="9" data-step="1">맴돌이 전류</b></p>
+      <p class="mt" data-step="2">렌츠 법칙에 따라 판의 움직임을 방해한다</p>
+      <p class="mt" data-step="3">홈을 내면 전류가 크게 돌 길이 끊겨 방해가 약해진다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>두 금속판 진자가 자석 사이를 지나며 흔들립니다. 판은 자석에 붙지 않는 알루미늄입니다.</p>
+    <p data-at="1">꽉 찬 판은 자석을 지나는 순간 브레이크가 걸린 듯 멈춥니다. 판 안에 빈칸 9번, 맴돌이 전류가 생기기 때문이에요.</p>
+    <p data-at="2">맴돌이 전류가 만든 자기장이 판의 움직임을 방해합니다. 판의 운동 에너지는 판을 데우는 열이 됩니다.</p>
+    <p data-at="3">홈을 낸 판은 전류가 크게 돌 수 없어 오래 흔들립니다. 같은 금속인데도 모양만으로 차이가 납니다.</p>
+  </aside>
+</section>
+
+<!-- 10 첫 추리의 답 -->
+<section class="slide" id="e03-brake" data-title="첫 추리의 답 — 자기 브레이크" data-part="② 렌츠 법칙과 맴돌이 전류">
+  <p class="kicker">② 렌츠 법칙과 맴돌이 전류 · 첫 추리의 답</p>
+  <h2>구리관도 자석을 ‘방해’한다</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>떨어지는 자석 아래쪽 관: 선속 증가 → 밀어내는 맴돌이 전류</p>
+      <p class="mt">자석 위쪽 관: 선속 감소 → 붙잡는 맴돌이 전류</p>
+      <p class="mt">→ 위아래 모두 위쪽으로 힘 → 천천히 떨어진다</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>맞닿지 않고 움직임을 늦추는 장치 → <b class="blank" data-n="10" data-step="2">자기 브레이크</b></p>
+      <p class="mt">놀이 기구 자유 낙하 탑, 고속 열차, 운동용 자전거</p>
+      <p class="mt" data-step="3">맴돌이 전류로 냄비를 데우는 인덕션 레인지</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>구리관을 짧은 고리가 수없이 쌓인 것으로 보면 됩니다.</p>
+    <p data-at="1">자석 아래쪽 고리들은 다가오는 자석을 밀고, 위쪽 고리들은 멀어지는 자석을 붙잡습니다. 둘 다 자석을 위로 밀어 올리는 쪽이죠. 첫 추리의 답입니다. 플라스틱은 전류가 흐르지 않으니 그대로 떨어집니다.</p>
+    <p data-at="2">마찰 없이 속도를 늦추니 닳지 않습니다. 빈칸 10번, 자기 브레이크입니다. 놀이공원 자유 낙하 탑 아래쪽의 금속판이 이것이에요.</p>
+    <p data-at="3">반대로 맴돌이 전류의 열을 쓰는 것이 인덕션 레인지입니다.</p>
+  </aside>
+</section>
+
+<!-- 11 변압기 -->
+<section class="slide soft" id="e03-trans" data-title="변압기" data-part="③ 변압기">
+  <p class="kicker">③ 변압기 · 감은 수로 전압을 바꾼다</p>
+  <h2>V₁ ÷ V₂ = N₁ ÷ N₂</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="철심 양쪽에 1차 코일 100회와 2차 코일 500회를 감은 변압기">
+        <path d="M150 60 H610 V340 H150 Z M210 120 V280 H550 V120 Z" fill="#adb5bd" fill-rule="evenodd"/>
+        <g id="e03-c1" fill="none" stroke="#e8590c" stroke-width="5"></g>
+        <g id="e03-c2" fill="none" stroke="#1971c2" stroke-width="4"></g>
+        <text x="100" y="40" font-size="19" font-weight="800" fill="#d9480f">1차 N₁ = 100</text><text x="100" y="380" font-size="19" font-weight="800" fill="#d9480f">V₁ = 220 V (교류)</text>
+        <text x="520" y="40" font-size="19" font-weight="800" fill="#1864ab">2차 N₂ = 500</text>
+        <g data-step="2"><text x="520" y="380" font-size="19" font-weight="800" fill="#1864ab">V₂ = 1100 V</text></g>
+        <text x="380" y="210" font-size="18" font-weight="800" fill="#495057" text-anchor="middle">철심이 선속을 전달</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">1차 코일의 교류 → 철심 속 선속이 계속 변함 → 2차 코일에 유도 기전력</p>
+      <p class="mt" data-step="2">전압은 감은 수에 비례: 220 × 500 ÷ 100 = <b class="blank" data-n="11" data-step="2">1100</b> V</p>
+      <p class="mt" data-step="3">직류는 선속이 변하지 않아 바꿀 수 없다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>철심 양쪽에 코일을 감았습니다. 두 코일은 전선으로 이어져 있지 않아요.</p>
+    <p data-at="1">1차 코일에 교류를 흘리면 철심 속 선속이 쉬지 않고 변하고, 같은 선속이 2차 코일을 지나며 기전력을 만듭니다.</p>
+    <p data-at="2">고리 한 바퀴마다 같은 기전력이 생기니 전압은 감은 수에 비례합니다. 5배 감았으니 빈칸 11번, 1100 V.</p>
+    <p data-at="3">건전지 같은 직류를 넣으면 선속이 변하지 않아 2차 쪽은 0입니다. 전기가 교류로 공급되는 큰 까닭이에요.</p>
+  </aside>
+</section>
+
+<!-- 12 변압기 오해 -->
+<section class="slide" id="e03-energy" data-title="변압기로 에너지가 늘어날까" data-part="③ 변압기">
+  <p class="kicker">③ 변압기 · 흔한 오해</p>
+  <h2>전압이 5배가 되면 에너지도 5배가 될까?</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>이상적인 변압기: 1차 전력 = 2차 전력</p>
+      <p class="big mt">V₁I₁ = V₂I₂</p>
+      <p class="mt">2차에서 1 A를 쓰면 1100 W → 1차에는 5 A가 흐른다 (220 × 5 = 1100 W)</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>전압을 올리면 전류는 그만큼 줄어든다 → <b class="blank" data-n="12" data-step="2">전력</b>은 늘지 않는다</p>
+      <p class="mt" data-step="3">송전: 전압을 높여 전류를 줄이면 전선에서 열로 잃는 에너지(I²R)가 줄어든다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전압을 5배로 올렸으니 에너지도 늘어났다고 생각하기 쉽습니다.</p>
+    <p data-at="1">에너지 보존에 따라, 손실이 없다면 들어간 전력과 나온 전력이 같습니다. 전압이 5배면 전류는 5분의 1입니다.</p>
+    <p data-at="2">빈칸 12번, 전력은 늘지 않습니다. 변압기는 에너지를 만드는 장치가 아니라 전압과 전류의 비율을 바꾸는 장치예요.</p>
+    <p data-at="3">발전소에서 수십만 볼트로 올려 보내는 까닭이 여기 있습니다. 전류가 작을수록 전선의 열 손실이 전류의 제곱으로 줄어듭니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="e03-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>변하면 생기고, 생기면 방해한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>자기 선속</b> Φ = BA가 <b>변할</b> 때만 유도 전류 · ε = −NΔΦ/Δt (시간 <b>변화율</b>, <b>감은 수</b>에 비례)</li>
+    <li data-k="2" data-step="2">ε = Φ–t 그래프의 <b>기울기</b> · 들어갈 때와 나올 때 방향 <b>반대</b></li>
+    <li data-k="3" data-step="3">렌츠 법칙: 변화를 <b>방해</b> (다가오는 N극 쪽 코일 끝은 <b>N극</b>) · <b>맴돌이 전류</b> → <b>자기 브레이크</b></li>
+    <li data-k="4" data-step="4">변압기 V₁/V₂ = N₁/N₂ (100회 → 500회, 220 V → <b>1100</b> V) · <b>전력</b>은 늘지 않는다</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리, 구리관 속 자석이 천천히 떨어지는 까닭을 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="e03-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 코일 속에 센 자석을 넣고 가만히 두었다. 검류계는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 계속 한쪽으로 기운다</div>
+        <div class="opt right" data-step="1">㉡ 0을 가리킨다</div>
+        <div class="opt wrong" data-step="1">㉢ 좌우로 계속 흔들린다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. N₁ = 200, N₂ = 50인 변압기의 1차에 220 V를 걸면 2차 전압은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 880 V</div>
+        <div class="opt right" data-step="2">㉡ 55 V</div>
+        <div class="opt wrong" data-step="2">㉢ 220 V</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 선속이 변하지 않으니 유도 전류가 없습니다.</p>
+    <p data-at="2">2번은 ㉡. 감은 수가 ¼이니 전압도 ¼, 55 V. 비를 거꾸로 쓰면 ㉠.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="e03-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>알루미늄 캔 위의 자석</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>네오디뮴 자석을 실에 매달아 빈 알루미늄 캔 바로 위에서 빙글빙글 돌려 보자. 바닥에 눕힌 캔이 자석을 따라 돌기 시작할까? 자석을 플라스틱병 위에서 돌리면 어떨까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 저항, 축전기, 인덕터</h3><p>전기 회로의 세 부품이 에너지를 어떻게 다루는지 봅니다. 오늘 배운 전자기 유도가 인덕터에서 다시 나옵니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>캔 속에 생긴 맴돌이 전류가 움직이는 자석과의 상대 운동을 줄이려고 캔을 같은 방향으로 끌고 갑니다. 유도 전동기의 원리입니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function el(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; }
+    /* 자석이 코일을 통과: Φ(t) = exp(−((t−405)/90)²) 꼴, ε = −dΦ/dt */
+    var dp = "", de = "", emax = 0, es = [];
+    for (var x = 80; x <= 730; x += 5) { var u = (x - 405) / 90, ph = Math.exp(-u * u), em = 2 * u / 90 * ph; es.push([x, em]); if (Math.abs(em) > emax) emax = Math.abs(em); dp += (x === 80 ? "M" : " L") + x + " " + (160 - ph * 115).toFixed(1); }
+    es.forEach(function (p, i) { de += (i ? " L" : "M") + p[0] + " " + (320 - p[1] / emax * 70).toFixed(1); });
+    document.getElementById("e03-phi").setAttribute("d", dp);
+    document.getElementById("e03-emf").setAttribute("d", de);
+    /* 변압기 코일: 1차는 성기게 4바퀴, 2차는 촘촘히 12바퀴(그림의 비율 1:3은 상징) */
+    var c1 = document.getElementById("e03-c1"), c2 = document.getElementById("e03-c2");
+    for (var i = 0; i < 5; i++) el("ellipse", { cx: 180, cy: 140 + i * 30, rx: 48, ry: 10 }, c1);
+    for (var j = 0; j < 13; j++) el("ellipse", { cx: 580, cy: 112 + j * 15, rx: 48, ry: 8 }, c2);
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

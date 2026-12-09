@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 광전 효과 (전자기와 양자 Ⅱ 04)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-04.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-04.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">전자기와 양자 · Ⅱ 빛과 정보 통신 · 04 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 광전 효과</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~13)</p>
+
+  <h2>① 광전 효과의 특징</h2>
+  <ul>
+    <li>금속에 빛을 비출 때 금속 표면에서 전자가 튀어나오는 현상 = <b class="blank" data-n="1">광전 효과</b></li>
+    <li>이때 튀어나온 전자 = <b class="blank" data-n="2">광전자</b></li>
+    <li>광전자는 빛의 진동수가 금속마다 정해진 <b class="blank" data-n="3">문턱 진동수</b> 이상일 때만 튀어나온다.</li>
+    <li>문턱 진동수 이상이면 빛이 약해도 <b class="blank" data-n="4">즉시</b> 튀어나오고, 그보다 낮으면 아무리 밝게·오래 비춰도 나오지 않는다.</li>
+    <li>빛의 세기를 키우면 광전자의 <b class="blank" data-n="5">수</b>가 늘어난다 (최대 운동 에너지는 그대로).</li>
+    <li>광전자의 최대 운동 에너지를 정하는 것은 빛의 <b class="blank" data-n="6">진동수</b>이다.</li>
+  </ul>
+  <table>
+    <tr><th>바꾼 것</th><th>광전자의 수</th><th>최대 운동 에너지</th></tr>
+    <tr><td>빛의 세기 ↑</td><td>늘어남</td><td>그대로</td></tr>
+    <tr><td>빛의 진동수 ↑</td><td>-</td><td>커짐</td></tr>
+  </table>
+
+  <h2>② 광자와 일함수</h2>
+  <ul>
+    <li>빛은 에너지 덩어리인 <b class="blank" data-n="7">광자</b>의 흐름이며, 광자 하나의 에너지 E = <b class="blank" data-n="8">hf</b> (h ≈ 6.63×10⁻³⁴ J·s)</li>
+    <li>광자 하나는 전자 하나에게 에너지를 한꺼번에 준다. 세기 = 광자의 수, 진동수 = 광자 하나의 에너지</li>
+    <li>금속에서 전자 하나를 떼어 내는 데 필요한 최소 에너지 = <b class="blank" data-n="9">일함수</b> (W)</li>
+    <li>광전자의 최대 운동 에너지 = <b class="blank" data-n="10">hf − W</b> (예: 6.0×10⁻¹⁹ J − 4.0×10⁻¹⁹ J = 2.0×10⁻¹⁹ J)</li>
+    <li>진동수-최대 운동 에너지 그래프: 가로축과 만나는 점 = 문턱 진동수, 기울기 = h (모든 금속 같음)</li>
+  </ul>
+
+  <h2>③ 광전 효과의 이용</h2>
+  <ul>
+    <li>이미지 센서: 화소마다 들어온 빛이 많을수록 광다이오드에 <b class="blank" data-n="11">전자</b>가 많이 쌓인다.</li>
+    <li>쌓인 전자의 양을 숫자로 바꾸어 <b class="blank" data-n="12">디지털</b> 영상 정보로 저장한다.</li>
+    <li>광센서: 가로등 자동 점등, 자동문, 리모컨 수신부 · 빛 에너지를 전기 에너지로 바꾸는 <b class="blank" data-n="13">태양 전지</b></li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 문턱 진동수보다 작은 진동수의 빛을 아주 세게 비추면? &nbsp; 광전자가 나오지 않는다 · 광전자가 천천히 나온다 · 광전자가 더 빠르게 나온다 <span class="ans">→ 광전자가 나오지 않는다</span></p>
+    <p>2. 광자 에너지 5.0×10⁻¹⁹ J, 일함수 3.0×10⁻¹⁹ J일 때 최대 운동 에너지는? &nbsp; 2.0×10⁻¹⁹ J · 8.0×10⁻¹⁹ J · 3.0×10⁻¹⁹ J <span class="ans">→ 2.0×10⁻¹⁹ J</span></p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>아주 밝은 빨간빛으로는 아연판에서 전자가 나오지 않지만 약한 자외선으로는 나오는 까닭을 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+
+  <div class="foot"><span>칠판 강의 화면: board-04.html · 광전 효과</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>

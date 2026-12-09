@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 전자기 유도 (전자기와 양자 Ⅰ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-01.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">전자기와 양자 · Ⅰ 전자기적 상호작용 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 전자기 유도</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~12)</p>
+
+  <h2>① 자기 선속과 패러데이 법칙</h2>
+  <ul>
+    <li>고리 면을 수직으로 지나는 자기장의 양 → <b class="blank" data-n="1">자기 선속</b> <span class="formula">Φ = BA</span> (단위 Wb = T·m², 0.2 T × 0.05 m² = 0.01 Wb)</li>
+    <li>코일을 지나는 자기 선속이 <b class="blank" data-n="2">변할</b> 때만 유도 전류가 흐른다 (센 자석도 가만히 있으면 0)</li>
+    <li>패러데이 법칙 <span class="formula">ε = − N × ΔΦ ÷ Δt</span>: 선속의 시간 <b class="blank" data-n="3">변화율</b>과 코일의 <b class="blank" data-n="4">감은 수</b>에 비례 (100회, 0.1 s에 0.01 Wb → 10 V)</li>
+    <li>ε의 크기 = Φ–t 그래프의 <b class="blank" data-n="5">기울기</b> · 자석이 들어갈 때와 나올 때 기전력의 방향은 <b class="blank" data-n="6">반대</b></li>
+  </ul>
+
+  <h2>② 렌츠 법칙과 맴돌이 전류</h2>
+  <ul>
+    <li>렌츠 법칙: 유도 전류는 자기 선속의 변화를 <b class="blank" data-n="7">방해</b>하는 방향으로 흐른다 (에너지 보존)</li>
+    <li>N극이 다가오면 코일의 가까운 끝이 <b class="blank" data-n="8">N극</b>이 되어 밀어내고, 멀어지면 S극이 되어 붙잡는다</li>
+    <li>자기장 속을 지나는 금속판 안에 소용돌이처럼 도는 유도 전류 → <b class="blank" data-n="9">맴돌이 전류</b> (홈을 내면 약해진다)</li>
+    <li>맞닿지 않고 움직임을 늦추는 <b class="blank" data-n="10">자기 브레이크</b> (구리관 속 자석, 자유 낙하 탑) · 인덕션 레인지</li>
+  </ul>
+
+  <h2>③ 변압기</h2>
+  <ul>
+    <li><span class="formula">V₁ ÷ V₂ = N₁ ÷ N₂</span> (교류만): N₁ = 100, N₂ = 500, V₁ = 220 V → V₂ = <b class="blank" data-n="11">1100</b> V</li>
+    <li>이상적이면 <span class="formula">V₁I₁ = V₂I₂</span> → 전압을 올리면 전류가 줄어 <b class="blank" data-n="12">전력</b>은 늘지 않는다 (고전압 송전으로 열 손실 감소)</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 코일 속에 센 자석을 넣고 가만히 두었다. 검류계는? <span class="ans">→ ㉡ 0을 가리킨다</span><br>
+      ㉠ 계속 한쪽으로 기운다 &nbsp; ㉡ 0을 가리킨다 &nbsp; ㉢ 좌우로 계속 흔들린다</p>
+    <p>2. N₁ = 200, N₂ = 50인 변압기의 1차에 220 V를 걸면 2차 전압은? <span class="ans">→ ㉡ 55 V</span><br>
+      ㉠ 880 V &nbsp; ㉡ 55 V &nbsp; ㉢ 220 V</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>구리관 속에 떨어뜨린 자석이 천천히 떨어지는 까닭을, 오늘 배운 낱말 두 개 이상을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 전자기와 양자 Ⅰ 03 전자기 유도</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>
