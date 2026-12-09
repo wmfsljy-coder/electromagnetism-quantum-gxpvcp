@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 입자-파동 이중성 (전자기와 양자 Ⅲ 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="전자총에서 나온 전자가 이중 슬릿을 지나 스크린에 하나씩 점으로 쌓이며 줄무늬를 만든다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">전자기와 양자 · Ⅲ 양자와 미시 세계 · 01</p>
+    <h1>입자-파동 이중성</h1>
+    <p class="sub" data-step="1">점으로 도착하는데, 모이면 물결무늬가 된다</p>
+  </div>
+  <aside class="script">
+    <p>오늘부터 양자와 미시 세계 단원입니다. 원자, 전자, 광자처럼 아주 작은 세계는 우리 주변 물체와 다르게 행동합니다.</p>
+    <p data-at="1">그 기묘함이 가장 잘 드러나는 실험, 전자 하나씩 보내는 이중 슬릿 실험으로 시작합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="전자를 하나씩 쏘면" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>전자를 하나씩 두 슬릿으로 보내면?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>틈이 두 개인 벽(이중 슬릿) 뒤에 스크린을 세웠습니다. 전자총으로 전자를 <b>한 번에 하나씩</b>, 앞 전자가 스크린에 닿은 뒤에 다음 전자를 보냅니다. 밤새 수만 개를 보냈습니다.</p>
+      <p class="big mt">아침에 본 스크린의 모습은?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 슬릿 모양을 따라 굵은 두 줄</div>
+        <div class="opt">㉡ 밝고 어두운 줄이 여러 개</div>
+        <div class="opt">㉢ 스크린 전체에 고르게 퍼진 점</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전자를 작은 공으로 생각하면 ㉠을 고릅니다. 지난 단원의 빛의 간섭을 떠올린 학생은 ㉡을 고를 수도 있습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 먼저 ‘입자도 파동일 수 있다’는 생각부터 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>물질파</b><span>입자가 나타내는 파동, λ = h/mv</span></div>
+    <div class="card"><b>이중 슬릿</b><span>틈 두 개로 간섭을 확인하는 실험</span></div>
+    <div class="card"><b>단일 양자</b><span>전자나 광자 하나</span></div>
+    <div class="card"><b>확률 파동</b><span>발견될 확률을 정하는 파동</span></div>
+    <div class="card"><b>입자-파동 이중성</b><span>입자성과 파동성을 함께 가짐</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 물질파 -->
+<section class="slide" id="s-matter" data-title="드브로이의 물질파" data-part="① 물질파">
+  <p class="kicker">① 물질파 · 드브로이의 생각</p>
+  <h2>빛이 입자라면, 입자도 파동일 수 있지 않을까?</h2>
+  <svg id="mtSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="왼쪽은 파동으로 알던 빛이 광자라는 입자로도 행동하는 모습, 오른쪽은 입자로 알던 전자가 파장 λ인 파동으로도 행동하는 모습"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">전자·양성자 같은 입자가 나타내는 파동 → <b class="blank" data-n="1" data-step="1">물질파</b></p>
+    <p class="cap" data-step="2">물질파 파장 <span class="fml">λ = h / <b class="blank" data-n="2" data-step="2">mv</b></span> <span style="white-space:nowrap">(h = 6.63 × 10⁻³⁴ J·s)</span></p>
+  </div>
+  <aside class="script">
+    <p>1920년대에 빛은 파동이면서 광자라는 알갱이로도 행동한다는 것이 밝혀졌습니다. 1924년 드브로이는 거꾸로 생각했습니다. 입자로 알던 전자도 파동처럼 행동하지 않을까?</p>
+    <p data-at="1">빈칸 1번, 물질파. 전자, 양성자, 중성자 같은 입자가 나타내는 파동을 물질파라고 합니다.</p>
+    <p data-at="2">빈칸 2번, mv. 운동량 p = mv인 입자의 파장은 λ = h/p = h/mv입니다. 파동의 성질인 파장과 입자의 성질인 운동량이 한 식에 들어 있습니다. h는 플랑크 상수로 아주 작은 값입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 거시와 미시 -->
+<section class="slide soft" id="s-scale" data-title="공과 전자의 파장" data-part="① 물질파">
+  <p class="kicker">① 물질파 · 숫자로 비교</p>
+  <h2>테니스공의 파동성은 왜 안 보일까?</h2>
+  <svg id="scSvg" viewBox="0 0 1400 280" width="1400" height="280" aria-label="로그 눈금 위에 테니스공의 물질파 파장 약 2 × 10⁻³⁴ m와 전자의 파장 약 3.6 × 10⁻¹⁰ m, 원자 크기 약 10⁻¹⁰ m를 표시"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">질량이 클수록 물질파 파장이 <b class="blank" data-n="3" data-step="1">짧다</b> → 일상의 물체는 파동성이 드러나지 않음</p>
+    <p class="cap" data-step="2">전자의 파장은 원자 간격 정도 → 결정에 쪼이면 <b class="blank" data-n="4" data-step="2">회절</b> 무늬 (전자의 파동성 증거)</p>
+  </div>
+  <aside class="script">
+    <p>두 경우를 계산해 봅니다. 0.06 kg 테니스공이 50 m/s로 날아가면 λ = 6.63 × 10⁻³⁴ ÷ (0.06 × 50) ≈ 2.2 × 10⁻³⁴ m입니다.</p>
+    <p data-at="1">빈칸 3번, 짧다. 원자핵보다도 10¹⁹배쯤 작은 길이라 이런 파장이 드러날 틈이 세상에 없습니다. 그래서 공은 그냥 입자로 보입니다.</p>
+    <p data-at="2">빈칸 4번, 회절. 전자(9.1 × 10⁻³¹ kg)가 2.0 × 10⁶ m/s로 움직이면 λ ≈ 3.6 × 10⁻¹⁰ m로 원자 사이 간격과 비슷합니다. 실제로 전자선을 금속 결정에 쪼이면 X선처럼 회절 무늬가 생깁니다. 전자 현미경도 이 짧은 파장을 이용합니다.</p>
+  </aside>
+</section>
+
+<!-- 6 하나씩 쌓이는 점 -->
+<section class="slide" id="s-dots" data-title="점이 모여 무늬로" data-part="② 이중 슬릿 실험">
+  <p class="kicker">② 이중 슬릿 실험 · 전자를 하나씩 보내면</p>
+  <h2>하나하나는 점인데, 모이면 간섭무늬가 된다</h2>
+  <svg id="dtSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="스크린에 도착한 전자의 흔적. 몇 개일 때는 아무렇게나 찍힌 점이지만 수천 개가 모이면 밝고 어두운 줄무늬가 나타난다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">전자 하나는 스크린에 <b class="blank" data-n="5" data-step="1">점</b> 하나로 도착 → 입자의 성질</p>
+    <p class="cap" data-step="3">수천 개가 모이면 밝고 어두운 줄 → <b class="blank" data-n="6" data-step="3">간섭무늬</b> → 파동의 성질</p>
+  </div>
+  <aside class="script">
+    <p>실제 실험 결과를 흉내 낸 그림입니다. 전자는 앞 전자가 도착한 뒤에야 다음 전자를 보냅니다.</p>
+    <p data-at="1">빈칸 5번, 점. 전자 하나는 쪼개지지 않고 스크린 한 곳에 점 하나로 찍힙니다. 어디에 찍힐지는 매번 달라 보입니다.</p>
+    <p data-at="2">수백 개가 모이면 점이 잘 찍히는 곳과 거의 안 찍히는 곳이 보이기 시작합니다.</p>
+    <p data-at="3">빈칸 6번, 간섭무늬. 수천 개가 모이자 밝고 어두운 줄이 여러 개 생겼습니다. 도입의 답은 ㉡입니다. 두 줄이 아니라 파동의 증거인 간섭무늬입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 무엇과 간섭했나 -->
+<section class="slide soft" id="s-self" data-title="전자는 무엇과 간섭했나" data-part="② 이중 슬릿 실험">
+  <p class="kicker">② 이중 슬릿 실험 · 이상한 점</p>
+  <h2>혼자 날아간 전자는 무엇과 간섭했을까?</h2>
+  <svg id="sfSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="전자 하나의 파동이 두 슬릿을 동시에 지나 두 갈래 파동이 서로 겹치고, 스크린에는 점 하나로 도착한다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">전자 하나가 파동처럼 두 슬릿을 <b class="blank" data-n="7" data-step="1">동시에</b> 지나 스스로 간섭 → 도착은 점 하나</p>
+    <p class="cap" data-step="2">입자성과 파동성을 함께 가지는 성질 → <b class="blank" data-n="8" data-step="2">입자-파동 이중성</b></p>
+  </div>
+  <aside class="script">
+    <p>간섭은 두 파동이 만나야 일어납니다. 그런데 전자는 한 번에 하나뿐이라 다른 전자와 부딪치거나 간섭할 수 없습니다. 그렇다고 전자가 둘로 쪼개지지도 않습니다. 스크린에는 늘 온전한 전자 하나가 도착합니다.</p>
+    <p data-at="1">빈칸 7번, 동시에. 남은 설명은 하나입니다. 전자 하나가 날아가는 동안에는 파동처럼 두 슬릿을 동시에 지나 자기 자신과 간섭하고, 스크린에 닿는 순간에는 입자처럼 점 하나를 남깁니다.</p>
+    <p data-at="2">빈칸 8번, 입자-파동 이중성. 전자나 광자 같은 미시 입자는 두 성질을 함께 가지며, 상황에 따라 한 성질이 드러납니다.</p>
+  </aside>
+</section>
+
+<!-- 8 관측하면 -->
+<section class="slide" id="s-watch" data-title="어느 슬릿인지 보면" data-part="② 이중 슬릿 실험">
+  <p class="kicker">② 이중 슬릿 실험 · 슬릿 옆에 관측 장치를 달면</p>
+  <h2>어느 슬릿으로 갔는지 확인하면 무늬가 바뀐다</h2>
+  <svg id="wtSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="(가) 관측하지 않으면 여러 줄의 간섭무늬, (나) 어느 슬릿을 지났는지 관측하면 슬릿 모양의 두 줄만 남는다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">어느 슬릿을 지났는지 관측하면 간섭무늬가 <b class="blank" data-n="9" data-step="1">사라진다</b> → 두 줄</p>
+    <p class="cap" data-step="2"><b class="blank" data-n="10" data-step="2">측정</b>이 양자의 상태를 바꾼다 · 입자성과 파동성은 한 번에 하나만 드러남</p>
+  </div>
+  <aside class="script">
+    <p>그렇다면 전자가 정말 두 슬릿을 동시에 지나는지 직접 확인해 봅시다. 한쪽 슬릿 옆에 전자가 지나가는지 알아내는 관측 장치를 답니다.</p>
+    <p data-at="1">빈칸 9번, 사라진다. 관측 장치는 늘 전자가 한쪽 슬릿만 지났다고 알려 줍니다. 그리고 스크린의 간섭무늬는 사라지고 공을 던진 것 같은 두 줄만 남습니다.</p>
+    <p data-at="2">빈칸 10번, 측정. 어느 길로 갔는지 측정하는 순간 전자는 입자처럼 행동합니다. 측정이 상태에 영향을 준다는 것, 다음 시간 양자 기술의 출발점입니다. 전자가 ‘알아차리는’ 것이 아니라 측정하려면 반드시 전자와 상호작용해야 하기 때문입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 확률 파동 -->
+<section class="slide soft" id="s-prob" data-title="파동 함수와 확률" data-part="③ 확률 파동">
+  <p class="kicker">③ 확률 파동 · 보른의 해석</p>
+  <h2>파동의 진폭이 큰 곳에서 발견될 가능성이 크다</h2>
+  <svg id="pbSvg" viewBox="0 0 1400 340" width="1400" height="340" aria-label="위는 파동 함수 ψ의 그래프, 아래는 그 제곱 |ψ|²의 그래프. 폭 dx인 띠의 넓이가 그 구간에서 전자를 발견할 확률이며, x1 근처가 x2 근처보다 크다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">전자의 파동성을 나타내는 함수 → 파동 함수 ψ</p>
+    <p class="cap" data-step="2">|ψ|² = 그 위치에서 전자를 발견할 <b class="blank" data-n="11" data-step="2">확률</b> (밀도)</p>
+  </div>
+  <aside class="script">
+    <p>그럼 전자의 ‘파동’은 무엇이 출렁이는 걸까요? 보른은 전자의 파동성을 수학적인 파동 함수 ψ(프사이)로 나타냈습니다.</p>
+    <p data-at="1">위 그래프가 파동 함수입니다. 물이나 줄처럼 눈에 보이는 무언가가 흔들리는 것은 아닙니다.</p>
+    <p data-at="2">빈칸 11번, 확률. 보른은 파동 함수의 제곱 |ψ|²를 전자를 발견할 확률로 해석했습니다. 폭 dx인 띠의 넓이가 그 구간에서 발견할 확률입니다. x₁ 근처의 띠가 x₂ 근처보다 넓으니 x₁ 근처에서 더 자주 발견됩니다. 이 파동을 확률 파동이라고 부릅니다.</p>
+  </aside>
+</section>
+
+<!-- 10 확률 파동의 간섭 -->
+<section class="slide" id="s-pint" data-title="확률 파동의 간섭" data-part="③ 확률 파동">
+  <p class="kicker">③ 확률 파동 · 이중 슬릿을 다시 보면</p>
+  <h2>확률 파동이 간섭해서 무늬의 자리가 정해진다</h2>
+  <svg id="piSvg" viewBox="0 0 1400 360" width="1400" height="360" aria-label="두 슬릿을 지난 확률 파동이 겹쳐, 보강 간섭하는 곳은 발견 확률이 크고 상쇄 간섭하는 곳은 작다. 스크린 옆에 확률 분포 곡선"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">보강 간섭 자리 → 발견 확률이 <b class="blank" data-n="12" data-step="1">크다</b> (밝은 줄) · 상쇄 자리 → 작다 (어두운 줄)</p>
+    <p class="cap" data-step="2">전자 하나가 어디 도착할지는 <b class="blank" data-n="13" data-step="2">예측할 수 없다</b> · 많이 모이면 확률 분포대로</p>
+  </div>
+  <aside class="script">
+    <p>지난 단원의 빛의 간섭과 같은 그림입니다. 다만 이번에는 겹치는 것이 확률 파동입니다.</p>
+    <p data-at="1">빈칸 12번, 크다. 두 슬릿을 지난 확률 파동이 보강 간섭하는 자리는 진폭이 커서 전자를 발견할 확률이 크고, 상쇄 간섭하는 자리는 확률이 거의 0입니다.</p>
+    <p data-at="2">빈칸 13번, 예측할 수 없다. 전자 하나가 정확히 어디 찍힐지는 원리적으로 정할 수 없고 확률만 알 수 있습니다. 주사위 하나는 예측할 수 없어도 수만 번 던지면 분포가 정확해지듯, 전자가 많이 모이면 확률 곡선과 똑같은 무늬가 생깁니다.</p>
+  </aside>
+</section>
+
+<!-- 11 단일 양자 -->
+<section class="slide soft" id="s-quant" data-title="광자도 똑같다" data-part="③ 확률 파동">
+  <p class="kicker">③ 확률 파동 · 빛 알갱이 하나씩</p>
+  <h2>빛을 아주 약하게 해도 같은 일이 일어난다</h2>
+  <div class="cols" style="grid-template-columns:640px 1fr;gap:40px;align-items:start">
+    <svg id="qtSvg" viewBox="0 0 640 380" width="640" height="380" aria-label="아주 약한 빛을 이중 슬릿에 보내 광자가 하나씩 감광 판에 도착하고, 많이 모이면 간섭무늬가 된다"></svg>
+    <div class="lines">
+      <p data-step="1">양자: 더 나눌 수 없는 최소 단위의 물리량을 가진 것 · 빛의 양자 하나의 에너지 E = hf</p>
+      <p data-step="2">빛을 아주 약하게 해 <b class="blank" data-n="14" data-step="2">광자</b>를 하나씩 보내도 점이 모여 간섭무늬</p>
+      <p data-step="3">단일 양자(전자·광자)는 모두 입자-파동 이중성을 보인다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>전자만 이런 것이 아닙니다.</p>
+    <p data-at="1">양자는 더 나눌 수 없는 최소 단위를 뜻합니다. 빛은 에너지 hf짜리 알갱이 단위로만 주고받고, 전자도 기본 전하 e 단위의 양자입니다.</p>
+    <p data-at="2">빈칸 14번, 광자. 빛을 아주 약하게 줄여 광자가 한 번에 하나씩 지나가게 해도, 감광 판에 점이 하나씩 찍히다가 결국 간섭무늬가 됩니다.</p>
+    <p data-at="3">전자, 광자처럼 하나씩 다룰 수 있는 단일 양자는 모두 이중성을 보입니다. 다음 시간에는 이 성질을 정보 기술에 쓰는 방법을 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 간섭무늬의 까닭" data-part="③ 확률 파동">
+  <p class="kicker">확인</p>
+  <h2>전자를 하나씩 보내도 간섭무늬가 생기는 까닭은?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 앞뒤 전자끼리 부딪쳐 방향이 바뀌기 때문이다</div>
+      <div class="opt wrong" data-step="1">㉡ 전자 하나가 둘로 쪼개져 두 슬릿을 지나기 때문이다</div>
+      <div class="opt right" data-step="1">㉢ 전자 하나의 확률 파동이 두 슬릿을 지나 간섭하기 때문이다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉢입니다. 한 번에 하나씩 보냈으니 ㉠처럼 부딪칠 상대가 없고, 스크린에는 늘 온전한 전자 하나가 도착하니 ㉡도 아닙니다. 둘 다 대표적인 오개념입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>날아갈 때는 파동, 도착할 때는 입자</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>물질파</b> λ = h/mv · 질량이 클수록 파장이 짧아 파동성이 안 보임, 전자는 회절로 확인</li>
+    <li data-k="2" data-step="2"><b>이중 슬릿</b>: 전자 하나는 점으로 도착, 많이 모이면 간섭무늬 → <b>입자-파동 이중성</b></li>
+    <li data-k="3" data-step="3">어느 슬릿인지 측정하면 간섭무늬가 사라짐 · 측정이 상태를 바꾼다</li>
+    <li data-k="4" data-step="4"><b>확률 파동</b>: |ψ|²가 발견 확률 · 보강 자리는 확률 큼 · <b>단일 양자</b>(광자)도 같음</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 마지막에 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 같은 속력으로 움직이는 전자와 양성자 중 물질파 파장이 더 긴 것은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 양성자</div>
+        <div class="opt right" data-step="1">㉡ 전자</div>
+        <div class="opt wrong" data-step="1">㉢ 둘이 같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 이중 슬릿 실험에서 전자가 어느 슬릿을 지났는지 관측하면?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 간섭무늬가 더 선명해진다</div>
+        <div class="opt right" data-step="2">㉡ 간섭무늬가 사라지고 두 줄이 남는다</div>
+        <div class="opt wrong" data-step="2">㉢ 스크린에 아무것도 도착하지 않는다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. λ = h/mv에서 속력이 같으면 질량이 작은 전자의 파장이 깁니다. 양성자는 전자보다 약 1840배 무겁습니다.</p>
+    <p data-at="2">2번은 ㉡. 측정하면 입자처럼 행동해 슬릿 모양의 두 줄만 남습니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>모의실험으로 전자를 하나씩 쏘아 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>이중 슬릿 모의실험</h3><p>스마트 기기에서 전자 이중 슬릿 모의실험을 열고 전자를 하나씩 계속 쏘아 무늬가 생기는 과정을 기록하세요. 그다음 한쪽 슬릿에 관측 장치를 켜고 무늬를 비교하세요. 생각해 볼 질문: 전자 대신 무거운 원자를 쏘면 무늬 간격은?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 양자 기술</h3><p>측정하기 전까지 여러 상태가 겹쳐 있는 양자 중첩, 측정하면 하나로 정해지는 성질로 만드는 양자 컴퓨터와 양자 암호 통신을 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>무거운 입자는 같은 속력에서 물질파 파장이 짧아 무늬 간격이 좁아집니다. 실제로 탄소 원자 60개로 된 분자로도 간섭무늬를 얻은 실험이 있다는 것을 덧붙입니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  function L(x1, y1, x2, y2, col, w, extra) { return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + col + "' stroke-width='" + (w || 3) + "'" + (extra || "") + "/>"; }
+  function P(d, col, w, extra) { return "<path d='" + d + "' stroke='" + col + "' stroke-width='" + (w || 4) + "' fill='none'" + (extra || "") + "/>"; }
+  /* 재현 가능한 난수 */
+  function rng(seed) { var s = seed >>> 0; return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+  /* 간섭 분포(u: -1~1) */
+  function pInt(u) { var c = Math.cos(3.2 * Math.PI * u); return c * c * Math.exp(-Math.pow(u / 0.62, 2)); }
+  function pTwo(u) { return 0.5 * (Math.exp(-Math.pow((u - 0.28) / 0.16, 2)) + Math.exp(-Math.pow((u + 0.28) / 0.16, 2))); }
+  /* 스크린 점: 상자 (x, y, w, h) 안에 N개, 분포 p */
+  function dots(x, y, w, h, N, seed, p, col, r, vert) {
+    var R = rng(seed), g = "", n = 0, guard = 0;
+    while (n < N && guard < N * 40) { guard++; var u = R() * 2 - 1, t = R(); if (t > p(u)) continue; var v = R(), a = (u + 1) / 2; g += "<circle cx='" + (x + (vert ? v : a) * w).toFixed(1) + "' cy='" + (y + (vert ? a : v) * h).toFixed(1) + "' r='" + (r || 2) + "'/>"; n++; }
+    return "<g fill='" + (col || "#1c7ed6") + "'>" + g + "</g>";
+  }
+  function curve(x0, len, y, A, f) { var d = ""; for (var x = 0; x <= len; x += 3) d += (x ? " L" : "M") + (x0 + x) + " " + (y - A * f(x / len)).toFixed(1); return d; }
+
+  /* 표지 */
+  (function () {
+    var h = "<rect x='120' y='140' width='120' height='70' rx='10' fill='#495057'/>" + T(180, 250, "전자총", 22, "#adb5bd", "middle");
+    h += "<rect x='560' y='40' width='16' height='90' fill='#868e96'/><rect x='560' y='150' width='16' height='50' fill='#868e96'/><rect x='560' y='220' width='16' height='90' fill='#868e96'/>";
+    h += L(250, 175, 540, 175, "#74c0fc", 3, " stroke-dasharray='8 8'");
+    h += "<rect x='1150' y='30' width='300' height='290' fill='#212529' stroke='#495057' stroke-width='3'/>";
+    h += "<g data-step='1'>" + dots(1155, 35, 290, 280, 1400, 7, pInt, "#ffd43b", 1.8, true) + "</g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 빛은 입자로, 전자는 파동으로 */
+  (function () {
+    var h = "<defs>" + mk("mt-a", "#495057") + "</defs>", d = "", x;
+    h += T(330, 30, "파동이라 알던 빛", 22, "#343a40", "middle");
+    for (x = 0; x <= 360; x += 4) d += (x ? " L" : "M") + (150 + x) + " " + (110 - 30 * Math.sin(2 * Math.PI * x / 90)).toFixed(1);
+    h += P(d, "#fab005", 4) + L(330, 160, 330, 200, "#495057", 3, " marker-end='url(#mt-a)'");
+    [180, 260, 340, 420, 500].forEach(function (cx) { h += "<circle cx='" + cx + "' cy='240' r='14' fill='#ffd43b' stroke='#e67700' stroke-width='3'/>"; });
+    h += T(330, 290, "광자(입자)로도 행동", 22, "#e67700", "middle");
+    h += L(700, 20, 700, 290, "#dee2e6", 2);
+    h += "<g data-step='1'>" + T(1050, 30, "입자라 알던 전자", 22, "#343a40", "middle") + "<circle cx='1050' cy='110' r='30' fill='#a5d8ff' stroke='#1c7ed6' stroke-width='4'/>" + T(1050, 118, "e⁻", 24, "#1864ab", "middle");
+    h += L(1050, 160, 1050, 200, "#495057", 3, " marker-end='url(#mt-a)'");
+    d = ""; for (x = 0; x <= 360; x += 4) d += (x ? " L" : "M") + (870 + x) + " " + (240 - 30 * Math.exp(-Math.pow((x - 180) / 110, 2)) * Math.sin(2 * Math.PI * x / 60)).toFixed(1);
+    h += P(d, "#1c7ed6", 4) + T(1050, 296, "파동(물질파)으로도 행동", 22, "#1c7ed6", "middle") + "</g>";
+    $("mtSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 로그 눈금 */
+  (function () {
+    var x0 = 120, x1 = 1300, e0 = -36, e1 = -8, h = "";
+    function X(e) { return x0 + (e - e0) / (e1 - e0) * (x1 - x0); }
+    h += L(x0, 140, x1, 140, "#495057", 4) + T(x1 + 12, 148, "파장 (m)", 22, "#495057");
+    for (var e = -36; e <= -8; e += 4) h += L(X(e), 130, X(e), 150, "#495057", 3) + T(X(e), 178, "10<tspan font-size='18' dy='-10'>" + e + "</tspan>", 21, "#495057", "middle");
+    h += "<g data-step='1'><circle cx='" + X(-33.66) + "' cy='140' r='14' fill='#e8590c'/>" + T(X(-33.66), 100, "테니스공 (0.06 kg, 50 m/s)", 24, "#e8590c", "middle") + T(X(-33.66), 64, "λ ≈ 2.2 × 10⁻³⁴ m", 24, "#e8590c", "middle") + "</g>";
+    h += "<g data-step='2'><rect x='" + X(-10.5) + "' y='200' width='" + (X(-9.5) - X(-10.5)) + "' height='22' fill='#ced4da'/>" + T(X(-10), 250, "원자 사이 간격 ≈ 10⁻¹⁰ m", 22, "#495057", "middle");
+    h += "<circle cx='" + X(-9.44) + "' cy='140' r='14' fill='#1c7ed6'/>" + T(X(-9.44), 100, "전자 (2.0 × 10⁶ m/s)", 24, "#1c7ed6", "end") + T(X(-9.44), 64, "λ ≈ 3.6 × 10⁻¹⁰ m", 24, "#1c7ed6", "end") + "</g>";
+    $("scSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 쌓이는 점 */
+  (function () {
+    var h = "", W = 300, H = 230, gap = 40, x0 = (1400 - 4 * W - 3 * gap) / 2, Ns = [12, 120, 1200, 5000], st = [1, 1, 2, 3];
+    Ns.forEach(function (N, i) {
+      var x = x0 + i * (W + gap);
+      h += "<g" + (i ? " data-step='" + st[i] + "'" : "") + "><rect x='" + x + "' y='30' width='" + W + "' height='" + H + "' rx='8' fill='#f8f9fa' stroke='#adb5bd' stroke-width='2'/>" + dots(x + 4, 34, W - 8, H - 8, N, 11 + i, pInt, "#1c7ed6", N > 2000 ? 1.3 : (N > 500 ? 1.8 : 4)) + T(x + W / 2, 300, "전자 " + N.toLocaleString() + "개", 22, "#343a40", "middle") + "</g>";
+    });
+    $("dtSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 한 전자의 파동이 두 슬릿을 */
+  (function () {
+    var h = "", gx = 150, gy = 165, sx = 600, s1 = 125, s2 = 205, scr = 1180;
+    h += "<rect x='60' y='140' width='90' height='50' rx='8' fill='#495057'/>" + T(105, 220, "전자총", 20, "#343a40", "middle");
+    h += "<rect x='" + (sx - 8) + "' y='20' width='16' height='" + (s1 - 14 - 20) + "' fill='#868e96'/><rect x='" + (sx - 8) + "' y='" + (s1 + 14) + "' width='16' height='" + (s2 - s1 - 28) + "' fill='#868e96'/><rect x='" + (sx - 8) + "' y='" + (s2 + 14) + "' width='16' height='" + (310 - s2 - 14) + "' fill='#868e96'/>";
+    h += "<rect x='" + scr + "' y='20' width='14' height='290' fill='#495057'/>" + T(scr + 26, 300, "스크린", 20, "#343a40");
+    var arcs = "";
+    for (var r = 60; r <= 420; r += 60) { arcs += P("M" + (gx + r * Math.cos(40 * Math.PI / 180)).toFixed(1) + " " + (gy - r * Math.sin(40 * Math.PI / 180)).toFixed(1) + " A" + r + " " + r + " 0 0 1 " + (gx + r * Math.cos(40 * Math.PI / 180)).toFixed(1) + " " + (gy + r * Math.sin(40 * Math.PI / 180)).toFixed(1), "#74c0fc", 3); }
+    h += "<clipPath id='sf-c'><rect x='150' y='0' width='" + (sx - 158) + "' height='330'/></clipPath><g clip-path='url(#sf-c)'>" + arcs + "</g>";
+    h += "<g data-step='1'><clipPath id='sf-d'><rect x='" + (sx + 8) + "' y='0' width='" + (scr - sx - 8) + "' height='330'/></clipPath><g clip-path='url(#sf-d)'>";
+    [s1, s2].forEach(function (sy, k) { for (var r = 60; r <= 620; r += 60) h += P("M" + (sx + r * Math.cos(1.2)).toFixed(1) + " " + (sy - r * Math.sin(1.2)).toFixed(1) + " A" + r + " " + r + " 0 0 1 " + (sx + r * Math.cos(1.2)).toFixed(1) + " " + (sy + r * Math.sin(1.2)).toFixed(1), k ? "#e8590c" : "#1c7ed6", 2.5, " opacity='0.8'"); });
+    h += "</g></g>";
+    h += "<g data-step='1'><rect x='" + (scr - 172) + "' y='122' width='158' height='28' rx='6' fill='#fff'/><circle cx='" + (scr - 4) + "' cy='150' r='9' fill='#e03131'/>" + T(scr - 18, 142, "점 하나로 도착", 20, "#e03131", "end") + "</g>";
+    $("sfSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 관측 전과 후 */
+  (function () {
+    var h = "", W = 520, H = 200;
+    function panel(x, p, tag, col, seed, eye) {
+      var g = T(x + W / 2, 26, tag, 22, "#343a40", "middle") + "<rect x='" + x + "' y='40' width='" + W + "' height='" + H + "' rx='8' fill='#f8f9fa' stroke='#adb5bd' stroke-width='2'/>" + dots(x + 4, 44, W - 8, H - 8, 2600, seed, p, col, 1.4);
+      g += P(curve(x, W, 300, 46, function (u) { return p(u * 2 - 1); }), col, 4) + L(x, 300, x + W, 300, "#adb5bd", 2);
+      if (eye) g += "<circle cx='" + (x + W + 40) + "' cy='80' r='22' fill='#fff' stroke='#e03131' stroke-width='4'/><circle cx='" + (x + W + 40) + "' cy='80' r='8' fill='#e03131'/>" + T(x + W + 40, 130, "관측", 20, "#e03131", "middle");
+      return g;
+    }
+    h += panel(80, pInt, "(가) 관측하지 않음: 간섭무늬", "#1c7ed6", 21, false);
+    h += "<g data-step='1'>" + panel(740, pTwo, "(나) 어느 슬릿인지 관측: 두 줄", "#e8590c", 22, false) + "</g>";
+    $("wtSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: ψ 와 |ψ|² */
+  (function () {
+    var x0 = 150, len = 1100, h = "", x1 = 0.36, x2 = 0.62, dx = 0.03;
+    function psi(u) { return Math.exp(-Math.pow((u - 0.45) / 0.22, 2)) * Math.cos(2 * Math.PI * (u - 0.36) / 0.26); }
+    function p2(u) { var v = psi(u); return v * v; }
+    h += T(x0 - 20, 86, "ψ", 26, "#1c7ed6", "end") + L(x0, 80, x0 + len, 80, "#ced4da", 2) + P(curve(x0, len, 80, 60, psi), "#1c7ed6", 4);
+    h += "<g data-step='2'>" + T(x0 - 20, 290, "|ψ|²", 24, "#7048e8", "end") + L(x0, 290, x0 + len, 290, "#495057", 2) + P(curve(x0, len, 290, 120, p2), "#7048e8", 4);
+    [[x1, "x₁"], [x2, "x₂"]].forEach(function (q) {
+      var a = x0 + q[0] * len, b = x0 + (q[0] + dx) * len, d = "M" + a.toFixed(1) + " 290";
+      for (var u = q[0]; u <= q[0] + dx + 1e-9; u += dx / 10) d += " L" + (x0 + u * len).toFixed(1) + " " + (290 - 120 * p2(u)).toFixed(1);
+      d += " L" + b.toFixed(1) + " 290 Z";
+      h += "<path d='" + d + "' fill='#e8590c' opacity='0.75'/>" + T((a + b) / 2, 318, q[1], 22, "#e8590c", "middle");
+    });
+    h += T(x0 + len - 10, 200, "띠의 넓이 = 그 폭 dx에서 발견할 확률", 21, "#e8590c", "end") + "</g>";
+    $("pbSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 확률 파동의 간섭 */
+  (function () {
+    var h = "", sx = 260, s1 = 140, s2 = 220, scr = 860, cy = 180;
+    h += "<rect x='" + (sx - 8) + "' y='20' width='16' height='" + (s1 - 34) + "' fill='#868e96'/><rect x='" + (sx - 8) + "' y='" + (s1 + 14) + "' width='16' height='" + (s2 - s1 - 28) + "' fill='#868e96'/><rect x='" + (sx - 8) + "' y='" + (s2 + 14) + "' width='16' height='" + (340 - s2 - 14) + "' fill='#868e96'/>";
+    h += "<clipPath id='pi-c'><rect x='" + (sx + 8) + "' y='0' width='" + (scr - sx - 8) + "' height='360'/></clipPath><g clip-path='url(#pi-c)'>";
+    [s1, s2].forEach(function (sy, k) { for (var r = 50; r <= 700; r += 50) h += P("M" + (sx + r * Math.cos(1.2)).toFixed(1) + " " + (sy - r * Math.sin(1.2)).toFixed(1) + " A" + r + " " + r + " 0 0 1 " + (sx + r * Math.cos(1.2)).toFixed(1) + " " + (sy + r * Math.sin(1.2)).toFixed(1), k ? "#e8590c" : "#1c7ed6", 2, " opacity='0.7'"); });
+    h += "</g><rect x='" + scr + "' y='20' width='14' height='320' fill='#495057'/>";
+    var d = "";
+    for (var y = 20; y <= 340; y += 3) { var u = (y - cy) / 160; d += (y === 20 ? "M" : " L") + (scr + 30 + 300 * pInt(u)).toFixed(1) + " " + y; }
+    h += "<g data-step='1'>" + P(d, "#7048e8", 4) + L(scr + 30, 20, scr + 30, 340, "#adb5bd", 2) + T(scr + 180, 16, "발견 확률", 20, "#7048e8", "middle");
+    h += T(scr + 340, cy + 8, "← 보강: 확률 큼", 21, "#2f9e44") + L(scr + 336, cy + 92, scr + 36, cy + 25, "#e03131", 2, " stroke-dasharray='5 5'") + "<circle cx='" + (scr + 34) + "' cy='" + (cy + 25) + "' r='5' fill='#e03131'/>" + T(scr + 340, cy + 100, "상쇄: 확률 ≈ 0", 21, "#e03131") + "</g>";
+    $("piSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 광자 하나씩 */
+  (function () {
+    var h = "<defs>" + mk("qt-a", "#e67700") + "</defs>";
+    h += "<rect x='20' y='60' width='80' height='60' rx='8' fill='#495057'/>" + "<circle cx='60' cy='90' r='14' fill='#ffd43b'/>" + T(60, 150, "아주 약한 빛", 20, "#343a40", "middle");
+    h += "<rect x='240' y='20' width='14' height='50' fill='#868e96'/><rect x='240' y='84' width='14' height='12' fill='#868e96'/><rect x='240' y='110' width='14' height='60' fill='#868e96'/>";
+    h += "<circle cx='170' cy='90' r='10' fill='#ffd43b' stroke='#e67700' stroke-width='3'/>" + L(110, 90, 150, 90, "#e67700", 3, " marker-end='url(#qt-a)'") + T(170, 50, "광자 1개", 20, "#e67700", "middle");
+    h += "<rect x='360' y='20' width='260' height='150' rx='8' fill='#212529'/>" + dots(364, 24, 252, 142, 14, 31, pInt, "#ffd43b", 3.5, true) + T(490, 196, "몇 개일 때", 20, "#343a40", "middle");
+    h += "<g data-step='2'><rect x='360' y='215' width='260' height='140' rx='8' fill='#212529'/>" + dots(364, 219, 252, 132, 2200, 32, pInt, "#ffd43b", 1.3, true) + T(490, 376, "수천 개가 모이면", 20, "#343a40", "middle") + "</g>";
+    $("qtSvg").innerHTML = h;
+  })();
+})();
+</script>
+</body>
+</html>

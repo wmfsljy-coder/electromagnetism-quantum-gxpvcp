@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 전기장 · 정전기 유도와 유전 분극 (전자기와 양자 Ⅰ 01)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #e01-quiz .opt, #e01-check .opt { font-size: 27px; padding: 14px 22px; }
+  #e01-app .cols { grid-template-columns: repeat(3, 1fr); }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="e01-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 0 1600 520" aria-label="양전하와 음전하 사이의 전기력선">
+      <g id="e01-covlines" fill="none" stroke="#5c7cfa" stroke-width="2.5" opacity=".75"></g>
+      <circle cx="560" cy="250" r="34" fill="#ff6b6b"/><text x="560" y="262" font-size="36" font-weight="900" fill="#fff" text-anchor="middle">+</text>
+      <circle cx="1040" cy="250" r="34" fill="#4dabf7"/><text x="1040" y="262" font-size="36" font-weight="900" fill="#fff" text-anchor="middle">−</text>
+      <text x="1560" y="505" fill="#adb5bd" font-size="18" text-anchor="end">⚠ 전기력선은 전기장을 나타내려고 그린 선입니다</text>
+    </svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">전자기와 양자 · Ⅰ 전자기적 상호작용 · 01</p>
+    <h1>전기장 · 정전기 유도와 유전 분극</h1>
+    <p class="sub" data-step="1">전하는 공간을 바꾸어 놓는다</p>
+  </div>
+  <aside class="script">
+    <p>전자기 단원의 첫 시간입니다. 전하 사이의 힘에서 출발해, 그 힘을 ‘공간의 성질’로 보는 전기장으로 넘어갑니다. 학습지 빈칸 번호가 화면 번호와 같습니다.</p>
+    <p data-at="1">그리고 전하가 없는 물체가 대전체에 끌려오는 까닭을 정전기 유도와 유전 분극으로 설명합니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="e01-hook" data-title="첫 추리 — 풍선과 종이 조각" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>전하가 없는 종이 조각이 왜 풍선에 달라붙을까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>머리카락에 문지른 풍선을 잘게 찢은 종이 위에 가져가면 종이 조각이 뛰어올라 붙는다.</p>
+      <p class="mt">종이는 대전되지 않았고, 전자가 자유롭게 움직이지 못하는 부도체이다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <p class="q">첫 추리</p>
+      <p>전하가 없는 부도체가 끌려오는 까닭은?</p>
+      <p class="note" style="position:static;margin-top:18px">한 문장으로 적어 두기 — 수업 중에 다시 봅니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘종이도 대전되었다’, ‘부도체는 전기와 상관없다’는 답이 많이 나옵니다.</p>
+    <p data-at="1">답은 주지 않고 적게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="e01-key" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>힘 → 장 → 물질의 반응</h2>
+  <div class="cols">
+    <div class="card">
+      <ul class="sumlist">
+        <li data-k="①">쿨롱 법칙과 전기장</li>
+        <li data-k="②">전기력선과 등전위면</li>
+        <li data-k="③">정전기 유도와 유전 분극</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>빈칸 안내</h3>
+      <p>화면에 <span class="blank on"><i class="bn">1</i>빈칸</span>처럼 번호가 열리면 학습지의 같은 번호 칸에 적습니다.</p>
+      <p class="mt">오늘 빈칸은 1번부터 12번까지입니다. 쿨롱 상수 k = 9 × 10⁹ N·m²/C².</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지난 단원의 만유인력과 꼴이 아주 닮은 힘부터 시작합니다.</p>
+  </aside>
+</section>
+
+<!-- 4 쿨롱 법칙 -->
+<section class="slide" id="e01-coulomb" data-title="쿨롱 법칙" data-part="① 쿨롱 법칙과 전기장">
+  <p class="kicker">① 쿨롱 법칙과 전기장 · 두 점전하 사이의 힘</p>
+  <h2>F = k × q₁q₂ ÷ r²</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 360" aria-label="같은 부호 전하는 서로 밀고 다른 부호 전하는 서로 당긴다">
+        <defs><marker id="e01c-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#e03131"/></marker></defs>
+        <text x="20" y="40" font-size="19" font-weight="800" fill="#495057">같은 부호: 척력</text>
+        <circle cx="250" cy="100" r="26" fill="#ff6b6b"/><text x="250" y="111" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">+</text>
+        <circle cx="510" cy="100" r="26" fill="#ff6b6b"/><text x="510" y="111" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">+</text>
+        <line x1="220" y1="100" x2="130" y2="100" stroke="#e03131" stroke-width="6" marker-end="url(#e01c-r)"/><line x1="540" y1="100" x2="630" y2="100" stroke="#e03131" stroke-width="6" marker-end="url(#e01c-r)"/>
+        <text x="20" y="200" font-size="19" font-weight="800" fill="#495057">다른 부호: 인력</text>
+        <circle cx="250" cy="260" r="26" fill="#ff6b6b"/><text x="250" y="271" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">+</text>
+        <circle cx="510" cy="260" r="26" fill="#4dabf7"/><text x="510" y="271" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">−</text>
+        <line x1="280" y1="260" x2="370" y2="260" stroke="#e03131" stroke-width="6" marker-end="url(#e01c-r)"/><line x1="480" y1="260" x2="390" y2="260" stroke="#e03131" stroke-width="6" marker-end="url(#e01c-r)"/>
+        <line x1="250" y1="320" x2="510" y2="320" stroke="#495057" stroke-width="2"/><text x="380" y="348" font-size="19" font-weight="800" fill="#1c3a5e" text-anchor="middle">거리 r</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">전기력은 두 전하량의 <b class="blank" data-n="1" data-step="1">곱</b>에 비례하고 거리의 <b class="blank" data-n="2" data-step="1">제곱</b>에 반비례</p>
+      <p class="mt" data-step="2">예) 1 μC 두 개, 0.3 m: 9 × 10⁹ × 10⁻¹² ÷ 0.09 = 0.1 N</p>
+      <p class="mt" data-step="3">거리 2배 → 전기력 <b class="blank" data-n="3" data-step="3">¼</b>배</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>같은 부호끼리는 밀고 다른 부호끼리는 당깁니다. 두 힘은 크기가 같고 방향이 반대인 작용 반작용입니다.</p>
+    <p data-at="1">크기는 빈칸 1번, 전하량의 곱에 비례하고 빈칸 2번, 거리의 제곱에 반비례합니다. 만유인력과 같은 꼴이죠. 다른 점은 척력도 있다는 것.</p>
+    <p data-at="2">마이크로쿨롬 두 개를 30 cm 떼어 놓아도 0.1 N입니다. 같은 거리의 두 1 kg 물체 사이 만유인력보다 10억 배 넘게 큽니다.</p>
+    <p data-at="3">거리가 2배면 빈칸 3번, 4분의 1입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 전기장 -->
+<section class="slide soft" id="e01-field" data-title="전기장" data-part="① 쿨롱 법칙과 전기장">
+  <p class="kicker">① 쿨롱 법칙과 전기장 · 힘을 공간의 성질로</p>
+  <h2>E = F ÷ q — 단위 전하가 받는 힘</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>전하 주위 공간에 다른 전하가 힘을 받는 상태가 생긴다 → <b class="blank" data-n="4" data-step="1">전기장</b></p>
+      <p class="mt">방향: 그 자리에 놓은 <b class="blank" data-n="5" data-step="1">양(+)</b>전하가 받는 힘의 방향</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>점전하 Q의 전기장: E = kQ ÷ r²</p>
+      <p class="mt">Q = 1 μC, r = 0.3 m → E = 9 × 10⁹ × 10⁻⁶ ÷ 0.09 = 1 × 10⁵ N/C</p>
+      <p class="mt" data-step="3">그곳에 2 μC을 놓으면 F = qE = 0.2 N</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>힘은 두 전하가 있어야 정해집니다. 그런데 전하 하나만 있어도 주위 공간은 이미 달라져 있다고 봅니다.</p>
+    <p data-at="1">빈칸 4번, 전기장. 1 C당 받는 힘으로 나타내고, 방향은 빈칸 5번, 양전하가 받는 힘의 방향으로 약속합니다. 음전하는 그 반대로 힘을 받습니다.</p>
+    <p data-at="2">점전하의 전기장은 쿨롱 법칙에서 q를 나누면 kQ/r². 1 μC에서 30 cm 떨어진 곳은 10만 N/C입니다.</p>
+    <p data-at="3">전기장을 알면 어떤 전하를 놓든 F = qE로 힘을 바로 구할 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 전기력선 -->
+<section class="slide" id="e01-lines" data-title="전기력선" data-part="② 전기력선과 등전위면">
+  <p class="kicker">② 전기력선과 등전위면 · 두 점전하의 전기력선</p>
+  <h2>전기장을 눈에 보이게 그리는 약속</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="양전하에서 나와 음전하로 들어가는 전기력선. 전하 가까이에서 촘촘하다">
+        <g id="e01-dlines" fill="none" stroke="#5c7cfa" stroke-width="2.5"></g>
+        <g id="e01-darrows" fill="#3b5bdb"></g>
+        <circle cx="250" cy="200" r="22" fill="#ff6b6b"/><text x="250" y="210" font-size="28" font-weight="900" fill="#fff" text-anchor="middle">+</text>
+        <circle cx="510" cy="200" r="22" fill="#4dabf7"/><text x="510" y="210" font-size="28" font-weight="900" fill="#fff" text-anchor="middle">−</text>
+      </svg>
+    </div>
+    <div class="card">
+      <p>양(+)전하에서 나와 음(−)전하로 들어간다 · 서로 교차하지 않는다</p>
+      <p class="mt">각 점의 접선 방향 = 전기장 방향</p>
+      <p class="mt" data-step="1">전기력선이 <b class="blank" data-n="6" data-step="1">촘촘</b>할수록 전기장이 세다</p>
+      <p class="mt" data-step="2">실제로 있는 선이 아니라 전기장을 나타내는 그림이다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>그림의 선은 실제 전기장을 계산해서 따라 그린 것입니다. 화살표 방향이 양전하가 받는 힘의 방향이에요.</p>
+    <p data-at="1">전하 가까이는 선이 빽빽하고 멀어질수록 듬성듬성합니다. 빈칸 6번, 촘촘할수록 전기장이 셉니다.</p>
+    <p data-at="2">전기력선을 실제로 공간에 그어진 선이라고 생각하면 안 됩니다. 선과 선 사이에도 전기장은 있어요. 몇 가닥을 그릴지는 그리는 사람이 정합니다.</p>
+  </aside>
+</section>
+
+<!-- 7 등전위면 -->
+<section class="slide soft" id="e01-equi" data-title="등전위면" data-part="② 전기력선과 등전위면">
+  <p class="kicker">② 전기력선과 등전위면 · 점전하 하나</p>
+  <h2>전위가 같은 점을 이으면</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 400" aria-label="양전하에서 사방으로 뻗는 전기력선과 그에 수직인 원 모양 등전위면">
+        <g id="e01-radial" stroke="#5c7cfa" stroke-width="2.5"></g>
+        <g data-step="1" fill="none" stroke="#e8590c" stroke-width="3" stroke-dasharray="10 7">
+          <circle cx="380" cy="200" r="60"/><circle cx="380" cy="200" r="90"/><circle cx="380" cy="200" r="180"/>
+        </g>
+        <circle cx="380" cy="200" r="24" fill="#ff6b6b"/><text x="380" y="210" font-size="28" font-weight="900" fill="#fff" text-anchor="middle">+</text>
+        <g data-step="1" font-size="17" font-weight="800" fill="#d9480f"><text x="388" y="134">3V₀</text><text x="388" y="104">2V₀</text><text x="388" y="16">V₀</text></g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">등전위면(주황 점선): 전위가 같은 곳을 이은 면</p>
+      <p class="mt" data-step="2">등전위면은 전기력선과 언제나 <b class="blank" data-n="7" data-step="2">수직</b></p>
+      <p class="mt" data-step="3">등전위면을 따라 전하를 옮길 때 전기력이 하는 일 = 0</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>지형도의 등고선처럼, 전위가 같은 곳을 이은 면이 등전위면입니다.</p>
+    <p data-at="1">점전하의 전위는 kQ/r이라 원 모양입니다. 전위 차가 같도록 그리면 바깥으로 갈수록 간격이 넓어집니다. 반지름 60, 90, 180이 그 예예요.</p>
+    <p data-at="2">빈칸 7번, 전기력선과 수직입니다. 등고선과 가장 가파른 비탈 방향이 수직인 것과 같습니다.</p>
+    <p data-at="3">등전위면을 따라 움직이면 힘이 이동 방향과 수직이라 일을 하지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 정전기 유도 -->
+<section class="slide" id="e01-induct" data-title="정전기 유도" data-part="③ 정전기 유도와 유전 분극">
+  <p class="kicker">③ 정전기 유도와 유전 분극 · 도체</p>
+  <h2>대전체를 금속 공에 가까이 하면</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 380" aria-label="중성 금속 공에 양전하 막대를 가까이 하면 자유 전자가 막대 쪽으로 모여 가까운 쪽은 음전하, 먼 쪽은 양전하를 띤다">
+        <defs><marker id="e01i-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker></defs>
+        <circle cx="190" cy="190" r="110" fill="#e9ecef" stroke="#868e96" stroke-width="4"/>
+        <g font-size="26" font-weight="900" text-anchor="middle"><text x="140" y="150" fill="#e03131">+</text><text x="170" y="150" fill="#1971c2">−</text><text x="220" y="150" fill="#e03131">+</text><text x="250" y="150" fill="#1971c2">−</text>
+          <text x="140" y="210" fill="#1971c2">−</text><text x="170" y="210" fill="#e03131">+</text><text x="220" y="210" fill="#1971c2">−</text><text x="250" y="210" fill="#e03131">+</text>
+          <text x="160" y="260" fill="#e03131">+</text><text x="220" y="260" fill="#1971c2">−</text></g>
+        <text x="190" y="340" font-size="19" font-weight="800" fill="#495057" text-anchor="middle">중성 금속 공</text>
+        <g data-step="1">
+          <rect x="400" y="170" width="70" height="40" rx="8" fill="#ff8787"/><text x="435" y="200" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">+ +</text>
+          <circle cx="600" cy="190" r="110" fill="#e9ecef" stroke="#868e96" stroke-width="4"/>
+          <g font-size="26" font-weight="900" text-anchor="middle" fill="#1971c2"><text x="512" y="150">−</text><text x="500" y="200">−</text><text x="512" y="250">−</text><text x="530" y="120">−</text><text x="530" y="280">−</text></g>
+          <g font-size="26" font-weight="900" text-anchor="middle" fill="#e03131"><text x="688" y="150">+</text><text x="700" y="200">+</text><text x="688" y="250">+</text><text x="670" y="120">+</text><text x="670" y="280">+</text></g>
+          <line x1="660" y1="200" x2="570" y2="200" stroke="#1971c2" stroke-width="5" marker-end="url(#e01i-b)"/><text x="615" y="230" font-size="18" font-weight="800" fill="#1864ab" text-anchor="middle">전자 이동</text>
+          <text x="600" y="340" font-size="19" font-weight="800" fill="#495057" text-anchor="middle">(+) 막대를 가까이</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <p data-step="1">금속 안의 <b class="blank" data-n="8" data-step="1">자유 전자</b>가 끌려 이동한다</p>
+      <p class="mt" data-step="2">가까운 쪽에는 대전체와 <b class="blank" data-n="9" data-step="2">반대</b> 부호, 먼 쪽에는 같은 부호 전하 → 정전기 유도</p>
+      <p class="mt" data-step="3">전체 전하량은 여전히 0</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>금속 공은 양전하와 음전하가 같아 중성입니다. 금속에는 원자에 묶이지 않고 돌아다니는 전자가 있어요.</p>
+    <p data-at="1">양전하 막대를 가까이 하면 빈칸 8번, 자유 전자가 막대 쪽으로 끌려옵니다.</p>
+    <p data-at="2">그래서 가까운 쪽은 빈칸 9번, 반대 부호인 음전하, 먼 쪽은 전자가 빠져나가 양전하를 띱니다. 이것이 정전기 유도입니다. 음전하 막대를 대면 전자가 밀려나 부호가 거꾸로 됩니다.</p>
+    <p data-at="3">전자가 자리만 옮겼을 뿐 공 전체 전하는 그대로 0입니다.</p>
+  </aside>
+</section>
+
+<!-- 9 유전 분극 -->
+<section class="slide soft" id="e01-polar" data-title="유전 분극" data-part="③ 정전기 유도와 유전 분극">
+  <p class="kicker">③ 정전기 유도와 유전 분극 · 부도체</p>
+  <h2>자유 전자가 없는 부도체에서는</h2>
+  <div class="cols w64">
+    <div class="card">
+      <svg viewBox="0 0 760 380" aria-label="외부 전기장이 없을 때 분자 안 전하는 고르게 있고, 양전하 막대를 가까이 하면 분자마다 음전하 쪽이 막대를 향하도록 치우친다">
+        <text x="190" y="36" font-size="19" font-weight="800" fill="#495057" text-anchor="middle">전기장 없음</text>
+        <text x="190" y="370" font-size="17" font-weight="800" fill="#495057" text-anchor="middle">전자구름(파랑) 중심 = 원자핵(빨강) 위치</text>
+        <g id="e01-molA"></g>
+        <g data-step="1">
+          <text x="570" y="36" font-size="19" font-weight="800" fill="#495057" text-anchor="middle">(+) 막대를 왼쪽에 가까이</text>
+          <rect x="390" y="150" width="30" height="80" rx="8" fill="#ff8787"/><text x="405" y="198" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">+</text>
+          <g id="e01-molB"></g>
+          <text x="570" y="370" font-size="17" font-weight="800" fill="#1864ab" text-anchor="middle">막대 쪽 표면에 (−)가 드러난다</text>
+        </g>
+      </svg>
+    </div>
+    <div class="card">
+      <p>전자는 분자 밖으로 나가지 못한다</p>
+      <p class="mt" data-step="1">분자 안에서 전하 배치가 살짝 치우친다 → <b class="blank" data-n="10" data-step="1">유전 분극</b></p>
+      <p class="mt" data-step="2">대전체 쪽 표면에는 반대 부호 전하가 드러난다</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>종이 같은 부도체는 전자가 원자나 분자에 묶여 있어 멀리 이동하지 못합니다.</p>
+    <p data-at="1">그래도 분자 안에서는 전자구름이 막대 쪽으로 조금 치우칩니다. 물처럼 원래 치우친 분자는 방향을 돌려 섭니다. 이것이 빈칸 10번, 유전 분극입니다.</p>
+    <p data-at="2">안쪽에서는 이웃 분자의 +와 −가 서로 지우지만, 막대 쪽 표면에는 −가, 반대쪽 표면에는 +가 드러납니다.</p>
+  </aside>
+</section>
+
+<!-- 10 첫 추리의 답 -->
+<section class="slide" id="e01-attract" data-title="첫 추리의 답 — 부도체도 끌린다" data-part="③ 정전기 유도와 유전 분극">
+  <p class="kicker">③ 정전기 유도와 유전 분극 · 흔한 오해</p>
+  <h2>부도체는 전기장에 반응하지 않을까?</h2>
+  <div class="cols">
+    <div class="card" data-step="1">
+      <p>가까운 표면: 반대 부호 → 당김</p>
+      <p class="mt">먼 표면: 같은 부호 → 밂</p>
+      <p class="mt">전기력은 거리의 제곱에 반비례 → 가까운 쪽 힘이 더 크다</p>
+    </div>
+    <div class="card" data-step="2">
+      <p>알짜힘은 <b class="blank" data-n="11" data-step="2">인력</b></p>
+      <p class="mt">→ 대전체는 도체(정전기 유도)도, 부도체(유전 분극)도 끌어당긴다</p>
+      <p class="mt" data-step="3">종이 조각이 풍선에 붙는 까닭</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>정전기 유도든 유전 분극이든 결과는 같습니다. 가까운 쪽에 반대 부호, 먼 쪽에 같은 부호.</p>
+    <p data-at="1">당기는 전하가 더 가까이 있으니, 미는 힘보다 당기는 힘이 큽니다.</p>
+    <p data-at="2">알짜힘은 빈칸 11번, 인력입니다. 부도체가 전기장에 전혀 반응하지 않는다는 생각은 오해예요.</p>
+    <p data-at="3">첫 추리의 답입니다. 종이는 대전되지 않았지만 분극되어 끌려옵니다.</p>
+  </aside>
+</section>
+
+<!-- 11 생활 속 활용 -->
+<section class="slide soft" id="e01-app" data-title="생활 속 정전기 유도와 유전 분극" data-part="③ 정전기 유도와 유전 분극">
+  <p class="kicker">③ 정전기 유도와 유전 분극 · 생활 속에서</p>
+  <h2>어디에 쓰이고, 어디서 보일까?</h2>
+  <div class="cols mt2">
+    <div class="card" data-step="1"><h3>축전기</h3><p>두 금속판 사이에 <b class="blank" data-n="12" data-step="1">유전체</b>를 넣으면 분극이 판의 전기장을 약하게 해 같은 전압에서 전하를 더 많이 저장한다</p></div>
+    <div class="card" data-step="2"><h3>정전기 집진기</h3><p>굴뚝 속 먼지를 대전시키거나 분극시켜 전극판에 붙여 걸러 낸다 (공기 청정기)</p></div>
+    <div class="card" data-step="3"><h3>달라붙는 랩</h3><p>뜯을 때 대전된 랩이 그릇 표면을 분극시켜 달라붙는다</p></div>
+  </div>
+  <aside class="script">
+    <p>정전기 유도와 유전 분극은 성가신 현상이면서 쓸모 있는 기술이기도 합니다.</p>
+    <p data-at="1">축전기 판 사이에 빈칸 12번, 유전체를 넣으면 분극된 전하가 판의 전하를 일부 상쇄해, 같은 전압에서 더 많은 전하를 담습니다. 4차시에 다시 만납니다.</p>
+    <p data-at="2">화력 발전소 굴뚝이나 공기 청정기의 전기 집진 필터가 이 원리입니다.</p>
+    <p data-at="3">주방 랩이 그릇에 착 붙는 것도 같은 까닭입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="e01-check" data-title="확인 — 빈 음료 캔" data-part="정리">
+  <p class="kicker">확인 · 바닥에 눕힌 빈 알루미늄 캔</p>
+  <h2>문지른 풍선을 캔 옆에 가까이 하면?</h2>
+  <div class="opts">
+    <div class="opt wrong" data-step="1">㉠ 캔은 중성이므로 움직이지 않는다</div>
+    <div class="opt right" data-step="1">㉡ 캔이 풍선 쪽으로 굴러온다</div>
+    <div class="opt wrong" data-step="1">㉢ 캔이 풍선 반대쪽으로 굴러간다</div>
+  </div>
+  <p class="big center mt2" data-step="2">정전기 유도 → 가까운 쪽 반대 부호 → <span class="c-orange">알짜힘은 인력</span> (풍선의 부호와 관계없다)</p>
+  <aside class="script">
+    <p>손가락으로 답하게 합니다. 실제로 해 보면 캔이 풍선을 따라 굴러옵니다.</p>
+    <p data-at="1">답은 ㉡.</p>
+    <p data-at="2">풍선이 양이든 음이든 가까운 쪽에는 반대 부호가 모이므로 언제나 끌려옵니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="e01-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>전하는 공간을 바꾸고, 물질은 그에 반응한다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1">쿨롱 법칙 F = kq₁q₂/r²: 전하량의 <b>곱</b>에 비례, 거리의 <b>제곱</b>에 반비례 (2배 → ¼)</li>
+    <li data-k="2" data-step="2"><b>전기장</b> E = F/q = kQ/r², 방향은 양전하가 받는 힘 방향 · 전기력선이 <b>촘촘</b>할수록 세다 · 등전위면은 전기력선과 <b>수직</b></li>
+    <li data-k="3" data-step="3">도체: <b>자유 전자</b> 이동 → 정전기 유도 · 부도체: 분자 안 치우침 → <b>유전 분극</b></li>
+    <li data-k="4" data-step="4">가까운 쪽에 반대 부호 → 알짜힘은 <b>인력</b> · 축전기 유전체, 집진기, 랩</li>
+  </ul>
+  <aside class="script">
+    <p>학습지를 덮고 한 줄씩 말로 떠올리게 한 다음 열어 줍니다.</p>
+    <p data-at="4">첫 추리, 종이 조각이 풍선에 붙는 까닭을 다시 한 문장으로 쓰게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="e01-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기 (k = 9 × 10⁹ N·m²/C²)</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 두 점전하 사이 거리가 3배가 되면 전기력의 크기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ ⅓배</div>
+        <div class="opt right" data-step="1">㉡ 1/9배</div>
+        <div class="opt wrong" data-step="1">㉢ 3배</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 1 μC인 점전하에서 0.1 m 떨어진 곳의 전기장 세기는?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 9 × 10⁴ N/C</div>
+        <div class="opt right" data-step="2">㉡ 9 × 10⁵ N/C</div>
+        <div class="opt wrong" data-step="2">㉢ 9 × 10⁷ N/C</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉡. 3² = 9로 나눕니다.</p>
+    <p data-at="2">2번은 ㉡. 9 × 10⁹ × 10⁻⁶ ÷ 0.01 = 9 × 10⁵ N/C. r을 제곱하지 않으면 ㉠.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="e01-next" data-title="교실에서 해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">교실에서 해 보기</p>
+  <h2>휘는 물줄기</h2>
+  <div class="cols">
+    <div class="card"><h3>해 보기</h3><p>수도꼭지에서 가늘게 흐르는 물줄기 옆에 머리카락에 문지른 플라스틱 빨대나 빗을 가까이 대 보자. 물줄기는 어느 쪽으로 휠까? 빨대를 털옷에 문질러 부호를 바꾸면 휘는 방향도 바뀔까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 02 전류에 의한 자기장 · 로런츠 힘</h3><p>움직이는 전하, 곧 전류는 주위에 자기장을 만듭니다. 그리고 자기장 속을 움직이는 전하는 힘을 받습니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>물 분자는 원래 치우친 극성 분자라 방향을 돌려 서며 분극됩니다. 빨대의 부호를 바꿔도 물줄기는 언제나 빨대 쪽으로 휩니다. 오늘 배운 ‘알짜힘은 인력’을 확인하는 활동입니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    function el(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); parent.appendChild(e); return e; }
+    /* 두 점전하(+1, −1)의 전기력선을 실제 전기장을 따라 그린다 */
+    function trace(g, ar, P, N, R, n, box, step) {
+      for (var i = 0; i < n; i++) {
+        var a = (i + 0.5) * 2 * Math.PI / n, x = P[0] + R * Math.cos(a), y = P[1] + R * Math.sin(a), d = "M" + x.toFixed(1) + " " + y.toFixed(1), pts = [[x, y]];
+        for (var s = 0; s < 900; s++) {
+          var dx1 = x - P[0], dy1 = y - P[1], r1 = Math.pow(dx1 * dx1 + dy1 * dy1, 1.5), dx2 = x - N[0], dy2 = y - N[1], r2 = Math.pow(dx2 * dx2 + dy2 * dy2, 1.5);
+          var ex = dx1 / r1 - dx2 / r2, ey = dy1 / r1 - dy2 / r2, m = Math.sqrt(ex * ex + ey * ey);
+          x += step * ex / m; y += step * ey / m; d += " L" + x.toFixed(1) + " " + y.toFixed(1); pts.push([x, y]);
+          if (Math.hypot(x - N[0], y - N[1]) < R || x < box[0] || x > box[2] || y < box[1] || y > box[3]) break;
+        }
+        el("path", { d: d }, g);
+        if (ar) { var j = Math.min(pts.length - 2, Math.floor(pts.length / 2)), p = pts[j], q = pts[j + 1], an = Math.atan2(q[1] - p[1], q[0] - p[0]) * 180 / Math.PI;
+          el("path", { d: "M-8 -6 L6 0 L-8 6 Z", transform: "translate(" + p[0].toFixed(1) + " " + p[1].toFixed(1) + ") rotate(" + an.toFixed(1) + ")" }, ar); }
+      }
+    }
+    trace(document.getElementById("e01-dlines"), document.getElementById("e01-darrows"), [250, 200], [510, 200], 22, 16, [0, 0, 760, 400], 3);
+    trace(document.getElementById("e01-covlines"), null, [560, 250], [1040, 250], 34, 20, [0, 0, 1600, 520], 4);
+    /* 점전하 하나의 방사형 전기력선 */
+    var rg = document.getElementById("e01-radial");
+    for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; el("line", { x1: (380 + 26 * Math.cos(a)).toFixed(1), y1: (200 + 26 * Math.sin(a)).toFixed(1), x2: (380 + 260 * Math.cos(a)).toFixed(1), y2: (200 + 260 * Math.sin(a)).toFixed(1) }, rg); }
+    /* 분자 모형: 왼쪽은 치우침 없음, 오른쪽은 막대(왼쪽) 쪽으로 −가 치우침 */
+    function mols(g, x0, shift) {
+      for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {
+        var cx = x0 + c * 70, cy = 100 + r * 70;
+        /* 파란 전자구름과 빨간 + 원자핵 쪽. shift이면 전자구름이 왼쪽(막대 쪽)으로 치우친다 */
+        el("ellipse", { cx: cx - shift, cy: cy, rx: 22 + shift / 2, ry: 18, fill: "#a5d8ff", stroke: "#4dabf7", "stroke-width": 2 }, g);
+        el("circle", { cx: cx + shift, cy: cy, r: 7, fill: "#ff8787" }, g);
+        if (shift) { var t1 = el("text", { x: cx - shift - 12, y: cy + 7, "font-size": 20, "font-weight": 900, fill: "#1864ab", "text-anchor": "middle" }, g); t1.textContent = "−";
+          var t2 = el("text", { x: cx + shift + 14, y: cy + 7, "font-size": 20, "font-weight": 900, fill: "#e03131", "text-anchor": "middle" }, g); t2.textContent = "+"; }
+      }
+    }
+    mols(document.getElementById("e01-molA"), 85, 0);
+    mols(document.getElementById("e01-molB"), 465, 9);
+  })();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

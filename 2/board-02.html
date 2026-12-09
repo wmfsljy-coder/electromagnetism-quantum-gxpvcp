@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 광학 기기의 원리 (전자기와 양자 Ⅱ 02)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  /* 이 강의에서만 쓰는 모양 */
+  .q { font-size: 32px !important; font-weight: 800; margin-bottom: 14px !important; }
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 18px 24px 18px 84px; margin-bottom: 16px; background: #fff; border-radius: 20px; font-size: 30px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg viewBox="0 -60 1600 690" aria-label="볼록 렌즈를 지난 평행 광선이 초점에 모인다">
+      <g transform="translate(0,120)">
+        <ellipse cx="760" cy="380" rx="22" ry="130" fill="#1c3a5c" stroke="#74c0fc" stroke-width="4"/>
+        <g stroke="#ffd43b" stroke-width="4" fill="none"><polyline points="500,300 760,300 960,380 1040,412"/><polyline points="500,380 1040,380"/><polyline points="500,460 760,460 960,380 1040,348"/></g>
+        <circle cx="960" cy="380" r="8" fill="#ffd43b"/>
+      </g>
+      <text x="1400" y="330" font-size="20" fill="#9aa4b5" text-anchor="end">⚠ 광선 모형</text>
+    </svg>
+  </div>
+  <p class="kicker">전자기와 양자 · Ⅱ 빛과 정보 통신 · 02</p>
+  <h1>광학 기기의 원리</h1>
+  <p class="sub">렌즈와 거울로 상을 만들고 — 흐려짐(수차)을 줄이는 방법</p>
+  <aside class="script">
+    <p>오늘은 볼록 렌즈와 오목 거울이 상을 만드는 원리, 현미경과 망원경의 배율, 그리고 상을 흐리게 하는 구면 수차와 색수차, 이를 줄이는 방법을 배웁니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="렌즈를 크게 하면" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>렌즈를 크게 만들면 무조건 더 선명해질까?</h2>
+  <div class="cols">
+    <div class="card">
+      <p>세계에서 가장 큰 굴절 망원경의 렌즈는 지름이 약 1 m이다.</p>
+      <p class="mt">그런데 오늘날 큰 천체 망원경은 대부분 렌즈 대신 지름 8~10 m의 거울을 쓴다. 왜 렌즈를 더 크게 만들지 않았을까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 생각은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 렌즈는 크게 만들수록 무조건 선명해진다</div>
+        <div class="opt">㉡ 빛은 많이 모이지만 가장자리 빛과 색 때문에 상이 흐려질 수 있다</div>
+        <div class="opt">㉢ 렌즈 크기는 상과 아무 관계가 없다</div>
+      </div>
+      <p class="small mt" data-step="1">고른 까닭을 한 문장으로 말해 보세요. 답은 수업 중에 확인합니다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>돋보기나 카메라 렌즈를 떠올리게 하고 하나를 고르게 합니다.</p>
+    <p data-at="1">두세 명에게 까닭을 묻고 답은 주지 않습니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 네 낱말로 오늘을 정리합니다</h2>
+  <div class="kw" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><b>볼록 렌즈</b><span>굴절로 빛을 모은다</span></div>
+    <div class="card"><b>오목 거울</b><span>반사로 빛을 모은다</span></div>
+    <div class="card"><b>구면 수차</b><span>가장자리 빛의 초점이 달라 흐려짐</span></div>
+    <div class="card"><b>색수차</b><span>색마다 초점이 달라 번짐</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~13번</b>입니다.</p></div>
+  <aside class="script">
+    <p>학습지를 나눠 줍니다. 오늘 빈칸은 1번부터 13번까지예요.</p>
+  </aside>
+</section>
+
+<!-- 4 렌즈와 거울 -->
+<section class="slide" id="s-lens" data-title="볼록 렌즈와 오목 거울" data-part="① 렌즈와 거울의 상">
+  <p class="kicker">① 빛을 모으는 두 방법</p>
+  <h2>볼록 렌즈는 꺾어서, 오목 거울은 되튕겨서</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="왼쪽: 평행 광선이 볼록 렌즈를 지나며 굴절해 초점 F에 모인다. 오른쪽: 평행 광선이 오목 거울에서 반사해 초점 F에 모인다">
+      <ellipse cx="350" cy="150" rx="18" ry="115" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+      <g stroke="#e03131" stroke-width="4" fill="none"><polyline points="100,80 350,80 550,150 630,178"/><polyline points="100,150 630,150"/><polyline points="100,220 350,220 550,150 630,122"/></g>
+      <circle cx="550" cy="150" r="7" fill="#161b28"/><text x="550" y="190" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">F</text>
+      <text x="350" y="292" font-size="24" font-weight="900" fill="#1864ab" text-anchor="middle">볼록 렌즈</text>
+      <path d="M1180 40 Q1240 150 1180 260" fill="none" stroke="#495057" stroke-width="8"/>
+      <g stroke="#e03131" stroke-width="4" fill="none"><polyline points="800,80 1198,80 1060,150 990,186"/><polyline points="800,150 1210,150"/><polyline points="800,220 1198,220 1060,150 990,114"/></g>
+      <circle cx="1060" cy="150" r="7" fill="#161b28"/><text x="1060" y="190" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">F</text>
+      <text x="1200" y="292" font-size="24" font-weight="900" fill="#495057" text-anchor="middle">오목 거울</text>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 광선 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">볼록 렌즈는 빛의 <b class="blank" data-n="1" data-step="1">굴절</b>로, 오목 거울은 빛의 <b class="blank" data-n="2" data-step="1">반사</b>로 빛을 모은다.</p>
+  <p data-step="2">광축에 나란한 빛이 모이는 점 = <b class="blank" data-n="3" data-step="2">초점</b> (F)</p>
+  <aside class="script">
+    <p>광학 기기는 결국 빛을 한 곳에 모으는 장치입니다. 모으는 방법은 두 가지예요.</p>
+    <p data-at="1">빈칸 1번 굴절, 2번 반사. 렌즈는 유리를 지나며 꺾이고, 거울은 표면에서 되튕겨 나옵니다.</p>
+    <p data-at="2">빈칸 3번, 초점. 나란히 들어온 빛이 모이는 점이에요. 이 두 방법의 차이가 오늘 후반의 수차 이야기로 이어집니다.</p>
+  </aside>
+</section>
+
+<!-- 5 렌즈의 상 -->
+<section class="slide" id="s-image" data-title="볼록 렌즈가 만드는 상" data-part="① 렌즈와 거울의 상">
+  <p class="kicker">① 볼록 렌즈의 상</p>
+  <h2>물체를 어디에 두느냐에 따라 상이 달라진다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 320" aria-label="초점 밖에 놓인 물체에서 나온 광선 두 개가 볼록 렌즈를 지나 반대쪽에서 만나, 거꾸로 선 두 배 크기의 실상을 만든다">
+      <defs><marker id="s5-ob" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker><marker id="s5-im" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker></defs>
+      <line x1="150" y1="180" x2="1300" y2="180" stroke="#adb5bd" stroke-width="2"/>
+      <ellipse cx="700" cy="180" rx="16" ry="130" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+      <g fill="#161b28"><circle cx="550" cy="180" r="6"/><circle cx="850" cy="180" r="6"/></g>
+      <g font-size="22" font-weight="900" fill="#161b28" text-anchor="middle"><text x="550" y="212">F</text><text x="850" y="212">F</text></g>
+      <line x1="475" y1="180" x2="475" y2="124" stroke="#1971c2" stroke-width="7" marker-end="url(#s5-ob)"/>
+      <text x="475" y="100" font-size="22" font-weight="900" fill="#1864ab" text-anchor="middle">물체</text>
+      <g data-step="1" fill="none" stroke-width="4"><polyline points="475,120 700,120 1150,300" stroke="#e03131"/><line x1="475" y1="120" x2="1150" y2="300" stroke="#f08c00"/></g>
+      <g data-step="1"><line x1="1150" y1="180" x2="1150" y2="294" stroke="#7048e8" stroke-width="7" marker-end="url(#s5-im)"/>
+        <text x="1170" y="250" font-size="22" font-weight="900" fill="#5f3dc4">실상</text><text x="1170" y="278" font-size="20" font-weight="800" fill="#5f3dc4">거꾸로 · 2배</text></g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 물체는 초점 거리의 1.5배 위치</text>
+    </svg>
+  </div>
+  <p data-step="1">물체가 초점 밖에 있으면 빛이 실제로 모여 스크린에 맺히는 <b class="blank" data-n="4" data-step="1">실상</b>(거꾸로 선 상)이 생긴다.</p>
+  <p data-step="2">물체가 초점 안에 있으면 렌즈 너머에서 바로 선 확대된 <b class="blank" data-n="5" data-step="2">허상</b>이 보인다 (돋보기).</p>
+  <aside class="script">
+    <p>물체 끝에서 나온 빛 두 줄기만 그려 봅니다. 광축에 나란한 빛은 렌즈를 지나 초점을 지나고, 렌즈 중심을 지나는 빛은 곧게 갑니다.</p>
+    <p data-at="1">빈칸 4번, 실상. 두 빛이 실제로 만나는 곳에 스크린을 대면 거꾸로 선 상이 맺힙니다. 이 그림에서는 두 배 크기예요.</p>
+    <p data-at="2">빈칸 5번, 허상. 물체를 초점 안에 두면 빛이 퍼져 나가 만나지 않고, 눈은 렌즈 뒤에서 크게 바로 선 상을 봅니다. 돋보기가 그렇습니다.</p>
+  </aside>
+</section>
+
+<!-- 6 배율과 현미경 -->
+<section class="slide" id="s-micro" data-title="배율과 현미경" data-part="① 렌즈와 거울의 상">
+  <p class="kicker">① 배율 · 현미경</p>
+  <h2>두 번 확대하면 배율은 곱이 된다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 280" aria-label="현미경: 대물렌즈가 작은 물체의 확대된 실상을 만들고 접안렌즈가 이를 돋보기처럼 다시 확대한다. 대물렌즈 40배, 접안렌즈 10배이면 전체 400배">
+      <defs><marker id="s6-ob" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1971c2"/></marker><marker id="s6-im" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#7048e8"/></marker></defs>
+      <line x1="100" y1="150" x2="900" y2="150" stroke="#adb5bd" stroke-width="2"/>
+      <line x1="150" y1="150" x2="150" y2="124" stroke="#1971c2" stroke-width="6" marker-end="url(#s6-ob)"/>
+      <text x="150" y="104" font-size="20" font-weight="900" fill="#1864ab" text-anchor="middle">물체</text>
+      <ellipse cx="300" cy="150" rx="12" ry="60" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+      <line x1="150" y1="120" x2="650" y2="220" stroke="#f08c00" stroke-width="3"/>
+      <line x1="650" y1="150" x2="650" y2="214" stroke="#7048e8" stroke-width="6" marker-end="url(#s6-im)"/>
+      <ellipse cx="800" cy="150" rx="14" ry="90" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+      <text x="930" y="158" font-size="22" font-weight="900" fill="#161b28">눈</text>
+      <g font-size="20" font-weight="800" text-anchor="middle"><text x="300" y="255" fill="#1864ab">대물렌즈 ×40</text><text x="650" y="255" fill="#5f3dc4">확대된 실상</text><text x="800" y="270" fill="#1864ab">접안렌즈 ×10</text></g>
+      <g data-step="2"><text x="1200" y="120" font-size="26" font-weight="900" fill="#161b28" text-anchor="middle">전체 배율</text><text x="1200" y="165" font-size="30" font-weight="900" fill="#c92a2a" text-anchor="middle">40 × 10 = 400배</text></g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 거리·크기는 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">상의 크기 ÷ 물체의 크기 = <b class="blank" data-n="6" data-step="1">배율</b> (앞 장면의 상은 2배)</p>
+  <p data-step="2">현미경: 대물렌즈가 확대된 실상을 만들고 접안렌즈가 이를 다시 확대 → 전체 배율 = 두 렌즈 배율의 <b class="blank" data-n="7" data-step="2">곱</b></p>
+  <aside class="script">
+    <p>상이 물체보다 몇 배 큰지를 나타내는 값이 필요합니다.</p>
+    <p data-at="1">빈칸 6번, 배율. 앞 장면의 상은 물체의 두 배였으니 배율 2입니다.</p>
+    <p data-at="2">빈칸 7번, 곱. 현미경은 렌즈 두 개로 두 번 확대해요. 대물렌즈 40배, 접안렌즈 10배면 400배입니다. 생명과학 실험 때 쓰던 현미경을 떠올리게 하세요.</p>
+  </aside>
+</section>
+
+<!-- 7 구면 수차 -->
+<section class="slide" id="s-sph" data-title="구면 수차" data-part="② 수차">
+  <p class="kicker">② 구면 수차</p>
+  <h2>가장자리 빛은 더 가까이 모인다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="구면 볼록 렌즈의 가장자리를 지난 빛은 렌즈 가까이에서, 중심 근처를 지난 빛은 더 멀리에서 모여 한 점에 모이지 않는다">
+      <line x1="100" y1="150" x2="920" y2="150" stroke="#adb5bd" stroke-width="2"/>
+      <ellipse cx="400" cy="150" rx="20" ry="125" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+      <g fill="none" stroke-width="4">
+        <polyline points="100,50 400,50 720,150 900,206" stroke="#e03131"/><polyline points="100,250 400,250 720,150 900,94" stroke="#e03131"/>
+        <polyline points="100,100 400,100 780,150 900,166" stroke="#f08c00"/><polyline points="100,200 400,200 780,150 900,134" stroke="#f08c00"/>
+        <polyline points="100,130 400,130 820,150 900,154" stroke="#1971c2"/><polyline points="100,170 400,170 820,150 900,146" stroke="#1971c2"/>
+      </g>
+      <g data-step="1"><circle cx="720" cy="150" r="8" fill="#e03131"/><circle cx="820" cy="150" r="8" fill="#1971c2"/>
+        <text x="1000" y="100" font-size="22" font-weight="900" fill="#c92a2a">● 가장자리 빛: 렌즈 가까이 모임</text>
+        <text x="1000" y="150" font-size="22" font-weight="900" fill="#1864ab">● 중심 근처 빛: 더 멀리 모임</text>
+        <text x="1000" y="200" font-size="22" font-weight="900" fill="#161b28">→ 한 점에 모이지 않아 흐려짐</text></g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 초점 차이는 과장</text>
+    </svg>
+  </div>
+  <p data-step="1">렌즈 가장자리를 지난 빛과 중심 근처를 지난 빛의 초점이 달라 상이 흐려지는 현상 = <b class="blank" data-n="8" data-step="1">구면 수차</b></p>
+  <p data-step="2">렌즈 면이 공의 표면(구면) 모양이라 생긴다. 렌즈를 크게 할수록 가장자리 빛이 늘어 구면 수차가 커진다.</p>
+  <aside class="script">
+    <p>렌즈의 여러 높이로 나란한 빛을 보내 봅니다.</p>
+    <p data-at="1">빈칸 8번, 구면 수차. 가장자리의 빨간 빛이 중심 근처의 파란 빛보다 렌즈에 가까운 곳에 모여요. 그래서 어느 위치에 스크린을 대도 한 점으로 맺히지 않습니다.</p>
+    <p data-at="2">렌즈를 크게 만들면 빛은 많이 모이지만 가장자리 빛이 늘어 오히려 흐려질 수 있습니다. 첫 추리의 실마리입니다.</p>
+  </aside>
+</section>
+
+<!-- 8 색수차 -->
+<section class="slide" id="s-chrom" data-title="색수차" data-part="② 수차">
+  <p class="kicker">② 색수차</p>
+  <h2>파란빛과 빨간빛은 다른 곳에 모인다</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="백색광이 볼록 렌즈를 지나면 파란빛은 더 많이 굴절해 렌즈 가까이, 빨간빛은 덜 굴절해 더 멀리 모인다">
+      <line x1="100" y1="150" x2="920" y2="150" stroke="#adb5bd" stroke-width="2"/>
+      <ellipse cx="400" cy="150" rx="20" ry="125" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+      <g stroke="#868e96" stroke-width="7"><line x1="100" y1="60" x2="400" y2="60"/><line x1="100" y1="240" x2="400" y2="240"/></g>
+      <text x="120" y="44" font-size="20" font-weight="800" fill="#495057">백색광</text>
+      <g data-step="1" fill="none" stroke-width="4">
+        <polyline points="400,60 700,150 900,210" stroke="#1971c2"/><polyline points="400,240 700,150 900,90" stroke="#1971c2"/>
+        <polyline points="400,60 820,150 900,167" stroke="#e03131"/><polyline points="400,240 820,150 900,133" stroke="#e03131"/>
+      </g>
+      <g data-step="1"><circle cx="700" cy="150" r="8" fill="#1971c2"/><circle cx="820" cy="150" r="8" fill="#e03131"/>
+        <text x="1000" y="100" font-size="22" font-weight="900" fill="#1864ab">● 파란빛: 많이 꺾여 가까이</text>
+        <text x="1000" y="150" font-size="22" font-weight="900" fill="#c92a2a">● 빨간빛: 덜 꺾여 멀리</text>
+        <text x="1000" y="200" font-size="22" font-weight="900" fill="#161b28">→ 상 가장자리에 색 번짐</text></g>
+      <text x="1400" y="296" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 초점 차이는 과장</text>
+    </svg>
+  </div>
+  <p data-step="1">빛의 파장(색)에 따라 유리의 <b class="blank" data-n="9" data-step="1">굴절률</b>이 다르다 (파란빛이 더 크다).</p>
+  <p data-step="2">그래서 색마다 초점이 달라 상에 색이 번지는 현상 = <b class="blank" data-n="10" data-step="2">색수차</b> · 반사는 파장과 관계없어 거울에서는 생기지 않는다.</p>
+  <aside class="script">
+    <p>프리즘에서 빛이 무지개 색으로 나뉘는 것을 기억하나요? 렌즈도 가장자리는 얇은 프리즘과 같습니다.</p>
+    <p data-at="1">빈칸 9번, 굴절률. 파란빛은 빨간빛보다 굴절률이 커서 더 많이 꺾입니다.</p>
+    <p data-at="2">빈칸 10번, 색수차. 값싼 돋보기로 보면 물체 테두리에 색이 번져 보이는 까닭이에요. 거울은 모든 색을 똑같이 반사하므로 색수차가 없습니다. 거울에서도 생긴다고 생각하는 학생이 많아요.</p>
+  </aside>
+</section>
+
+<!-- 9 수차 줄이기 -->
+<section class="slide soft" id="s-fix" data-title="수차 줄이기" data-part="② 수차">
+  <p class="kicker">② 수차를 줄이는 방법</p>
+  <h2>렌즈 모양을 바꾸고, 렌즈를 짝지운다</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>구면 수차 줄이기</h3>
+      <p data-step="1">가장자리로 갈수록 곡률을 조금씩 바꿔 모든 빛이 한 점에 모이게 만든 <b class="blank" data-n="11" data-step="1">비구면</b> 렌즈를 쓴다.</p>
+      <p class="mt small">조리개로 가장자리 빛을 가려도 줄어든다(대신 어두워진다).</p>
+    </div>
+    <div class="card yel" data-step="2">
+      <h3>색수차 줄이기</h3>
+      <p>서로 다른 유리로 만든 볼록 렌즈와 오목 렌즈를 붙여, 색마다 꺾이는 차이를 서로 상쇄시킨다(렌즈 조합).</p>
+      <p class="mt small">카메라 렌즈 속에 렌즈가 여러 장 들어 있는 까닭이다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>수차를 아예 없앨 수는 없지만 크게 줄일 수 있습니다.</p>
+    <p data-at="1">빈칸 11번, 비구면. 공 모양이 아닌 면을 정밀하게 깎은 렌즈예요. 스마트폰 카메라 렌즈가 대표적입니다.</p>
+    <p data-at="2">색수차는 렌즈 조합으로 줄입니다. 볼록 렌즈가 파란빛을 많이 꺾으면, 다른 유리의 오목 렌즈가 파란빛을 반대로 더 많이 펴 주는 방식이에요.</p>
+  </aside>
+</section>
+
+<!-- 10 망원경 -->
+<section class="slide" id="s-scope" data-title="굴절 망원경과 반사 망원경" data-part="③ 망원경">
+  <p class="kicker">③ 망원경</p>
+  <h2>렌즈로 모을까, 거울로 모을까</h2>
+  <div class="art">
+    <svg viewBox="0 0 1400 300" aria-label="왼쪽: 굴절 망원경은 큰 대물렌즈로 빛을 모아 접안렌즈로 본다. 오른쪽: 반사 망원경은 오목 거울로 빛을 모으고 작은 평면거울로 옆으로 보내 접안렌즈로 본다">
+      <rect x="80" y="95" width="480" height="110" fill="none" stroke="#adb5bd" stroke-width="3"/>
+      <ellipse cx="95" cy="150" rx="14" ry="62" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+      <ellipse cx="540" cy="150" rx="8" ry="26" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+      <g stroke="#e03131" stroke-width="4" fill="none"><polyline points="20,115 95,115 490,150 530,154"/><polyline points="20,185 95,185 490,150 530,146"/></g>
+      <text x="95" y="240" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">대물렌즈</text><text x="540" y="240" font-size="20" font-weight="800" fill="#1864ab" text-anchor="middle">접안렌즈</text>
+      <text x="320" y="285" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">굴절 망원경</text>
+      <g data-step="2">
+        <rect x="800" y="90" width="500" height="120" fill="none" stroke="#adb5bd" stroke-width="3"/>
+        <path d="M1285 92 Q1305 150 1285 208" fill="none" stroke="#495057" stroke-width="8"/>
+        <line x1="902" y1="132" x2="938" y2="168" stroke="#495057" stroke-width="5"/>
+        <g stroke="#e03131" stroke-width="4" fill="none"><polyline points="740,110 1288,110 920,146"/><polyline points="740,190 1288,190 920,154"/><line x1="920" y1="150" x2="920" y2="66"/></g>
+        <rect x="900" y="40" width="40" height="22" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>
+        <text x="960" y="58" font-size="20" font-weight="800" fill="#1864ab">접안렌즈</text>
+        <text x="1290" y="240" font-size="20" font-weight="800" fill="#495057" text-anchor="middle">오목 거울</text>
+        <text x="1050" y="285" font-size="24" font-weight="900" fill="#161b28" text-anchor="middle">반사 망원경</text>
+      </g>
+      <text x="1400" y="18" font-size="18" fill="#5f6b80" text-anchor="end">⚠ 구조 모형</text>
+    </svg>
+  </div>
+  <p data-step="1">망원경은 지름이 큰 <b class="blank" data-n="12" data-step="1">대물렌즈</b>(또는 거울)로 먼 곳의 빛을 많이 모아 상을 만들고, 접안렌즈로 확대한다.</p>
+  <p data-step="2">오목 거울로 빛을 모으는 <b class="blank" data-n="13" data-step="2">반사 망원경</b>은 색수차가 없고, 뒤에서 받칠 수 있어 크게 만들기 쉽다.</p>
+  <aside class="script">
+    <p>망원경도 현미경처럼 렌즈 두 개를 씁니다. 다만 목적이 먼 곳의 희미한 빛을 많이 모으는 것이에요.</p>
+    <p data-at="1">빈칸 12번, 대물렌즈. 물체 쪽 렌즈가 클수록 빛을 많이 모아 어두운 천체도 봅니다.</p>
+    <p data-at="2">빈칸 13번, 반사 망원경. 오목 거울로 모은 빛을 작은 평면거울로 옆으로 꺼내 봅니다. 뉴턴이 색수차를 피하려고 만든 방식이에요.</p>
+  </aside>
+</section>
+
+<!-- 11 첫 추리의 답 -->
+<section class="slide" id="s-answer" data-title="첫 추리의 답" data-part="③ 망원경">
+  <p class="kicker">③ 첫 추리의 답</p>
+  <h2>왜 큰 천체 망원경은 거울을 쓸까</h2>
+  <div class="cols">
+    <div class="card yel">
+      <h3>첫 추리의 답 · ㉡</h3>
+      <p>렌즈를 크게 하면 빛은 많이 모이지만, 가장자리 빛 때문에 구면 수차가, 두꺼운 유리 때문에 색수차가 커진다.</p>
+      <p class="mt">큰 렌즈는 가장자리만 받칠 수 있어 자기 무게로 처지기도 한다.</p>
+    </div>
+    <div class="card" data-step="1">
+      <h3>그래서 거울</h3>
+      <p>오목 거울은 색수차가 없고, 면을 포물면으로 깎으면 구면 수차도 줄일 수 있다. 뒷면 전체를 받칠 수 있어 지름 8~10 m로도 만든다.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>처음 질문으로 돌아갑니다. 렌즈를 키우면 무조건 좋아지는 것이 아니었죠.</p>
+    <p data-at="1">거대 망원경이 거울을 쓰는 까닭을 오늘 배운 두 수차로 정리하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 12 정리 -->
+<section class="slide" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>네 줄로 정리합니다</h2>
+  <ul class="sumlist">
+    <li data-k="1">볼록 렌즈는 굴절, 오목 거울은 반사로 빛을 모아 실상이나 허상을 만든다.</li>
+    <li data-k="2">현미경·망원경은 대물렌즈와 접안렌즈를 조합하며, 현미경의 배율은 두 렌즈 배율의 곱이다.</li>
+    <li data-k="3">가장자리 빛의 초점이 달라 생기는 구면 수차, 색마다 굴절률이 달라 생기는 색수차가 상을 흐리게 한다.</li>
+    <li data-k="4">비구면 렌즈, 렌즈 조합, 반사 망원경으로 수차를 줄인다.</li>
+  </ul>
+  <aside class="script">
+    <p>네 줄을 함께 읽고 학습지 빈칸을 확인하게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 13 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 색마다 굴절률이 달라 초점이 다르게 맺히는 현상은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">색수차</div>
+        <div class="opt wrong" data-step="1">구면 수차</div>
+        <div class="opt wrong" data-step="1">회절</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 대물렌즈 10배, 접안렌즈 15배인 현미경의 배율은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">150배</div>
+        <div class="opt wrong" data-step="2">25배</div>
+        <div class="opt wrong" data-step="2">5배</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 합니다.</p>
+    <p data-at="1">1번은 색수차. 구면 수차는 색이 아니라 렌즈의 높이 때문에 생깁니다.</p>
+    <p data-at="2">2번은 150배. 더하는 것이 아니라 곱합니다.</p>
+  </aside>
+</section>
+
+<!-- 14 다음 -->
+<section class="slide dark" id="s-next" data-title="생각해 보기 · 다음 시간" data-part="정리">
+  <p class="kicker">생각해 보기</p>
+  <h2>교실 활동 · 다음 시간</h2>
+  <div class="cols">
+    <div class="card"><h3>스마트폰 카메라 들여다보기</h3><p>얇은 스마트폰 카메라에도 렌즈가 5~7장 들어 있습니다. 렌즈를 한 장만 쓰지 않고 여러 장을 겹쳐 쓰는 까닭을 오늘 배운 두 가지 수차로 설명해 보세요.</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">칠판모드 목록으로 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 03 편광</h3><p>편광 선글라스는 왜 물 위의 눈부심을 줄일까요? 빛의 진동 방향과 액정 화면의 원리를 알아봅니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>여러 장의 렌즈를 조합해 구면 수차와 색수차를 함께 줄이고, 비구면 렌즈로 얇게 만든다는 점을 짚습니다.</p>
+  </aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>
