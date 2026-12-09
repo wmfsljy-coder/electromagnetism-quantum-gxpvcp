@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 터널 효과 (전자기와 양자 Ⅲ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .dtab { width: 100%; border-collapse: collapse; font-size: 28px; margin-top: 8px; }
+  .dtab th, .dtab td { border: 2px solid #ced4da; padding: 14px 16px; text-align: center; }
+  .dtab th { background: #e7f0ff; font-weight: 900; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="왼쪽에서 오는 파동이 장벽 안에서 점점 작아지지만 0이 되지 않고, 장벽 너머에 작은 파동으로 이어진다"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">전자기와 양자 · Ⅲ 양자와 미시 세계 · 03</p>
+    <h1>터널 효과</h1>
+    <p class="sub" data-step="1">넘을 수 없는 벽 너머에서 전자가 발견된다</p>
+  </div>
+  <aside class="script">
+    <p>지난 두 시간 동안 전자는 확률 파동으로 움직이고, 측정하면 한 상태로 정해진다는 것을 봤습니다.</p>
+    <p data-at="1">오늘은 이 확률 파동이 만드는 또 하나의 기묘한 현상, 벽을 ‘뚫지 않고’ 지나가는 터널 효과입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="에너지가 모자란 전자" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>벽을 넘을 에너지가 없는 전자, 벽 너머에서 발견될까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>공을 언덕으로 굴렸는데 꼭대기까지 오를 에너지가 모자라면, 공은 되돌아옵니다. 이번에는 <b>전자</b>를 아주 얇은 벽(두께 1 nm 정도) 쪽으로 보냅니다. 전자의 에너지도 벽을 넘기에는 <b>모자랍니다</b>.</p>
+      <p class="big mt">벽 너머에서 전자가 발견될까?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 절대 발견되지 않는다</div>
+        <div class="opt">㉡ 벽에 구멍이 있을 때만 발견된다</div>
+        <div class="opt">㉢ 가끔, 작은 확률로 발견된다</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>공의 경험으로는 ㉠이 당연합니다. ㉡을 고르는 학생도 많습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 답은 주지 않습니다. 전자는 공이 아니라 확률 파동이라는 것을 떠올리게만 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>퍼텐셜 장벽</b><span>입자를 가로막는 에너지의 벽</span></div>
+    <div class="card"><b>터널 효과</b><span>넘을 수 없는 장벽을 확률적으로 통과</span></div>
+    <div class="card"><b>확률</b><span>통과할지 말지는 확률로만 안다</span></div>
+    <div class="card"><b>주사 터널링 현미경</b><span>터널 전류로 원자를 보는 현미경</span></div>
+    <div class="card"><b>플래시 메모리</b><span>터널 효과로 전자를 넣고 빼는 저장 장치</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 퍼텐셜 장벽 -->
+<section class="slide" id="s-barrier" data-title="퍼텐셜 장벽" data-part="① 터널 효과">
+  <p class="kicker">① 터널 효과 · 고전 물리학으로 보면</p>
+  <h2>에너지가 모자라면 장벽 앞에서 되돌아온다</h2>
+  <svg id="brSvg" viewBox="0 0 1400 310" width="1400" height="310" aria-label="가로축은 위치, 세로축은 에너지. 가운데 높이 U인 퍼텐셜 장벽이 있고, 입자의 에너지 E는 U보다 낮아 입자가 장벽 앞에서 되돌아온다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">입자를 가로막는 장애물을 퍼텐셜 에너지로 나타낸 것 → <b class="blank" data-n="1" data-step="1">퍼텐셜 장벽</b></p>
+    <p class="cap" data-step="2">고전 물리학: 운동 에너지 &lt; 장벽 높이이면 장벽을 <b class="blank" data-n="2" data-step="2">통과할 수 없다</b></p>
+  </div>
+  <aside class="script">
+    <p>그래프의 가로축은 위치, 세로축은 에너지입니다. 가운데 솟은 부분이 입자를 가로막는 벽입니다.</p>
+    <p data-at="1">빈칸 1번, 퍼텐셜 장벽. 입자가 지나가려면 그 높이만큼의 퍼텐셜 에너지가 필요한 구역을 퍼텐셜 장벽이라고 합니다. 언덕, 전자를 붙잡는 전기적 인력, 금속 사이의 빈 공간이 모두 장벽이 될 수 있습니다.</p>
+    <p data-at="2">빈칸 2번, 통과할 수 없다. 고전 물리학에서는 입자의 운동 에너지가 장벽 높이보다 작으면 장벽을 넘지 못하고 되돌아옵니다. 공과 언덕이 그렇습니다.</p>
+  </aside>
+</section>
+
+<!-- 5 터널 효과 -->
+<section class="slide soft" id="s-tunnel" data-title="파동 함수로 보면" data-part="① 터널 효과">
+  <p class="kicker">① 터널 효과 · 전자의 파동 함수로 보면</p>
+  <h2>장벽 안에서 작아지지만, 0이 되지는 않는다</h2>
+  <svg id="wfSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="왼쪽에서 오는 전자의 파동 함수가 장벽 안에서 지수적으로 작아지고, 장벽을 지난 뒤 진폭이 작은 파동으로 이어진다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">장벽 안과 뒤에서 파동 함수의 진폭이 작아지지만 <b class="blank" data-n="3" data-step="1">0이 되지 않는다</b></p>
+    <p class="cap" data-step="2">고전적으로 넘을 수 없는 장벽을 양자가 확률적으로 통과 → <b class="blank" data-n="4" data-step="2">터널 효과</b></p>
+  </div>
+  <aside class="script">
+    <p>전자는 파동 함수로 나타냅니다. 진폭의 제곱이 그곳에서 전자를 발견할 확률이라는 것, 기억하지요?</p>
+    <p data-at="1">빈칸 3번, 0이 되지 않는다. 왼쪽에서 온 파동은 장벽 안으로 스며들면서 빠르게 작아집니다. 그런데 장벽이 얇으면 끝에 닿을 때까지 0이 되지 않고, 장벽 너머에 작은 파동으로 이어집니다.</p>
+    <p data-at="2">빈칸 4번, 터널 효과. 장벽 너머의 진폭이 0이 아니니 그곳에서 전자가 발견될 확률도 0이 아닙니다. 산을 넘지 않고 터널을 뚫고 지나간 것 같다고 해서 터널 효과라고 부릅니다. 도입의 답은 ㉢입니다.</p>
+  </aside>
+</section>
+
+<!-- 6 확률 -->
+<section class="slide" id="s-prob" data-title="구멍이 아니라 확률" data-part="① 터널 효과">
+  <p class="kicker">① 터널 효과 · 전자를 많이 보내면</p>
+  <h2>장벽은 그대로, 몇 개만 확률적으로 건너간다</h2>
+  <svg id="ctSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="전자 1000개를 장벽에 보내면 대부분은 되돌아오고 일부만 장벽 너머에서 발견된다. 장벽에는 구멍이 없다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">어느 전자가 통과할지는 모르고 통과할 <b class="blank" data-n="5" data-step="1">확률</b>만 정해져 있다</p>
+    <p class="cap" data-step="2">장벽에 구멍이 생긴 것이 아님 · 대부분의 전자는 <b class="blank" data-n="6" data-step="2">반사</b>되어 되돌아온다</p>
+  </div>
+  <aside class="script">
+    <p>같은 에너지의 전자를 장벽에 1000개 보낸다고 해 봅시다. 그림의 숫자는 예시이고, 실제 비율은 장벽에 따라 달라집니다.</p>
+    <p data-at="1">빈칸 5번, 확률. 어느 전자가 건너갈지는 미리 알 수 없습니다. 정해진 것은 통과할 확률뿐입니다. 이중 슬릿에서 전자 하나의 도착 위치를 예측할 수 없던 것과 같습니다.</p>
+    <p data-at="2">빈칸 6번, 반사. 대부분은 장벽에서 반사되어 되돌아옵니다. 그리고 장벽은 멀쩡합니다. 구멍이 뚫린 것이 아니라, 확률 파동의 일부가 장벽 너머까지 이어진 것입니다. ‘구멍이 있어서’는 대표적인 오개념입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 두께와 높이 -->
+<section class="slide soft" id="s-thick" data-title="통과 확률을 바꾸는 것" data-part="② 통과 확률">
+  <p class="kicker">② 통과 확률 · 장벽의 두께와 높이</p>
+  <h2>얇고 낮은 장벽일수록 잘 통과한다</h2>
+  <svg id="thSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="가로축은 장벽 두께, 세로축은 통과 확률. 두께가 두꺼워질수록 통과 확률이 급격히 줄고, 높은 장벽의 곡선이 낮은 장벽의 곡선보다 더 빨리 줄어든다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">장벽의 두께가 <b class="blank" data-n="7" data-step="1">얇을수록</b> 통과 확률이 크다 (두꺼우면 급격히 작아짐)</p>
+    <p class="cap" data-step="2">장벽의 높이가 <b class="blank" data-n="8" data-step="2">낮을수록</b> 통과 확률이 크다</p>
+  </div>
+  <aside class="script">
+    <p>모의실험에서 장벽의 두께와 높이를 바꿔 보면 통과 확률이 어떻게 변하는지 볼 수 있습니다.</p>
+    <p data-at="1">빈칸 7번, 얇을수록. 장벽 안에서 파동은 거리에 따라 일정한 비율로 계속 줄어듭니다. 그래서 두께가 조금만 늘어도 통과 확률은 몇 분의 1로 뚝뚝 떨어집니다. 그래프가 직선이 아니라 급하게 휘는 까닭입니다.</p>
+    <p data-at="2">빈칸 8번, 낮을수록. 장벽이 높을수록, 곧 입자의 에너지가 모자란 정도가 클수록 장벽 안에서 파동이 더 빨리 줄어듭니다. 높은 장벽의 곡선이 더 가파르게 떨어집니다.</p>
+  </aside>
+</section>
+
+<!-- 8 공은 왜 -->
+<section class="slide" id="s-mass" data-title="공은 왜 벽을 못 지나갈까" data-part="② 통과 확률">
+  <p class="kicker">② 통과 확률 · 입자의 질량</p>
+  <h2>공을 아주 많이 던지면 언젠가 벽을 통과할까?</h2>
+  <table class="dtab">
+    <tr><th></th><th>전자</th><th>테니스공</th></tr>
+    <tr><td>질량</td><td>9.1 × 10<sup>−31</sup> kg</td><td>0.06 kg</td></tr>
+    <tr><td>상대하는 장벽</td><td>원자 크기 (약 1 nm 이하)</td><td>벽 (수 cm)</td></tr>
+    <tr data-step="1"><td>통과 확률</td><td>실험으로 측정할 만큼 크다</td><td>사실상 0 · 우주의 나이 동안 던져도 볼 수 없음</td></tr>
+  </table>
+  <p class="cap mt2" data-step="2">입자의 <b class="blank" data-n="9" data-step="2">질량</b>이 작을수록 통과 확률이 크다 → 터널 효과는 미시 세계에서 두드러진다</p>
+  <aside class="script">
+    <p>그렇다면 공도 수없이 던지면 한 번쯤 벽을 통과할까요?</p>
+    <p data-at="1">이론적으로 확률이 정확히 0은 아닙니다. 하지만 너무 작아서 우주의 나이 동안 매초 던져도 볼 수 없는 수준입니다. ‘많이 던지면 보인다’는 오개념입니다.</p>
+    <p data-at="2">빈칸 9번, 질량. 질량이 큰 입자일수록 장벽 안에서 파동이 훨씬 빨리 줄어듭니다. 게다가 공이 상대하는 벽은 원자보다 엄청나게 두껍습니다. 그래서 터널 효과는 전자, 양성자, 알파 입자 같은 미시 세계에서만 눈에 띕니다.</p>
+  </aside>
+</section>
+
+<!-- 9 자연 현상 -->
+<section class="slide soft" id="s-nature" data-title="자연 속 터널 효과" data-part="③ 현상과 기술">
+  <p class="kicker">③ 현상과 기술 · 원자핵과 별 속에서</p>
+  <h2>원자핵이 붕괴하고, 태양이 빛나는 것도 터널 효과</h2>
+  <svg id="nuSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="왼쪽: 우라늄 원자핵 안의 알파 입자가 높은 장벽을 터널 효과로 빠져나온다. 오른쪽: 태양 속 두 양성자가 전기적 반발의 장벽을 터널 효과로 넘어 핵융합한다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">원자핵 장벽에 갇힌 알파 입자가 빠져나옴 → <b class="blank" data-n="10" data-step="1">알파 붕괴</b></p>
+    <p class="cap" data-step="2">양성자 사이 반발의 장벽을 작은 확률로 통과 → 태양의 <b class="blank" data-n="11" data-step="2">핵융합</b></p>
+  </div>
+  <aside class="script">
+    <p>터널 효과는 실험실 밖, 자연에서도 일어납니다.</p>
+    <p data-at="1">빈칸 10번, 알파 붕괴. 우라늄 원자핵 안의 알파 입자, 곧 양성자 2개와 중성자 2개 덩어리는 핵력에 붙잡혀 매우 높은 장벽 안에 갇혀 있습니다. 넘을 에너지가 없는데도 터널 효과로 빠져나옵니다. 이것이 알파 붕괴입니다.</p>
+    <p data-at="2">빈칸 11번, 핵융합. 태양 중심의 온도로는 양성자끼리의 전기적 반발을 이겨 내기에 에너지가 모자랍니다. 그래도 작은 확률로 터널 효과가 일어나 양성자가 융합합니다. 양성자가 엄청나게 많아서 그 작은 확률로도 태양이 빛납니다. 이 이야기는 05차시 별빛에서 다시 봅니다.</p>
+  </aside>
+</section>
+
+<!-- 10 주사 터널링 현미경 -->
+<section class="slide" id="s-stm" data-title="주사 터널링 현미경" data-part="③ 현상과 기술">
+  <p class="kicker">③ 현상과 기술 · 원자를 보는 현미경</p>
+  <h2>닿지 않은 바늘과 표면 사이로 전자가 건너간다</h2>
+  <svg id="stSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="뾰족한 탐침이 시료 표면 원자들 위를 닿지 않고 훑는다. 그 사이 빈 공간이 장벽이 되고, 전자가 터널 효과로 건너가 흐르는 전류의 변화로 표면의 원자 모양을 그린다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">탐침과 시료 사이 빈 공간을 장벽 삼아 원자를 보는 현미경 → <b class="blank" data-n="12" data-step="1">주사 터널링 현미경</b> (STM)</p>
+    <p class="cap" data-step="2">거리가 가까울수록 터널 <b class="blank" data-n="13" data-step="2">전류</b>가 크다 → 그 변화로 원자 하나하나를 구별</p>
+  </div>
+  <aside class="script">
+    <p>원자 하나하나를 볼 수 있는 현미경이 있습니다. 빛 대신 터널 효과를 씁니다.</p>
+    <p data-at="1">빈칸 12번, 주사 터널링 현미경. 끝이 원자 하나만큼 뾰족한 탐침을 표면에 닿지 않게 아주 가까이 댑니다. 그 사이 빈 공간이 퍼텐셜 장벽입니다. 약한 전압을 걸면 전자가 터널 효과로 빈 공간을 건너갑니다.</p>
+    <p data-at="2">빈칸 13번, 전류. 장벽이 얇을수록 통과 확률이 크다고 했지요. 탐침이 원자 바로 위에 오면 거리가 가까워져 터널 전류가 커지고, 원자 사이에서는 작아집니다. 거리가 0.1 nm만 달라져도 전류가 몇 배씩 변할 만큼 민감합니다. 이렇게 표면을 훑으며 전류 변화로 원자 지도를 그립니다. 일산화 탄소 분자를 하나씩 옮겨 만든 영화 ‘소년과 원자’도 이 장비로 만들었습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 플래시 메모리 -->
+<section class="slide soft" id="s-flash" data-title="플래시 메모리와 반도체" data-part="③ 현상과 기술">
+  <p class="kicker">③ 현상과 기술 · 손안의 터널 효과</p>
+  <h2>USB와 휴대 전화의 저장 장치도 터널 효과로 쓴다</h2>
+  <div class="cols" style="grid-template-columns:620px 1fr;gap:40px;align-items:start">
+    <svg id="flSvg" viewBox="0 0 620 380" width="620" height="380" aria-label="플래시 메모리 한 칸의 단면. 아래 기판과 전자를 가두는 층 사이에 아주 얇은 절연막이 있고, 전자가 이 절연막을 터널 효과로 건너 들어가거나 나온다"></svg>
+    <div class="lines">
+      <p data-step="1">아주 얇은 절연막 너머의 층에 전자를 터널 효과로 넣고 빼서 0과 1을 저장 → <b class="blank" data-n="14" data-step="1">플래시 메모리</b></p>
+      <p data-step="2">전원이 꺼져도 갇힌 전자가 그대로 → 저장한 내용이 남는다 (USB, SSD, 휴대 전화)</p>
+      <p data-step="3">걱정거리: 반도체 회로가 nm 수준으로 얇아지자 전자가 길을 벗어나 새어 나감 → 전력 소모·열 증가</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>여러분 주머니 속에도 터널 효과가 있습니다.</p>
+    <p data-at="1">빈칸 14번, 플래시 메모리. 메모리 한 칸에는 전자를 가둬 두는 층이 있고, 그 아래에 아주 얇은 절연막이 있습니다. 전압을 세게 걸면 전자가 이 절연막을 터널 효과로 건너 들어가거나 빠져나옵니다. 전자가 갇혀 있는지 아닌지로 0과 1을 구별합니다.</p>
+    <p data-at="2">전원을 꺼도 전자는 절연막에 막혀 그대로 남습니다. 그래서 USB에 저장한 파일이 사라지지 않습니다.</p>
+    <p data-at="3">반대로 문제도 됩니다. 반도체 회로를 nm 수준까지 작고 얇게 만들자, 전자가 원치 않는 곳으로 터널 효과로 새어 나가 전력을 낭비하고 열을 냅니다. 이를 막는 소재와 설계가 활발히 연구되고 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 터널 효과의 까닭" data-part="③ 현상과 기술">
+  <p class="kicker">확인</p>
+  <h2>전자가 장벽을 통과할 수 있는 까닭은?</h2>
+  <div class="card">
+    <p class="q">옳은 것은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 장벽에 눈에 보이지 않는 작은 구멍이 있기 때문이다</div>
+      <div class="opt right" data-step="1">㉡ 전자의 파동 함수가 장벽 너머에서도 0이 되지 않기 때문이다</div>
+      <div class="opt wrong" data-step="1">㉢ 전자가 장벽에 부딪쳐 장벽을 조금씩 부수기 때문이다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉡입니다. 장벽은 멀쩡하고 구멍도 없습니다. 파동 함수의 진폭이 장벽 너머까지 이어져 그곳에서 발견될 확률이 0이 아닌 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>넘지 않고 건너간다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>퍼텐셜 장벽</b>: 고전적으로는 에너지가 모자라면 통과할 수 없는 벽</li>
+    <li data-k="2" data-step="2"><b>터널 효과</b>: 파동 함수가 장벽 너머에서도 0이 아니어서 <b>확률</b>적으로 통과</li>
+    <li data-k="3" data-step="3">장벽이 얇을수록·낮을수록, 입자의 질량이 작을수록 통과 확률이 크다</li>
+    <li data-k="4" data-step="4">알파 붕괴·태양의 핵융합 · <b>주사 터널링 현미경</b> · <b>플래시 메모리</b></li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 도입의 질문을 다시 골라 보게 합니다. 답은 ㉢이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 높이가 같고 두께가 1 nm인 장벽 A와 2 nm인 장벽 B 중 전자가 더 잘 통과하는 것은?</p>
+      <div class="opts">
+        <div class="opt right" data-step="1">㉠ A</div>
+        <div class="opt wrong" data-step="1">㉡ B</div>
+        <div class="opt wrong" data-step="1">㉢ 둘이 같다</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 주사 터널링 현미경의 탐침이 원자 바로 위로 가까워지면 터널 전류는?</p>
+      <div class="opts">
+        <div class="opt right" data-step="2">㉠ 커진다</div>
+        <div class="opt wrong" data-step="2">㉡ 작아진다</div>
+        <div class="opt wrong" data-step="2">㉢ 0이 된다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉠. 높이가 같으면 얇은 장벽의 통과 확률이 훨씬 큽니다. 두께가 2배라고 확률이 절반이 되는 정도가 아니라 훨씬 더 많이 줄어듭니다.</p>
+    <p data-at="2">2번은 ㉠. 탐침과 원자 사이의 빈 공간, 곧 장벽이 얇아지므로 터널 전류가 커집니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 다음 시간" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>모의실험으로 장벽을 바꿔 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>터널 효과 모의실험</h3><p>스마트 기기에서 터널 효과 모의실험을 열고 장벽의 높이와 두께, 전자의 에너지를 하나씩 바꾸며 파동 함수와 발견 확률의 변화를 기록하세요. 모둠별로 터널 효과가 쓰이는 현상과 기술을 하나 골라 발표하세요. 생각해 볼 질문: 전자 대신 양성자를 보내면?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>다음 시간 · 04 불확정성 원리와 현대의 원자 모형</h3><p>전자의 위치와 운동량을 동시에 정확히 알 수 없다는 불확정성 원리, 그리고 궤도 대신 확률 구름으로 그리는 원자를 봅니다.</p></div>
+  </div>
+  <aside class="script"><p>양성자는 전자보다 약 1840배 무거워 같은 장벽에서 파동이 훨씬 빨리 줄어듭니다. 그래서 통과 확률이 크게 작아집니다. 모의실험에 질량 설정이 있으면 직접 확인하게 합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  function L(x1, y1, x2, y2, col, w, extra) { return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + col + "' stroke-width='" + (w || 3) + "'" + (extra || "") + "/>"; }
+  function P(d, col, w, extra) { return "<path d='" + d + "' stroke='" + col + "' stroke-width='" + (w || 4) + "' fill='none'" + (extra || "") + "/>"; }
+  /* 장벽을 지나는 파동 함수: 왼쪽 a~b0, 장벽 b0~b1, 오른쪽 b1~c, 기준선 y0, 진폭 A, 파장 lam, 감쇠 길이 dl */
+  function tunnelWave(a, b0, b1, c, y0, A, lam, dl) {
+    var d = "", x, v0 = 0.8, phi = Math.PI - Math.asin(v0), vEnd;
+    for (x = a; x <= b0; x += 3) d += (x === a ? "M" : " L") + x + " " + (y0 - A * Math.sin(2 * Math.PI * (x - b0) / lam + phi)).toFixed(1);
+    var din = "";
+    for (x = b0; x <= b1; x += 3) din += (x === b0 ? "M" : " L") + x + " " + (y0 - A * v0 * Math.exp(-(x - b0) / dl)).toFixed(1);
+    vEnd = v0 * Math.exp(-(b1 - b0) / dl);
+    var dout = "";
+    for (x = b1; x <= c; x += 3) dout += (x === b1 ? "M" : " L") + x + " " + (y0 - A * vEnd * Math.cos(2 * Math.PI * (x - b1) / lam)).toFixed(1);
+    return { left: d, inside: din, right: dout, ratio: vEnd / 1 };
+  }
+
+  /* 표지 */
+  (function () {
+    var w = tunnelWave(80, 640, 900, 1520, 250, 130, 170, 140), h = "";
+    h += "<rect x='640' y='60' width='260' height='380' fill='rgba(255,255,255,0.10)' stroke='#868e96' stroke-width='3'/>" + T(770, 470, "장벽", 26, "#adb5bd", "middle");
+    h += L(80, 250, 1520, 250, "#495057", 2);
+    h += P(w.left, "#74c0fc", 5) + P(w.inside, "#74c0fc", 5);
+    h += "<g data-step='1'>" + P(w.right, "#ffd43b", 5) + "</g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 퍼텐셜 장벽 */
+  (function () {
+    var h = "<defs>" + mk("br-a", "#495057") + mk("br-r", "#e03131") + "</defs>", y0 = 260;
+    h += L(100, y0, 1300, y0, "#495057", 3, " marker-end='url(#br-a)'") + T(1300, y0 + 34, "위치", 20, "#495057", "end");
+    h += L(100, y0, 100, 30, "#495057", 3, " marker-end='url(#br-a)'") + T(112, 40, "에너지", 20, "#495057");
+    h += "<rect x='620' y='70' width='220' height='" + (y0 - 70) + "' fill='#ced4da' stroke='#868e96' stroke-width='3'/>" + T(730, 110, "퍼텐셜 장벽", 22, "#343a40", "middle") + T(730, 140, "높이 U", 20, "#495057", "middle");
+    h += L(100, 160, 1300, 160, "#1c7ed6", 3, " stroke-dasharray='10 8'") + T(1300, 150, "입자의 에너지 E (< U)", 21, "#1c7ed6", "end");
+    h += "<circle cx='300' cy='160' r='20' fill='#1c7ed6'/>" + L(330, 150, 470, 150, "#1c7ed6", 4, " marker-end='url(#br-a)'");
+    h += "<g data-step='2'>" + P("M590 175 Q560 215 470 215", "#e03131", 4, " marker-end='url(#br-r)'") + T(450, 222, "되돌아옴", 22, "#e03131", "end") + T(1070, 225, "장벽 너머: 고전적으로는 갈 수 없음", 21, "#868e96", "middle") + "</g>";
+    $("brSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 파동 함수 */
+  (function () {
+    var w = tunnelWave(100, 620, 820, 1300, 150, 100, 130, 150), h = "";
+    h += "<rect x='620' y='30' width='200' height='240' fill='#e9ecef' stroke='#868e96' stroke-width='3'/>" + T(720, 290, "퍼텐셜 장벽", 21, "#495057", "middle");
+    h += L(100, 150, 1300, 150, "#adb5bd", 2) + T(90, 158, "ψ", 26, "#1c7ed6", "end");
+    h += P(w.left, "#1c7ed6", 4) + T(360, 30, "들어오는 전자의 파동", 21, "#1c7ed6", "middle");
+    h += "<g data-step='1'>" + P(w.inside, "#7048e8", 5) + T(720, 22, "점점 작아짐", 21, "#7048e8", "middle") + "</g>";
+    h += "<g data-step='1'>" + P(w.right, "#e8590c", 4) + T(1060, 90, "장벽 너머: 진폭은 작지만 0이 아님", 21, "#e8590c", "middle") + L(1060, 100, 1060, 128, "#e8590c", 2, " stroke-dasharray='4 4'") + "</g>";
+    $("wfSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 1000개 중 몇 개 */
+  (function () {
+    var h = "<defs>" + mk("ct-a", "#495057") + "</defs>", R = 777, i;
+    function rnd() { R = (Math.imul(R, 1664525) + 1013904223) >>> 0; return R / 4294967296; }
+    h += "<rect x='640' y='30' width='120' height='230' fill='#e9ecef' stroke='#868e96' stroke-width='3'/>" + T(700, 288, "장벽 (구멍 없음)", 20, "#495057", "middle");
+    h += T(150, 26, "전자 1000개를 보냄", 21, "#343a40");
+    h += L(160, 145, 600, 145, "#495057", 3, " marker-end='url(#ct-a)'");
+    h += "<g data-step='2'>";
+    for (i = 0; i < 160; i++) h += "<circle cx='" + (120 + rnd() * 480).toFixed(1) + "' cy='" + (50 + rnd() * 200).toFixed(1) + "' r='5' fill='#1c7ed6' opacity='0.7'/>";
+    h += "<rect x='230' y='118' width='300' height='54' rx='10' fill='#fff' opacity='0.92'/>" + T(380, 154, "반사 약 990개", 26, "#1c7ed6", "middle") + "</g>";
+    h += "<g data-step='1'>";
+    for (i = 0; i < 10; i++) h += "<circle cx='" + (840 + rnd() * 460).toFixed(1) + "' cy='" + (60 + rnd() * 190).toFixed(1) + "' r='9' fill='#e8590c'/>";
+    h += T(1070, 26, "장벽 너머에서 발견 약 10개", 21, "#e8590c", "middle") + "</g>";
+    h += T(1380, 290, "(숫자는 예시)", 19, "#868e96", "end");
+    $("ctSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 두께에 따른 통과 확률 */
+  (function () {
+    var h = "<defs>" + mk("th-a", "#495057") + "</defs>", x0 = 200, y0 = 270, W = 1000, H = 230, d1 = "", d2 = "", t;
+    h += L(x0, y0, x0 + W + 30, y0, "#495057", 3, " marker-end='url(#th-a)'") + T(x0 + W + 30, y0 + 36, "장벽 두께 (얇다 → 두껍다)", 21, "#495057", "end");
+    h += L(x0, y0, x0, y0 - H - 20, "#495057", 3, " marker-end='url(#th-a)'") + T(x0 - 12, y0 - H - 4, "통과 확률", 21, "#495057", "end");
+    for (t = 0; t <= 1.0001; t += 0.01) { d1 += (t ? " L" : "M") + (x0 + t * W).toFixed(1) + " " + (y0 - H * Math.exp(-3.2 * t)).toFixed(1); d2 += (t ? " L" : "M") + (x0 + t * W).toFixed(1) + " " + (y0 - H * Math.exp(-7 * t)).toFixed(1); }
+    h += "<g data-step='1'>" + P(d1, "#1c7ed6", 5) + T(x0 + 0.42 * W, y0 - H * Math.exp(-3.2 * 0.42) - 14, "낮은 장벽", 22, "#1c7ed6") + "</g>";
+    h += "<g data-step='2'>" + P(d2, "#e8590c", 5) + T(x0 + 14, y0 - 16, "높은 장벽", 22, "#e8590c") + "</g>";
+    $("thSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 알파 붕괴와 핵융합 */
+  (function () {
+    var h = "<defs>" + mk("nu-a", "#2f9e44") + mk("nu-r", "#e03131") + "</defs>", d = "", r;
+    /* 왼쪽: 원자핵 퍼텐셜 */
+    var x0 = 80, y0 = 270, R0 = 150;
+    h += L(x0, y0, 640, y0, "#495057", 2) + T(640, y0 + 30, "핵에서의 거리", 19, "#495057", "end");
+    d = "M" + x0 + " 290 L" + (x0 + R0) + " 290 L" + (x0 + R0) + " 50";
+    for (r = R0; r <= 600; r += 5) d += " L" + (x0 + r) + " " + (y0 - 220 * R0 / r).toFixed(1);
+    h += P(d, "#495057", 4) + T(x0 + 75, 310, "원자핵 안", 19, "#495057", "middle");
+    h += L(x0, 170, 630, 170, "#2f9e44", 3, " stroke-dasharray='8 6'") + T(632, 158, "알파 입자의 에너지", 19, "#2f9e44", "end");
+    h += "<circle cx='" + (x0 + 70) + "' cy='170' r='20' fill='#ffd43b' stroke='#e67700' stroke-width='3'/>" + T(x0 + 70, 177, "α", 21, "#e67700", "middle");
+    h += T(330, 30, "우라늄 원자핵의 장벽", 22, "#343a40", "middle");
+    h += "<g data-step='1'>" + L(x0 + 100, 170, x0 + R0 * 220 / 100 + 50, 170, "#2f9e44", 4, " marker-end='url(#nu-a)'") + T(x0 + R0 + 90, 205, "터널 효과로 탈출", 20, "#2f9e44", "middle") + "</g>";
+    h += L(700, 20, 700, 310, "#dee2e6", 2);
+    /* 오른쪽: 양성자 핵융합 */
+    h += T(1050, 30, "태양 속 두 양성자", 22, "#343a40", "middle");
+    h += "<circle cx='860' cy='140' r='34' fill='#ffe3e3' stroke='#e03131' stroke-width='4'/>" + T(860, 150, "+", 30, "#e03131", "middle");
+    h += "<circle cx='1240' cy='140' r='34' fill='#ffe3e3' stroke='#e03131' stroke-width='4'/>" + T(1240, 150, "+", 30, "#e03131", "middle");
+    h += L(905, 140, 975, 140, "#e03131", 4, " marker-end='url(#nu-r)'") + L(1195, 140, 1125, 140, "#e03131", 4, " marker-end='url(#nu-r)'") + T(1050, 125, "전기적 반발 = 장벽", 20, "#e03131", "middle");
+    h += T(1050, 215, "태양 중심의 온도로는 넘기에 에너지가 모자람", 19, "#495057", "middle");
+    h += "<g data-step='2'><circle cx='1030' cy='270' r='26' fill='#ffe3e3' stroke='#e03131' stroke-width='4'/><circle cx='1070' cy='270' r='26' fill='#e7f5ff' stroke='#1c7ed6' stroke-width='4'/>" + T(1180, 278, "작은 확률로 융합", 21, "#2f9e44") + "</g>";
+    $("nuSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: STM */
+  (function () {
+    var h = "<defs>" + mk("st-a", "#e8590c") + "</defs>", i, tipX = 520, base = 250, d = "";
+    for (i = 0; i < 12; i++) h += "<circle cx='" + (140 + i * 76) + "' cy='" + base + "' r='36' fill='#e7f5ff' stroke='#1c7ed6' stroke-width='3'/>";
+    h += T(560, 312, "시료 표면의 원자", 20, "#1c7ed6", "middle");
+    var ty = base - 36 - 46;
+    h += "<path d='M" + (tipX - 70) + " 20 L" + (tipX + 70) + " 20 L" + tipX + " " + ty + " Z' fill='#868e96' stroke='#495057' stroke-width='3'/>" + T(tipX + 90, 50, "탐침", 22, "#495057");
+    h += "<rect x='" + (tipX - 2) + "' y='" + ty + "' width='4' height='46' fill='none'/>";
+    h += "<g data-step='1'>" + L(tipX, ty + 4, tipX, base - 40, "#e8590c", 3, " stroke-dasharray='4 4' marker-end='url(#st-a)'") + T(tipX - 20, ty + 34, "빈 공간 = 장벽", 20, "#e8590c", "end") + T(tipX + 20, ty + 34, "전자가 터널 효과로 건넘", 20, "#e8590c") + "</g>";
+    h += "<g data-step='2'>";
+    for (var x = 120; x <= 1000; x += 4) { var ph = Math.cos(2 * Math.PI * (x - 140) / 76); d += (x === 120 ? "M" : " L") + (1060 + (x - 120) * 0.3).toFixed(1) + " " + (230 - 60 * Math.pow((ph + 1) / 2, 3)).toFixed(1); }
+    h += "<rect x='1040' y='130' width='310' height='130' rx='10' fill='#fff' stroke='#adb5bd' stroke-width='2'/>" + P(d, "#e8590c", 3) + T(1195, 120, "훑으며 잰 터널 전류", 20, "#e8590c", "middle") + T(1195, 285, "원자 위: 큼 · 원자 사이: 작음", 19, "#495057", "middle") + "</g>";
+    $("stSvg").innerHTML = h;
+  })();
+
+  /* 장면 11: 플래시 메모리 단면 */
+  (function () {
+    var h = "<defs>" + mk("fl-a", "#e8590c") + "</defs>", i;
+    h += "<rect x='160' y='30' width='300' height='56' rx='6' fill='#ced4da' stroke='#495057' stroke-width='3'/>" + T(310, 66, "제어 게이트", 21, "#343a40", "middle");
+    h += "<rect x='160' y='86' width='300' height='36' fill='#fff9db' stroke='#adb5bd' stroke-width='2'/>" + T(310, 111, "두꺼운 절연막", 19, "#868e96", "middle");
+    h += "<rect x='160' y='122' width='300' height='70' fill='#d0ebff' stroke='#1c7ed6' stroke-width='3'/>" + T(310, 150, "전자를 가두는 층", 20, "#1864ab", "middle");
+    for (i = 0; i < 6; i++) h += "<circle cx='" + (205 + i * 42) + "' cy='175' r='9' fill='#1c7ed6'/>" + T(205 + i * 42, 181, "−", 18, "#fff", "middle");
+    h += "<rect x='160' y='192' width='300' height='16' fill='#ffd8a8' stroke='#e8590c' stroke-width='2'/>";
+    h += "<rect x='40' y='208' width='540' height='110' fill='#e9ecef' stroke='#868e96' stroke-width='3'/>" + T(310, 300, "기판 (반도체)", 21, "#495057", "middle") + L(470, 222, 462, 202, "#e8590c", 2) + T(490, 242, "아주 얇은 절연막", 20, "#e8590c", "middle");
+    h += "<g data-step='1'>";
+    for (i = 0; i < 3; i++) h += "<circle cx='" + (230 + i * 80) + "' cy='250' r='9' fill='#1c7ed6'/>" + L(230 + i * 80, 238, 230 + i * 80, 196, "#e8590c", 3, " marker-end='url(#fl-a)'");
+    h += T(310, 350, "전압을 걸면 전자가 얇은 막을 터널 효과로 건넌다", 19, "#e8590c", "middle") + "</g>";
+    $("flSvg").innerHTML = h;
+  })();
+})();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>

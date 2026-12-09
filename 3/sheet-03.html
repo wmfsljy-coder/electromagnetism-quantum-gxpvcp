@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개념정리 학습지 · 터널 효과 (전자기와 양자 Ⅲ 03)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<style>
+  /* 개념정리 학습지 — 칠판 강의 화면(board-03.html)의 빈칸 번호와 1:1. 주소 끝 ?key=1 이면 교사용 정답이 보인다. */
+  @import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800;900&display=swap');
+  @page { size: A4; margin: 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf2; font-family: "Gothic A1", "Malgun Gothic", sans-serif; color: #161b28; }
+  .paper { width: 210mm; min-height: 297mm; margin: 18px auto; background: #fff; padding: 13mm 14mm; box-shadow: 0 4px 24px rgba(0,0,0,.12); }
+  .tools { width: 210mm; margin: 18px auto 0; display: flex; gap: 10px; justify-content: flex-end; font-size: 14px; }
+  .tools a, .tools button { font: inherit; font-weight: 800; padding: 8px 14px; border-radius: 10px; border: 2px solid #c9d1dd; background: #fff; color: #161b28; text-decoration: none; cursor: pointer; }
+  .tools button.main { background: #1462d8; border-color: #1462d8; color: #fff; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #161b28; padding-bottom: 8px; margin-bottom: 12px; }
+  header .k { font-size: 11.5px; font-weight: 800; color: #5f6b80; }
+  header h1 { font-size: 22px; font-weight: 900; margin: 2px 0 0; letter-spacing: -.03em; }
+  header .who { display: flex; gap: 8px; font-size: 12px; font-weight: 800; }
+  header .who span { border: 1.5px solid #9aa4b5; border-radius: 6px; padding: 6px 10px; min-width: 92px; }
+  .key-mark { display: none; color: #d9302c; font-weight: 900; font-size: 12px; }
+  .key .key-mark { display: inline; }
+  .guide { font-size: 11.5px; color: #5f6b80; margin: 0 0 10px; }
+  h2 { font-size: 15.5px; font-weight: 900; margin: 11px 0 5px; padding: 4px 10px; background: #eef2f8; border-left: 5px solid #1462d8; border-radius: 4px; }
+  p, li { font-size: 13.5px; line-height: 1.88; margin: 0; }
+  ul { margin: 0; padding-left: 18px; }
+  .blank { position: relative; display: inline-block; min-width: 4.4em; padding: 0 1.1em 0 1.7em; margin: 0 2px; border-bottom: 1.6px solid #161b28; color: transparent; line-height: 1.5; text-align: center; font-weight: 800; }
+  .blank::before { content: attr(data-n); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; border-radius: 50%; background: #1462d8; color: #fff; font-size: 9.5px; font-weight: 900; line-height: 15px; text-align: center; }
+  .key .blank { color: #d9302c; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin: 4px 0 2px; }
+  td, th { border: 1px solid #c9d1dd; padding: 4px 8px; text-align: left; line-height: 1.6; }
+  th { background: #f4f6fa; font-weight: 800; }
+  .formula { font-weight: 800; background: #f8fafc; border: 1px dashed #c9d1dd; border-radius: 6px; padding: 2px 10px; display: inline-block; }
+  .q { margin-top: 6px; }
+  .q p { line-height: 1.7; }
+  .q .ans { display: none; color: #d9302c; font-weight: 900; }
+  .key .q .ans { display: inline; }
+  .write { border: 1.5px solid #9aa4b5; border-radius: 8px; height: 54px; margin-top: 4px; }
+  .foot { margin-top: 10px; font-size: 10.5px; color: #8a94a6; display: flex; justify-content: space-between; }
+  @media print {
+    body { background: #fff; }
+    .tools { display: none; }
+    .paper { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; }
+  }
+/* 한 쪽 맞춤 */ @media print { p, li { line-height: 1.62 !important; } h2 { margin-top: 8px !important; margin-bottom: 3px !important; } td, th { padding: 3px 7px !important; line-height: 1.45 !important; } textarea, .write, .box { min-height: 44px !important; height: 44px !important; } }
+</style>
+</head>
+<body>
+<div class="tools">
+  <a href="board-03.html">칠판 강의 화면</a>
+  <a id="keyLink" href="?key=1" hidden>교사용 정답 보기</a>
+  <button class="main" onclick="window.print()">인쇄하기</button>
+</div>
+<div class="paper">
+  <header>
+    <div>
+      <div class="k">전자기와 양자 · Ⅲ 양자와 미시 세계 · 03 &nbsp;<span class="key-mark">[교사용 정답]</span></div>
+      <h1>개념정리 학습지 · 터널 효과</h1>
+    </div>
+    <div class="who"><span>학번</span><span>이름</span></div>
+  </header>
+  <p class="guide">칠판 화면에 번호가 열리면 같은 번호 빈칸에 받아 적으세요. (빈칸 1~14)</p>
+
+  <h2>① 터널 효과</h2>
+  <ul>
+    <li>입자를 가로막는 장애물을 퍼텐셜 에너지로 나타낸 것 → <b class="blank" data-n="1">퍼텐셜 장벽</b></li>
+    <li>고전 물리학: 운동 에너지 &lt; 장벽 높이이면 장벽을 <b class="blank" data-n="2">통과할 수 없다</b> (되돌아옴)</li>
+    <li>전자의 파동 함수는 장벽 안과 뒤에서 진폭이 작아지지만 <b class="blank" data-n="3">0이 되지 않는다</b> → 확률적으로 통과: <b class="blank" data-n="4">터널 효과</b></li>
+    <li>어느 전자가 통과할지는 모르고 통과할 <b class="blank" data-n="5">확률</b>만 정해짐 · 장벽에 구멍은 없음, 대부분은 <b class="blank" data-n="6">반사</b>되어 되돌아옴</li>
+  </ul>
+
+  <h2>② 통과 확률</h2>
+  <ul>
+    <li>장벽의 두께가 <b class="blank" data-n="7">얇을수록</b>, 높이가 <b class="blank" data-n="8">낮을수록</b> 통과 확률이 크다 (두께가 늘면 급격히 작아짐)</li>
+    <li>입자의 <b class="blank" data-n="9">질량</b>이 작을수록 통과 확률이 크다 → 테니스공이 벽을 통과할 확률은 사실상 0</li>
+  </ul>
+
+  <h2>③ 현상과 기술</h2>
+  <ul>
+    <li>원자핵 장벽에 갇힌 알파 입자가 빠져나옴 → <b class="blank" data-n="10">알파 붕괴</b> · 양성자 사이 반발의 장벽을 작은 확률로 통과 → 태양의 <b class="blank" data-n="11">핵융합</b></li>
+    <li>탐침과 시료 사이 빈 공간을 장벽 삼아 원자를 보는 현미경 → <b class="blank" data-n="12">주사 터널링 현미경</b> · 거리가 가까울수록 터널 <b class="blank" data-n="13">전류</b>가 크다</li>
+    <li>얇은 절연막 너머 층에 전자를 터널 효과로 넣고 빼서 저장 → <b class="blank" data-n="14">플래시 메모리</b> · 너무 얇은 회로에서는 전자가 새어 나가 열 발생</li>
+  </ul>
+
+  <h2>문제로 확인하기</h2>
+  <div class="q">
+    <p>1. 높이가 같고 두께 1 nm인 장벽 A, 2 nm인 장벽 B 중 전자가 더 잘 통과하는 것은? <span class="ans">→ ㉠</span> &nbsp; ㉠ A &nbsp; ㉡ B &nbsp; ㉢ 둘이 같다</p>
+    <p>2. STM 탐침이 원자 바로 위로 가까워지면 터널 전류는? <span class="ans">→ ㉠</span> &nbsp; ㉠ 커진다 &nbsp; ㉡ 작아진다 &nbsp; ㉢ 0이 된다</p>
+  </div>
+  <h2>한 문장 정리</h2>
+  <p>에너지가 모자란 전자가 장벽 너머에서 발견될 수 있는 까닭을 ‘파동 함수’, ‘확률’을 넣어 한 문장으로 쓰세요.</p>
+  <div class="write"></div>
+  <div class="foot"><span>칠판 강의 화면: board-03.html · 전자기와 양자 Ⅲ 03 터널 효과</span><span>과학 수업 도구</span></div>
+</div>
+<script>
+  if (new URLSearchParams(location.search).get("key") === "1") {
+    document.body.classList.add("key");
+    var a = document.getElementById("keyLink"); a.textContent = "학생용으로 보기"; a.href = "?"; a.hidden = false;
+  }
+</script>
+</body>
+</html>
