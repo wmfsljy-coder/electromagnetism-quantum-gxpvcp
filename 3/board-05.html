@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>칠판 강의 · 별빛의 생성과 스펙트럼 분석 (전자기와 양자 Ⅲ 05)</title>
+<link rel="icon" href="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/hub-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/board.css">
+<style>
+  .sumlist { list-style: none; padding: 0; margin: 0; }
+  .sumlist li { position: relative; padding: 16px 24px 16px 84px; margin-bottom: 14px; background: #fff; border-radius: 20px; font-size: 29px; }
+  .sumlist li::before { content: attr(data-k); position: absolute; left: 24px; top: 16px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 900; font-size: 24px; text-align: center; line-height: 44px; }
+  .q { font-size: 31px !important; font-weight: 800; margin-bottom: 14px !important; }
+  #s-quiz .opt, #s-check .opt { font-size: 26px; padding: 14px 22px; }
+  #s-hook .opt { font-size: 25px; padding: 12px 20px; }
+  .cap { font-size: 27px; font-weight: 800; margin: 10px 0 0; }
+  .lines p { font-size: 28px; margin: 0 0 16px; line-height: 1.45; }
+  .fml { display: inline-block; white-space: nowrap; font-size: 30px; font-weight: 900; background: #fff; border: 3px dashed #9aa4b5; border-radius: 16px; padding: 10px 22px; }
+</style>
+</head>
+<body>
+<div class="deck"><div class="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark cover" id="s-cover" data-title="표지">
+  <div class="art">
+    <svg id="cvSvg" viewBox="0 0 1600 520" aria-label="빛나는 태양과, 무지개색 띠 사이사이에 검은 선이 있는 태양 빛의 스펙트럼"></svg>
+  </div>
+  <div class="ttl">
+    <p class="kicker">전자기와 양자 · Ⅲ 양자와 미시 세계 · 05</p>
+    <h1>별빛의 생성과 스펙트럼 분석</h1>
+    <p class="sub" data-step="1">가 보지 않고도 별이 무엇으로 되어 있는지 안다</p>
+  </div>
+  <aside class="script">
+    <p>Ⅲ 단원의 마지막 시간입니다. 지금까지 본 양자 세계의 규칙이 하늘의 별에서 어떻게 드러나는지 봅니다.</p>
+    <p data-at="1">별빛이 어떻게 만들어지는지, 그리고 별빛 속 검은 선으로 별의 재료를 알아내는 방법입니다.</p>
+  </aside>
+</section>
+
+<!-- 2 도입 -->
+<section class="slide soft" id="s-hook" data-title="태양은 어떻게 빛날까" data-part="도입">
+  <p class="kicker">도입 · 첫 추리</p>
+  <h2>태양은 무엇으로 50억 년 가까이 빛나고 있을까?</h2>
+  <div class="cols w64">
+    <div class="card">
+      <p>태양은 매초 엄청난 에너지를 내보내며 약 46억 년 동안 빛나 왔습니다. 태양 전체가 석탄이었다면 수천 년 만에 다 타 버렸을 것이라는 계산도 있습니다.</p>
+      <p class="big mt">태양이 이렇게 오래 빛나는 까닭은?</p>
+    </div>
+    <div class="card yel">
+      <h3>여러분의 답은?</h3>
+      <div class="opts">
+        <div class="opt">㉠ 석탄이나 가스처럼 연료가 타서</div>
+        <div class="opt">㉡ 원자핵끼리 합쳐지며 질량이 에너지로 바뀌어서</div>
+        <div class="opt">㉢ 우주의 다른 별빛을 모아 반사해서</div>
+      </div>
+      <p class="small mt" data-step="1">하나를 골라 까닭을 한 문장으로 말해 보세요.</p>
+    </div>
+  </div>
+  <aside class="script">
+    <p>‘불타는 태양’이라는 말 때문에 ㉠을 고르는 학생이 많습니다. 하지만 우주에는 태울 산소도 부족하고, 화학 반응으로는 이렇게 오래 버틸 수 없습니다.</p>
+    <p data-at="1">손을 들게 하고 까닭을 듣습니다. 03차시 터널 효과에서 한 번 언급한 내용을 떠올리게 합니다.</p>
+  </aside>
+</section>
+
+<!-- 3 키워드 -->
+<section class="slide" id="s-kw" data-title="오늘의 키워드" data-part="도입">
+  <p class="kicker">오늘의 키워드</p>
+  <h2>이 다섯 낱말로 오늘을 정리합니다</h2>
+  <div class="kw">
+    <div class="card"><b>핵융합</b><span>가벼운 원자핵이 합쳐지는 반응</span></div>
+    <div class="card"><b>질량-에너지 등가</b><span>E = mc², 줄어든 질량이 에너지로</span></div>
+    <div class="card"><b>에너지 준위</b><span>전자가 가질 수 있는 띄엄띄엄한 에너지</span></div>
+    <div class="card"><b>방출 · 흡수 스펙트럼</b><span>밝은 선, 검은 선</span></div>
+    <div class="card"><b>별의 구성 원소</b><span>흡수선으로 알아낸다</span></div>
+  </div>
+  <div class="card blue mt2 row" style="gap:30px"><span class="blank on" style="font-size:34px;font-weight:900;flex:none"><i class="bn">1</i>빈칸</span>
+    <p style="margin:0">화면에 번호가 열리면 <b>학습지의 같은 번호</b>에 받아 적으세요. 오늘 빈칸은 <b>1~14번</b>입니다.</p></div>
+  <aside class="script"><p>키워드 다섯 개를 읽어 주기만 합니다. 정리 장면에서 모두 다시 나옵니다.</p></aside>
+</section>
+
+<!-- 4 핵융합 -->
+<section class="slide" id="s-fusion" data-title="태양의 핵융합" data-part="① 별빛의 생성">
+  <p class="kicker">① 별빛의 생성 · 태양 중심에서</p>
+  <h2>수소 원자핵 4개가 모여 헬륨 원자핵 1개가 된다</h2>
+  <svg id="fuSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="1단계: 수소 원자핵 2개가 융합해 중수소 원자핵이 되며 양전자와 중성미자가 나온다. 2단계: 중수소와 수소가 융합해 헬륨3. 3단계: 헬륨3 2개가 융합해 헬륨4가 되고 수소 원자핵 2개가 나온다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">가벼운 원자핵이 합쳐져 무거운 원자핵이 되는 반응 → <b class="blank" data-n="1" data-step="1">핵융합</b> (태양 중심 약 1500만 K)</p>
+    <p class="cap" data-step="3">전체 결과: 수소 원자핵 <b class="blank" data-n="2" data-step="3">4</b>개 → 헬륨 원자핵 1개 + 에너지</p>
+  </div>
+  <aside class="script">
+    <p>태양 중심은 약 1500만 K의 초고온 플라스마입니다. 원자에서 전자가 떨어져 나가 원자핵이 맨몸으로 날아다닙니다.</p>
+    <p data-at="1">빈칸 1번, 핵융합. 1단계, 수소 원자핵 곧 양성자 2개가 융합해 중수소 원자핵이 되고 양전자와 중성미자가 나옵니다. 양성자끼리의 반발을 넘는 데 지난 시간의 터널 효과가 도움을 줍니다. 도입의 답은 ㉡입니다.</p>
+    <p data-at="2">2단계, 중수소 원자핵이 양성자 하나와 융합해 헬륨3 원자핵이 되고 감마선이 나옵니다. 3단계, 헬륨3 두 개가 융합해 헬륨4 원자핵이 되며 양성자 2개를 내놓습니다.</p>
+    <p data-at="3">빈칸 2번, 4. 1, 2단계가 두 번씩 일어나야 3단계가 한 번 일어나니, 모두 합치면 수소 원자핵 4개가 헬륨 원자핵 1개가 되는 반응입니다.</p>
+  </aside>
+</section>
+
+<!-- 5 질량 결손 -->
+<section class="slide soft" id="s-mass" data-title="질량 결손과 E = mc²" data-part="① 별빛의 생성">
+  <p class="kicker">① 별빛의 생성 · 사라진 질량은 어디로?</p>
+  <h2>합친 뒤가 더 가볍다, 그 차이가 에너지</h2>
+  <svg id="msSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="양성자 2개(1.0073 u씩)와 중성자 2개(1.0087 u씩)의 질량 합 4.0320 u와 헬륨 원자핵의 질량 4.0015 u를 저울로 비교하면 0.0305 u가 줄어든다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">헬륨 원자핵의 질량은 양성자 2개 + 중성자 2개의 질량 합보다 <b class="blank" data-n="3" data-step="1">작다</b> (질량 결손 0.0305 u)</p>
+    <p class="cap" data-step="2">줄어든 질량이 에너지로: <span class="fml">E = <b class="blank" data-n="4" data-step="2">mc²</b></span></p>
+  </div>
+  <aside class="script">
+    <p>원자처럼 작은 질량은 원자 질량 단위 u로 나타냅니다. 1 u는 1.66 × 10⁻²⁷ kg입니다. 양성자 1.0073 u 두 개, 중성자 1.0087 u 두 개를 더하면 4.0320 u입니다.</p>
+    <p data-at="1">빈칸 3번, 작다. 그런데 이 넷이 결합한 헬륨 원자핵은 4.0015 u로, 0.0305 u가 줄었습니다. 이것을 질량 결손이라고 합니다. 처음 질량의 약 0.76 %입니다.</p>
+    <p data-at="2">빈칸 4번, mc². 아인슈타인의 질량-에너지 등가에 따르면 줄어든 질량 m은 E = mc²만큼의 에너지가 됩니다. 0.0305 u는 5.06 × 10⁻²⁹ kg이고, 빛의 속력 3 × 10⁸ m/s의 제곱을 곱하면 헬륨 원자핵 하나에 약 4.6 × 10⁻¹² J입니다. 작아 보여도 같은 질량의 석탄을 태울 때보다 수백만 배 큰 에너지입니다. 태양은 이렇게 매초 약 40억 kg의 질량을 에너지로 바꿔 빛납니다.</p>
+  </aside>
+</section>
+
+<!-- 6 에너지 준위 -->
+<section class="slide" id="s-level" data-title="에너지 준위와 빛" data-part="② 스펙트럼">
+  <p class="kicker">② 스펙트럼 · 원자가 빛을 내는 방법</p>
+  <h2>전자가 준위를 옮길 때, 그 차이만큼의 빛이 나온다</h2>
+  <svg id="lvSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="수소 원자의 에너지 준위 n = 1, 2, 3, 4 … 와 각각의 에너지. 전자가 n = 3, 4, 5, 6에서 n = 2로 내려오며 빨강, 청록, 파랑, 보라 빛을 낸다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">원자 속 전자가 가질 수 있는 띄엄띄엄한 에너지 → <b class="blank" data-n="5" data-step="1">에너지 준위</b> (수소: E<sub>n</sub> = −13.6/n² eV)</p>
+    <p class="cap" data-step="2">전이할 때 두 준위의 에너지 <b class="blank" data-n="6" data-step="2">차이</b>만큼의 빛 E = hf를 방출·흡수</p>
+  </div>
+  <aside class="script">
+    <p>지난 시간에 보어 모형과 현대 모형 모두 에너지 준위가 띄엄띄엄하다는 공통점이 있었지요. 이것이 오늘의 열쇠입니다.</p>
+    <p data-at="1">빈칸 5번, 에너지 준위. 수소 원자에서 전자는 n = 1일 때 −13.6 eV, n = 2일 때 −3.40 eV, n = 3일 때 −1.51 eV처럼 정해진 값만 가질 수 있습니다.</p>
+    <p data-at="2">빈칸 6번, 차이. 전자가 높은 준위에서 낮은 준위로 내려가면 그 차이만큼의 에너지를 가진 광자 하나를 내놓습니다. n = 3에서 2로 내려오면 3.40 − 1.51 = 1.89 eV, 파장으로 656 nm인 빨간빛입니다. 거꾸로 같은 에너지의 빛을 받으면 위로 올라갑니다. 이것이 흡수입니다.</p>
+  </aside>
+</section>
+
+<!-- 7 방출 스펙트럼 -->
+<section class="slide soft" id="s-emit" data-title="선 스펙트럼" data-part="② 스펙트럼">
+  <p class="kicker">② 스펙트럼 · 원소의 지문</p>
+  <h2>수소 기체는 네 가지 색의 선만 낸다</h2>
+  <svg id="emSvg" viewBox="0 0 1400 300" width="1400" height="300" aria-label="수소 기체 방전관의 빛을 분광기로 보면 검은 바탕에 410, 434, 486, 656 nm의 밝은 선 네 개만 보인다. 나트륨은 589 nm 근처에 노란 선이 보인다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">뜨거운 기체가 특정 파장의 빛만 내어 밝은 선 → <b class="blank" data-n="7" data-step="1">방출</b> 스펙트럼</p>
+    <p class="cap" data-step="2">원소마다 에너지 준위가 달라 선의 위치가 <b class="blank" data-n="8" data-step="2">고유</b>하다 → 원소의 지문</p>
+  </div>
+  <aside class="script">
+    <p>수소 기체 방전관의 빛을 간이 분광기로 보면 무지개 전체가 아니라 선 몇 개만 보입니다.</p>
+    <p data-at="1">빈칸 7번, 방출. 656 nm 빨강, 486 nm 청록, 434 nm 파랑, 410 nm 보라. 전자가 n = 3, 4, 5, 6에서 n = 2로 내려오며 내는 빛, 발머 계열입니다. 이렇게 기체가 내는 밝은 선들을 방출 스펙트럼이라고 합니다. n = 1로 내려오는 빛은 자외선, n = 3으로 내려오는 빛은 적외선이라 눈에 보이지 않습니다.</p>
+    <p data-at="2">빈칸 8번, 고유. 나트륨은 589 nm 근처에 노란 선을 냅니다. 원소마다 에너지 준위가 다르니 선의 위치도 다릅니다. 사람의 지문처럼 선만 보고 원소를 알아낼 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 8 세 스펙트럼 -->
+<section class="slide" id="s-three" data-title="연속·방출·흡수" data-part="② 스펙트럼">
+  <p class="kicker">② 스펙트럼 · 세 가지 스펙트럼</p>
+  <h2>차가운 기체를 지난 빛에는 검은 선이 생긴다</h2>
+  <svg id="thSvg" viewBox="0 0 1400 330" width="1400" height="330" aria-label="뜨거운 광원의 빛은 연속 스펙트럼. 광원 앞의 차가운 수소 기체를 지난 빛은 연속 스펙트럼에 검은 선이 생긴 흡수 스펙트럼. 기체를 옆에서 보면 같은 위치에 밝은 선이 있는 방출 스펙트럼"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="2">연속 스펙트럼 사이에 검은 선이 나타난 것 → <b class="blank" data-n="9" data-step="2">흡수 스펙트럼</b></p>
+    <p class="cap" data-step="3">한 원소의 흡수선과 방출선은 파장이 <b class="blank" data-n="10" data-step="3">같다</b> (같은 두 준위 사이의 전이)</p>
+  </div>
+  <aside class="script">
+    <p>전구처럼 뜨겁고 빽빽한 광원은 모든 색이 이어진 연속 스펙트럼을 냅니다.</p>
+    <p data-at="1">이 빛을 차가운 수소 기체에 통과시킵니다.</p>
+    <p data-at="2">빈칸 9번, 흡수 스펙트럼. 기체 속 전자가 준위 차이에 꼭 맞는 빛만 흡수해 위로 올라가니, 그 파장만 빠져 검은 선이 생깁니다.</p>
+    <p data-at="3">빈칸 10번, 같다. 흡수된 에너지는 곧 사방으로 다시 나가므로 기체를 옆에서 보면 그 자리에 밝은 선이 보입니다. 흡수선과 방출선은 같은 두 준위 사이의 전이라 파장이 똑같습니다.</p>
+  </aside>
+</section>
+
+<!-- 9 별의 흡수선 -->
+<section class="slide soft" id="s-star" data-title="별빛의 흡수선" data-part="③ 별의 구성 원소">
+  <p class="kicker">③ 별의 구성 원소 · 별빛이 지나오는 길</p>
+  <h2>별의 대기가 별빛에 검은 선을 새긴다</h2>
+  <svg id="stSvg" viewBox="0 0 1400 320" width="1400" height="320" aria-label="별 내부에서 만들어진 연속 스펙트럼의 빛이 별의 대기를 지나며 특정 파장이 흡수되고, 지구의 분광기에서 흡수 스펙트럼으로 보인다"></svg>
+  <div class="cols" style="gap:30px">
+    <p class="cap" data-step="1">별 내부의 빛이 별의 <b class="blank" data-n="11" data-step="1">대기</b>를 지나며 특정 파장이 흡수 → 흡수 스펙트럼</p>
+    <p class="cap" data-step="2">수소의 흡수선이 있다 = 별의 대기에 수소가 <b class="blank" data-n="12" data-step="2">있다</b></p>
+  </div>
+  <aside class="script">
+    <p>핵융합으로 만들어진 에너지는 별 내부에서 뜨겁고 빽빽한 기체를 지나며 연속 스펙트럼의 빛이 되어 표면으로 나옵니다.</p>
+    <p data-at="1">빈칸 11번, 대기. 이 빛이 별을 둘러싼 비교적 차가운 대기를 지나면서, 대기 속 원소들이 자기 준위에 맞는 파장을 흡수합니다. 그래서 별빛은 흡수 스펙트럼이 됩니다. 태양 빛 스펙트럼에서 처음 발견된 이 검은 선들을 프라운호퍼선이라고 부릅니다.</p>
+    <p data-at="2">빈칸 12번, 있다. 검은 선이니 그 원소가 없다는 뜻으로 오해하기 쉽습니다. 거꾸로입니다. 그 원소가 대기에 있어서 그 파장을 흡수했기 때문에 선이 생긴 것입니다.</p>
+  </aside>
+</section>
+
+<!-- 10 맞추기 -->
+<section class="slide" id="s-match" data-title="태양 대기의 원소 찾기" data-part="③ 별의 구성 원소">
+  <p class="kicker">③ 별의 구성 원소 · 선 맞추기</p>
+  <h2>태양의 흡수선과 원소의 방출선을 맞춰 보자</h2>
+  <svg id="mtSvg" viewBox="0 0 1400 340" width="1400" height="340" aria-label="태양의 흡수 스펙트럼 아래에 수소, 나트륨, 칼슘, 수은의 방출선을 놓고 비교한다. 수소, 나트륨, 칼슘의 선은 태양의 검은 선과 위치가 맞고, 수은의 선은 맞지 않는다"></svg>
+  <p class="cap" data-step="3">흡수선의 위치를 원소의 선과 맞추면 별의 <b class="blank" data-n="13" data-step="3">구성 원소</b>를 안다 → 태양 대기: 수소 · 나트륨 · 칼슘 (수은은 맞지 않음)</p>
+  <aside class="script">
+    <p>맨 위가 태양 빛의 흡수 스펙트럼입니다. 아래에 실험실에서 얻은 원소들의 방출선을 놓습니다. 선의 위치는 설명을 위해 단순화했습니다.</p>
+    <p data-at="1">수소의 656, 486, 434, 410 nm 선이 태양의 검은 선과 딱 맞습니다.</p>
+    <p data-at="2">나트륨의 589 nm, 칼슘의 393, 397 nm도 맞습니다. 그런데 수은의 선 자리에는 태양의 검은 선이 없습니다.</p>
+    <p data-at="3">빈칸 13번, 구성 원소. 그러니 태양 대기에는 수소, 나트륨, 칼슘이 있고 이 그림으로는 수은을 확인할 수 없습니다. 가 보지도 않고 1억 5천만 km 떨어진 태양의 재료를 알아냈습니다. 선의 진하기와 폭을 비교하면 원소가 얼마나 많은지도 알 수 있습니다.</p>
+  </aside>
+</section>
+
+<!-- 11 헬륨과 우주 -->
+<section class="slide soft" id="s-he" data-title="하늘에서 먼저 찾은 원소" data-part="③ 별의 구성 원소">
+  <p class="kicker">③ 별의 구성 원소 · 스펙트럼이 알려 준 것</p>
+  <h2>지구보다 태양에서 먼저 발견된 원소가 있다</h2>
+  <div class="cols" style="gap:30px">
+    <div class="card" data-step="1"><h3>태양의 이름을 딴 원소</h3><p>1868년 일식 때 태양 스펙트럼에서 지구의 어떤 원소와도 맞지 않는 노란 선(약 588 nm)이 발견되었습니다. 그리스어 헬리오스(태양)를 따서 <b class="blank" data-n="14" data-step="1">헬륨</b>이라 이름 붙였고, 지구에서는 1895년에야 찾았습니다.</p></div>
+    <div class="card" data-step="2"><h3>우주는 무엇으로 되어 있나</h3><p>여러 천체의 스펙트럼을 분석하니 우주의 물질은 대부분 수소와 헬륨이고, 질량비는 약 3 : 1이었습니다. 이 결과는 빅뱅 우주론의 중요한 증거가 되었습니다.</p></div>
+  </div>
+  <aside class="script">
+    <p>스펙트럼 분석은 이미 아는 원소를 확인하는 데 그치지 않았습니다.</p>
+    <p data-at="1">빈칸 14번, 헬륨. 나트륨 선과 아주 가까운 자리에 처음 보는 노란 선이 있었습니다. 새 원소라고 보고 태양의 이름을 붙였습니다. 하늘에서 먼저 찾고 땅에서 나중에 찾은 원소입니다.</p>
+    <p data-at="2">우주 전체로 넓히면 수소와 헬륨이 거의 전부이고 질량비가 약 3 : 1입니다. 초기 우주에서 만들어진 양에 대한 빅뱅 우주론의 예측과 맞습니다. 스펙트럼 분석은 오늘날 대기 오염 측정, 식품 성분 분석, 범죄 수사에도 쓰입니다.</p>
+  </aside>
+</section>
+
+<!-- 12 확인 -->
+<section class="slide" id="s-check" data-title="확인 — 검은 선의 뜻" data-part="③ 별의 구성 원소">
+  <p class="kicker">확인</p>
+  <h2>어떤 별의 스펙트럼에 수소의 흡수선이 보인다면?</h2>
+  <div class="card">
+    <p class="q">옳은 해석은?</p>
+    <div class="opts">
+      <div class="opt wrong" data-step="1">㉠ 그 별에는 수소가 없다</div>
+      <div class="opt right" data-step="1">㉡ 그 별의 대기에 있는 수소가 그 파장의 빛을 흡수했다</div>
+      <div class="opt wrong" data-step="1">㉢ 그 별의 수소가 모두 타서 재가 되었다</div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>30초 생각하게 합니다.</p>
+    <p data-at="1">㉡입니다. ㉠은 ‘검은 선 = 없음’으로 읽는 오개념이고, ㉢은 별이 연료처럼 탄다고 보는 오개념입니다. 수소는 타는 것이 아니라 핵융합으로 헬륨이 됩니다.</p>
+  </aside>
+</section>
+
+<!-- 13 정리 -->
+<section class="slide soft" id="s-sum" data-title="오늘의 정리" data-part="정리">
+  <p class="kicker">오늘의 정리</p>
+  <h2>핵융합으로 빛나고, 별빛은 재료를 알려 준다</h2>
+  <ul class="sumlist">
+    <li data-k="1" data-step="1"><b>핵융합</b>: 수소 원자핵 4개 → 헬륨 원자핵 1개 · 줄어든 질량이 에너지 (<b>질량-에너지 등가</b> E = mc²)</li>
+    <li data-k="2" data-step="2"><b>에너지 준위</b>의 차이만큼 빛을 흡수·방출 → 원소마다 고유한 선 스펙트럼</li>
+    <li data-k="3" data-step="3"><b>방출 스펙트럼</b>은 밝은 선, <b>흡수 스펙트럼</b>은 연속 스펙트럼 속 검은 선 · 위치는 같다</li>
+    <li data-k="4" data-step="4">흡수선을 원소의 선과 맞춰 <b>별의 구성 원소</b>를 안다 · 헬륨은 태양에서 먼저 발견</li>
+  </ul>
+  <aside class="script"><p>학습지를 덮고 한 줄씩 먼저 말로 떠올리게 한 다음 엽니다. 도입의 질문을 다시 골라 보게 합니다. 답은 ㉡이었어요.</p></aside>
+</section>
+
+<!-- 14 문제 -->
+<section class="slide" id="s-quiz" data-title="문제로 확인하기" data-part="정리">
+  <p class="kicker">문제로 확인하기</p>
+  <h2>두 문제만 풀어 봅시다</h2>
+  <div class="cols">
+    <div class="card">
+      <p class="q">1. 수소 원자의 전자가 n = 3(−1.51 eV)에서 n = 2(−3.40 eV)로 전이할 때 나오는 빛의 파장은?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="1">㉠ 410 nm</div>
+        <div class="opt wrong" data-step="1">㉡ 486 nm</div>
+        <div class="opt right" data-step="1">㉢ 656 nm</div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="q">2. 헬륨 원자핵의 질량은 양성자 2개와 중성자 2개의 질량 합보다?</p>
+      <div class="opts">
+        <div class="opt wrong" data-step="2">㉠ 크다</div>
+        <div class="opt wrong" data-step="2">㉡ 같다</div>
+        <div class="opt right" data-step="2">㉢ 작다</div>
+      </div>
+    </div>
+  </div>
+  <aside class="script">
+    <p>1분 동안 풀게 하고 손가락으로 답을 들게 합니다.</p>
+    <p data-at="1">1번은 ㉢. 차이 1.89 eV는 발머 계열 가운데 에너지가 가장 작은 전이이므로 파장이 가장 긴 656 nm 빨간빛입니다. λ = hc/E로 계산해도 1240 ÷ 1.89 ≈ 656 nm입니다.</p>
+    <p data-at="2">2번은 ㉢. 결합하며 질량 0.0305 u가 줄어 그만큼이 에너지로 나왔습니다.</p>
+  </aside>
+</section>
+
+<!-- 15 다음 -->
+<section class="slide dark" id="s-next" data-title="교실 활동 · 단원 마무리" data-part="정리">
+  <p class="kicker">교실 활동 · 생각해 볼 질문</p>
+  <h2>간이 분광기로 빛을 쪼개 보자</h2>
+  <div class="cols">
+    <div class="card"><h3>스펙트럼 관찰</h3><p>간이 분광기로 형광등, LED, 수소 방전관의 빛을 보고 스마트 기기로 찍으세요. 수소의 선 네 개를 Hα, Hβ, Hγ, Hδ로 표시하고 어떤 준위 사이의 전이인지 찾아보세요. 생각해 볼 질문: 형광등 속에는 어떤 원소가 있을까?</p>
+      <p class="mt"><a href="index.html" style="color:#74b6ff;font-weight:900">단원 칠판모드 목록 →</a></p></div>
+    <div class="card"><h3>Ⅲ 단원 마무리</h3><p>입자-파동 이중성에서 시작해 양자 기술, 터널 효과, 불확정성 원리와 원자 모형, 별빛까지 왔습니다. 모두 ‘확률 파동’과 ‘띄엄띄엄한 에너지’ 두 생각으로 이어집니다.</p></div>
+  </div>
+  <aside class="script"><p>형광등 스펙트럼에는 연속적인 빛 위로 수은의 선(약 436 nm 파랑, 546 nm 초록)이 또렷하게 보입니다. 형광등 안에 수은 증기가 들어 있기 때문입니다. 슈뢰딩거의 고양이 읽기 자료를 과제로 소개합니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../assets/board.js"></script>
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  /* 이 과목은 이야기 단원 화면이 없어 '🧪 시연' 단추를 쓰지 않는다 */
+  Array.prototype.forEach.call(document.querySelectorAll("button"), function (b) { if (/시연/.test(b.textContent)) b.remove(); });
+  function mk(id, col) { return "<marker id='" + id + "' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='4' markerHeight='4' orient='auto-start-reverse'><path d='M0 0 L10 5 L0 10 Z' fill='" + col + "'/></marker>"; }
+  function T(x, y, s, size, col, anc, w) { return "<text x='" + x + "' y='" + y + "' font-size='" + (size || 20) + "' font-weight='" + (w || 900) + "' fill='" + (col || "#343a40") + "'" + (anc ? " text-anchor='" + anc + "'" : "") + ">" + s + "</text>"; }
+  function L(x1, y1, x2, y2, col, w, extra) { return "<line x1='" + x1 + "' y1='" + y1 + "' x2='" + x2 + "' y2='" + y2 + "' stroke='" + col + "' stroke-width='" + (w || 3) + "'" + (extra || "") + "/>"; }
+  function P(d, col, w, extra) { return "<path d='" + d + "' stroke='" + col + "' stroke-width='" + (w || 4) + "' fill='none'" + (extra || "") + "/>"; }
+  /* 파장(nm) → 색 */
+  var ST = [[380, [110, 0, 160]], [420, [90, 0, 255]], [450, [0, 60, 255]], [490, [0, 200, 255]], [520, [0, 230, 60]], [570, [240, 240, 0]], [600, [255, 150, 0]], [650, [255, 0, 0]], [720, [150, 0, 0]]];
+  function wl(l) { for (var i = 1; i < ST.length; i++) if (l <= ST[i][0]) { var a = ST[i - 1], b = ST[i], t = (l - a[0]) / (b[0] - a[0]); return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(a[1][k] + t * (b[1][k] - a[1][k])); }).join(",") + ")"; } return "rgb(150,0,0)"; }
+  var L0 = 380, L1 = 720;
+  function grad(id) { var g = "<linearGradient id='" + id + "' x1='0' x2='1' y1='0' y2='0'>"; for (var l = L0; l <= L1; l += 20) g += "<stop offset='" + ((l - L0) / (L1 - L0)).toFixed(3) + "' stop-color='" + wl(l) + "'/>"; return g + "</linearGradient>"; }
+  /* 스펙트럼 띠: mode c(연속) a(흡수) e(방출) */
+  function strip(gid, x, y, w, h, mode, lines, lw) {
+    function X(l) { return x + (l - L0) / (L1 - L0) * w; }
+    var s = "<rect x='" + x + "' y='" + y + "' width='" + w + "' height='" + h + "' fill='" + (mode === "e" ? "#111" : "url(#" + gid + ")") + "'/>";
+    (lines || []).forEach(function (l) { s += "<rect x='" + (X(l) - (lw || 3) / 2).toFixed(1) + "' y='" + y + "' width='" + (lw || 3) + "' height='" + h + "' fill='" + (mode === "a" ? "#111" : wl(l)) + "'/>"; });
+    return s;
+  }
+  var HL = [410, 434, 486, 656];
+  function nuc(x, y, r, kind, lab) {
+    var c = kind === "p" ? ["#ffe3e3", "#e03131"] : kind === "n" ? ["#e9ecef", "#868e96"] : kind === "e" ? ["#fff3bf", "#e67700"] : ["#e7f5ff", "#1c7ed6"];
+    return "<circle cx='" + x + "' cy='" + y + "' r='" + r + "' fill='" + c[0] + "' stroke='" + c[1] + "' stroke-width='3'/>" + (lab ? T(x, y + r * 0.35, lab, Math.max(18, r * 0.9), c[1], "middle") : "");
+  }
+
+  /* 표지 */
+  (function () {
+    var h = "<defs>" + grad("cv-g") + "<radialGradient id='cv-s'><stop offset='0' stop-color='#fff3bf'/><stop offset='0.6' stop-color='#ffd43b'/><stop offset='1' stop-color='#f08c00' stop-opacity='0'/></radialGradient></defs>";
+    h += "<circle cx='330' cy='200' r='170' fill='url(#cv-s)'/>";
+    h += L(500, 200, 820, 200, "#fff3bf", 4, " stroke-dasharray='12 10'");
+    h += "<path d='M840 260 L940 120 L1040 260 Z' fill='rgba(255,255,255,0.15)' stroke='#ced4da' stroke-width='3'/>";
+    h += "<g data-step='1'>" + strip("cv-g", 1080, 150, 440, 100, "a", [393, 397, 410, 434, 486, 518, 527, 589, 656], 4) + "</g>";
+    $("cvSvg").innerHTML = h;
+  })();
+
+  /* 장면 4: 핵융합 3단계 */
+  (function () {
+    var h = "<defs>" + mk("fu-a", "#495057") + "</defs>";
+    function arrow(x1, x2, y) { return L(x1, y, x2, y, "#495057", 4, " marker-end='url(#fu-a)'"); }
+    h += T(220, 30, "1단계", 24, "#343a40", "middle") + T(700, 30, "2단계", 24, "#343a40", "middle") + T(1180, 30, "3단계", 24, "#343a40", "middle");
+    h += L(460, 50, 460, 300, "#dee2e6", 2) + L(940, 50, 940, 300, "#dee2e6", 2);
+    /* 1단계 */
+    h += nuc(70, 130, 22, "p", "p") + T(105, 138, "+", 26, "#495057", "middle") + nuc(140, 130, 22, "p", "p") + arrow(172, 228, 130);
+    h += nuc(265, 130, 22, "p", "") + nuc(300, 130, 22, "n", "") + T(282, 195, "중수소", 20, "#343a40", "middle");
+    h += T(220, 250, "+ 양전자 + 중성미자", 20, "#e67700", "middle");
+    /* 2단계 */
+    h += "<g data-step='2'>" + nuc(510, 130, 22, "p", "") + nuc(545, 130, 22, "n", "") + T(582, 138, "+", 26, "#495057", "middle") + nuc(618, 130, 22, "p", "p") + arrow(650, 706, 130);
+    h += nuc(745, 115, 22, "p", "") + nuc(780, 115, 22, "n", "") + nuc(762, 148, 22, "p", "") + T(762, 200, "헬륨3", 20, "#343a40", "middle") + T(700, 250, "+ 감마선", 20, "#e67700", "middle") + "</g>";
+    /* 3단계 */
+    h += "<g data-step='2'>";
+    function he3(x, y) { return nuc(x, y - 15, 18, "p", "") + nuc(x + 30, y - 15, 18, "n", "") + nuc(x + 15, y + 12, 18, "p", ""); }
+    h += he3(955, 130) + T(1020, 138, "+", 26, "#495057", "middle") + he3(1045, 130) + arrow(1105, 1150, 130);
+    h += nuc(1185, 113, 18, "p", "") + nuc(1215, 113, 18, "n", "") + nuc(1185, 143, 18, "n", "") + nuc(1215, 143, 18, "p", "") + T(1200, 200, "헬륨4", 20, "#343a40", "middle");
+    h += T(1180, 250, "+ 양성자 2개", 20, "#e03131", "middle") + "</g>";
+    h += "<g data-step='3'><rect x='300' y='270' width='800' height='44' rx='12' fill='#fff9db'/>" + T(700, 300, "합치면: 수소 원자핵 4개 → 헬륨 원자핵 1개 + 에너지", 22, "#e67700", "middle") + "</g>";
+    $("fuSvg").innerHTML = h;
+  })();
+
+  /* 장면 5: 질량 결손 저울 */
+  (function () {
+    var h = "", cx = 700, by = 250;
+    h += "<path d='M" + (cx - 40) + " " + (by + 40) + " L" + cx + " " + (by - 10) + " L" + (cx + 40) + " " + (by + 40) + " Z' fill='#adb5bd'/>";
+    h += "<g>" + nuc(cx - 380, 150, 26, "p", "p") + nuc(cx - 320, 150, 26, "p", "p") + nuc(cx - 260, 150, 26, "n", "n") + nuc(cx - 200, 150, 26, "n", "n");
+    h += T(cx - 290, 60, "양성자 2개 + 중성자 2개", 22, "#343a40", "middle") + T(cx - 290, 95, "2 × 1.0073 + 2 × 1.0087 = 4.0320 u", 21, "#495057", "middle") + "</g>";
+    h += nuc(cx + 270, 135, 22, "p", "") + nuc(cx + 310, 135, 22, "n", "") + nuc(cx + 270, 172, 22, "n", "") + nuc(cx + 310, 172, 22, "p", "");
+    h += T(cx + 290, 60, "헬륨 원자핵", 22, "#343a40", "middle") + T(cx + 290, 95, "4.0015 u", 21, "#495057", "middle");
+    h += L(cx - 420, by - 10, cx + 420, by - 10, "#495057", 6);
+    h += "<g data-step='1'><rect x='" + (cx - 150) + "' y='20' width='300' height='60' rx='14' fill='#ffe3e3'/>" + T(cx, 60, "줄어든 질량 0.0305 u", 24, "#e03131", "middle") + "</g>";
+    h += "<g data-step='2'>" + T(cx, 140, "→ 에너지", 26, "#e67700", "middle") + T(cx, 175, "약 4.6 × 10⁻¹² J", 21, "#e67700", "middle") + "</g>";
+    $("msSvg").innerHTML = h;
+  })();
+
+  /* 장면 6: 에너지 준위 */
+  (function () {
+    var h = "<defs>" + mk("lv-r", wl(656)) + mk("lv-c", wl(486)) + mk("lv-b", wl(434)) + mk("lv-v", wl(410)) + "</defs>";
+    var E = [-13.6, -3.40, -1.51, -0.85, -0.54, -0.38];
+    function Y(e) { return 20 + 270 * Math.pow(-e / 13.6, 0.5); }
+    h += "<g data-step='1'>";
+    E.forEach(function (e, i) { var y = Y(e).toFixed(1); h += L(120, y, 900, y, "#495057", i < 4 ? 3 : 2); if (i < 3) h += T(105, +y + 7, "n = " + (i + 1), 21, "#343a40", "end") + T(915, +y + 7, e.toFixed(2).replace("-", "−") + " eV", 21, "#495057"); if (i === 3) h += T(105, +y - 2, "n = 4 ~ 6", 19, "#495057", "end"); });
+    h += L(120, 20, 900, 20, "#adb5bd", 2, " stroke-dasharray='6 6'") + T(915, 27, "0 eV (n = ∞)", 20, "#868e96") + "</g>";
+    h += "<g data-step='2'>";
+    [[2, "lv-r", 656, 260], [3, "lv-c", 486, 400], [4, "lv-b", 434, 540], [5, "lv-v", 410, 680]].forEach(function (a) {
+      var c = wl(a[2]), x = a[3]; h += L(x, Y(E[a[0]]), x, Y(E[1]) - 4, c, 6, " marker-end='url(#" + a[1] + ")'") + T(x + 12, Y(E[1]) + 30, a[2] + " nm", 20, c === "rgb(240,240,0)" ? "#e67700" : c);
+    });
+    h += "<rect x='1060' y='120' width='300' height='110' rx='14' fill='#fff' stroke='#ced4da' stroke-width='2'/>" + T(1210, 160, "n = 3 → 2", 22, "#e03131", "middle") + T(1210, 196, "3.40 − 1.51 = 1.89 eV", 21, "#343a40", "middle") + T(1210, 222, "→ 656 nm 빨강", 20, "#e03131", "middle") + "</g>";
+    $("lvSvg").innerHTML = h;
+  })();
+
+  /* 장면 7: 방출 스펙트럼 */
+  (function () {
+    var h = "<defs>" + grad("em-g") + "</defs>", x = 220, w = 1060;
+    function X(l) { return x + (l - L0) / (L1 - L0) * w; }
+    h += T(200, 95, "수소", 24, "#343a40", "end") + strip("em-g", x, 50, w, 80, "c", [], 0).replace(/fill='url\(#em-g\)'/, "fill='url(#em-g)' opacity='0.12'");
+    h += "<g data-step='1'>" + strip("em-g", x, 50, w, 80, "e", HL, 6);
+    HL.forEach(function (l) { h += T(X(l), 160, l, 20, "#343a40", "middle"); });
+    h += "</g>";
+    h += "<g data-step='2'>" + T(200, 245, "나트륨", 24, "#343a40", "end") + strip("em-g", x, 200, w, 80, "e", [589], 7) + T(X(589), 194, "589", 20, "#343a40", "middle") + "</g>";
+    h += T(x + w, 30, "파장 (nm) →", 19, "#868e96", "end");
+    $("emSvg").innerHTML = h;
+  })();
+
+  /* 장면 8: 세 스펙트럼 */
+  (function () {
+    var h = "<defs>" + grad("th-g") + mk("th-a", "#868e96") + "<radialGradient id='th-s'><stop offset='0' stop-color='#fff'/><stop offset='0.5' stop-color='#ffd43b'/><stop offset='1' stop-color='#ffd43b' stop-opacity='0'/></radialGradient></defs>";
+    h += "<circle cx='90' cy='100' r='60' fill='url(#th-s)'/>" + T(90, 190, "뜨거운 광원", 20, "#343a40", "middle");
+    h += "<g data-step='1'><ellipse cx='400' cy='100' rx='90' ry='60' fill='#d0ebff' stroke='#74c0fc' stroke-width='3' stroke-dasharray='6 5'/>" + T(400, 108, "차가운 수소 기체", 20, "#1864ab", "middle") + "</g>";
+    h += L(150, 100, 300, 100, "#868e96", 3, " marker-end='url(#th-a)'") + L(500, 100, 760, 100, "#868e96", 3, " marker-end='url(#th-a)'");
+    h += "<g>" + T(1080, 40, "연속 스펙트럼 (기체가 없을 때)", 20, "#343a40", "middle") + strip("th-g", 790, 52, 580, 50, "c", []) + "</g>";
+    h += "<g data-step='2'>" + T(1080, 140, "흡수 스펙트럼 (기체를 지난 빛)", 20, "#343a40", "middle") + strip("th-g", 790, 152, 580, 50, "a", HL, 5) + "</g>";
+    h += "<g data-step='3'>" + L(400, 165, 400, 260, "#868e96", 3, " marker-end='url(#th-a)'") + L(460, 270, 760, 270, "#868e96", 3, " marker-end='url(#th-a)'") + T(430, 300, "기체를 옆에서 보면", 20, "#495057", "middle");
+    h += T(1080, 240, "방출 스펙트럼", 20, "#343a40", "middle") + strip("th-g", 790, 252, 580, 50, "e", HL, 5);
+    HL.forEach(function (l) { var xx = 790 + (l - L0) / (L1 - L0) * 580; h += L(xx, 202, xx, 252, "#adb5bd", 1.5, " stroke-dasharray='4 4'"); });
+    h += "</g>";
+    $("thSvg").innerHTML = h;
+  })();
+
+  /* 장면 9: 별빛의 길 */
+  (function () {
+    var h = "<defs>" + grad("st-g") + mk("st-a", "#e67700") + "<radialGradient id='st-s'><stop offset='0' stop-color='#fff3bf'/><stop offset='0.7' stop-color='#ffa94d'/><stop offset='1' stop-color='#ffa94d'/></radialGradient></defs>";
+    h += "<circle cx='180' cy='160' r='150' fill='#d0ebff' opacity='0.55'/>" + "<circle cx='180' cy='160' r='110' fill='url(#st-s)'/>";
+    h += T(180, 168, "별 내부", 22, "#343a40", "middle") + T(180, 300, "← 대기 (비교적 차가움)", 20, "#1864ab", "start");
+    h += L(330, 160, 560, 160, "#e67700", 4, " marker-end='url(#st-a)'") + T(445, 140, "별빛", 21, "#e67700", "middle");
+    h += "<path d='M580 230 L660 90 L740 230 Z' fill='#f1f3f5' stroke='#868e96' stroke-width='3'/>" + T(660, 260, "지구의 분광기", 20, "#343a40", "middle");
+    h += "<g data-step='1'>" + strip("st-g", 790, 110, 580, 90, "a", [393, 397, 410, 434, 486, 589, 656], 5) + T(1080, 90, "흡수 스펙트럼", 21, "#343a40", "middle") + "</g>";
+    h += "<g data-step='2'>";
+    [410, 434, 486, 656].forEach(function (l) { var xx = 790 + (l - L0) / (L1 - L0) * 580; h += L(xx, 205, xx, 232, "#e03131", 2) ; });
+    h += T(1080, 262, "수소의 흡수선 → 대기에 수소가 있다", 21, "#e03131", "middle") + "</g>";
+    $("stSvg").innerHTML = h;
+  })();
+
+  /* 장면 10: 선 맞추기 */
+  (function () {
+    var h = "<defs>" + grad("mt-g") + "</defs>", x = 220, w = 1100, hh = 46;
+    function X(l) { return x + (l - L0) / (L1 - L0) * w; }
+    var sun = [393, 397, 410, 434, 486, 589, 656];
+    h += T(200, 48, "태양", 22, "#343a40", "end") + strip("mt-g", x, 18, w, hh, "a", sun, 4);
+    var rows = [["수소", [410, 434, 486, 656], 1, true], ["나트륨", [589], 2, true], ["칼슘", [393, 397], 2, true], ["수은", [405, 436, 546, 577, 579], 2, false]];
+    rows.forEach(function (r, i) {
+      var y = 90 + i * 62;
+      h += "<g data-step='" + r[2] + "'>" + T(200, y + 30, r[0], 22, "#343a40", "end") + strip("mt-g", x, y, w, hh, "e", r[1], 4);
+      if (r[3]) r[1].forEach(function (l) { h += L(X(l), 64, X(l), y, "#2f9e44", 1.5, " stroke-dasharray='4 4'"); });
+      h += T(x + w + 14, y + 32, r[3] ? "○" : "×", 26, r[3] ? "#2f9e44" : "#e03131") + "</g>";
+    });
+    $("mtSvg").innerHTML = h;
+  })();
+})();
+</script>
+<script src="https://wmfsljy-coder.github.io/science-teacher-hub-qtrqwc/assets/video-links.js" defer></script>
+</body>
+</html>
